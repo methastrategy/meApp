@@ -53,6 +53,7 @@
         "componentRefs": ["LauncherInstallRegistry"]
       },
       "nsis": {
+        "installerIcon": "icons/icon.ico",
         "installerHooks": "hooks.nsh",
         "startMenuFolder": "meCraft",
         "installMode": "currentUser",

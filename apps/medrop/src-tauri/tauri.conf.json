@@ -41,6 +41,7 @@
     ],
     "windows": {
       "nsis": {
+        "installerIcon": "icons/icon.ico",
         "startMenuFolder": "meDrop",
         "installMode": "both"
       }
