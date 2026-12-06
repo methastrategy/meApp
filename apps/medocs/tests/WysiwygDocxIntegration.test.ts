@@ -670,4 +670,133 @@ describe('meDoc Studio — WYSIWYG A4 Paper & Native DOCX Integration', () => {
       if (origOuterHtml) Object.defineProperty(proto, 'outerHTML', origOuterHtml);
     }
   });
+
+  it('renders Thai official templates (memo, letter, meeting) as rich formatted HTML without raw markdown or escaped HTML tokens', () => {
+    currentApp = new WriterApp(container);
+    currentApp.closeStartHub();
+    const paperPage = container.querySelector('#medoc-paper-page') as HTMLElement;
+
+    currentApp.loadTemplate('memo');
+    expect(paperPage.innerHTML).toContain('<h1>บันทึกข้อความ</h1>');
+    expect(paperPage.innerHTML).toContain('<strong>ส่วนราชการ:</strong>');
+    expect(paperPage.innerHTML).toContain('<hr>');
+    expect(paperPage.innerHTML).toContain('<br>');
+    expect(paperPage.innerHTML).not.toContain('**');
+    expect(paperPage.innerHTML).not.toContain('&lt;br&gt;');
+    expect(paperPage.innerHTML).not.toContain('<p>---</p>');
+
+    currentApp.loadTemplate('letter');
+    expect(paperPage.innerHTML).toContain('<div align="center">');
+    expect(paperPage.innerHTML).toContain('<h1>ครุฑ</h1>');
+    expect(paperPage.innerHTML).toContain('<div align="right">');
+    expect(paperPage.innerHTML).toContain('<strong>ที่</strong>');
+    expect(paperPage.innerHTML).toContain('<br>');
+    expect(paperPage.innerHTML).not.toContain('**');
+    expect(paperPage.innerHTML).not.toContain('&lt;br&gt;');
+    expect(paperPage.innerHTML).not.toContain('&lt;div');
+
+    currentApp.loadTemplate('meeting');
+    expect(paperPage.innerHTML).toContain('<h1>รายงานการประชุม</h1>');
+    expect(paperPage.innerHTML).toContain('<strong>วาระที่ ๑:');
+    expect(paperPage.innerHTML).toContain('<hr>');
+    expect(paperPage.innerHTML).toContain('<br>');
+    expect(paperPage.innerHTML).not.toContain('**');
+    expect(paperPage.innerHTML).not.toContain('&lt;br&gt;');
+  });
+
+  it('renders starter Markdown docs (Welcome to meDocs.md) into WYSIWYG paper without frontmatter or raw markdown tokens, while blocking XSS in .md imports', async () => {
+    currentApp = new WriterApp(container);
+    currentApp.closeStartHub();
+    const paperPage = container.querySelector('#medoc-paper-page') as HTMLElement;
+
+    const welcomeDoc = currentApp.getVaultManager().getDocuments().find(d => d.id === 'doc-welcome');
+    expect(welcomeDoc).toBeDefined();
+    (currentApp as any).switchDocument(welcomeDoc);
+
+    expect(paperPage.innerHTML).toContain('<h1>Welcome to meDocs Studio</h1>');
+    expect(paperPage.innerHTML).toContain('<strong>meDocs</strong>');
+    expect(paperPage.innerHTML).toContain('<table class="medoc-paper-table">');
+    expect(paperPage.innerHTML).toContain('class="medoc-math-display"');
+    expect(paperPage.innerHTML).toContain('class="medoc-math-inline"');
+    expect(paperPage.innerHTML).not.toContain('title: Welcome to meDocs Studio');
+    expect(paperPage.innerHTML).not.toContain('**Active Production**');
+    expect(paperPage.innerHTML).not.toContain('| :--- |');
+
+    const maliciousMdFile = {
+      name: 'xss-note.md',
+      size: 200,
+      text: async () => `---
+title: Evil Doc
+---
+
+# หัวข้อปลอดภัย
+
+**ข้อความหนา**
+
+<script>alert("xss")</script>
+<img src="x" onerror="steal()" />
+[คลิก](javascript:alert(1))`,
+      arrayBuffer: async () => new ArrayBuffer(0),
+    } as unknown as File;
+
+    const imported = await currentApp.getVaultManager().importFile(maliciousMdFile);
+    (currentApp as any).switchDocument(imported);
+
+    expect(paperPage.innerHTML).toContain('<h1>หัวข้อปลอดภัย</h1>');
+    expect(paperPage.innerHTML).toContain('<strong>ข้อความหนา</strong>');
+    expect(paperPage.innerHTML).not.toContain('title: Evil Doc');
+    expect(paperPage.innerHTML).not.toContain('<script');
+    expect(paperPage.innerHTML).not.toContain('onerror');
+    expect(paperPage.innerHTML).not.toContain('javascript:');
+  });
+
+  it('preserves Markdown source on Ctrl+S even when browser normalizes rendered HTML, and keeps KaTeX SVG in A4 Pages mode', async () => {
+    const proto = MockElement.prototype as any;
+    const origInnerHtml = Object.getOwnPropertyDescriptor(proto, 'innerHTML')!;
+    const createdBlobs: Blob[] = [];
+    const origUrl = (globalThis as any).URL;
+    (globalThis as any).URL = {
+      createObjectURL: vi.fn((blob: Blob) => {
+        createdBlobs.push(blob);
+        return 'blob:test';
+      }),
+      revokeObjectURL: vi.fn(),
+    };
+
+    try {
+      // Simulate real browser CSS normalization (stripping trailing semicolons inside style="...")
+      Object.defineProperty(proto, 'innerHTML', {
+        configurable: true,
+        get() {
+          return origInnerHtml.get!.call(this);
+        },
+        set(val: string) {
+          const normalized = typeof val === 'string'
+            ? val.replace(/style="([^"]*?);"/g, 'style="$1"')
+            : val;
+          origInnerHtml.set!.call(this, normalized);
+        },
+      });
+
+      currentApp = new WriterApp(container);
+      currentApp.closeStartHub();
+      const welcomeDoc = currentApp.getVaultManager().getDocuments().find(d => d.id === 'doc-welcome')!;
+      const originalMd = welcomeDoc.content;
+      (currentApp as any).switchDocument(welcomeDoc);
+
+      await currentApp.saveCurrentDocument(false);
+      expect(welcomeDoc.content).toBe(originalMd);
+      expect(welcomeDoc.content.startsWith('---')).toBe(true);
+      expect(createdBlobs.length).toBe(1);
+      expect(await createdBlobs[0].text()).toBe(originalMd);
+
+      // Verify getPaperContent (used by A4 Pages view & PDF export) keeps KaTeX <svg> and top: layout
+      const paperContent = (currentApp as any).getPaperContent();
+      expect(paperContent.body).toContain('<svg');
+      expect(paperContent.body).toContain('top:');
+    } finally {
+      Object.defineProperty(proto, 'innerHTML', origInnerHtml);
+      (globalThis as any).URL = origUrl;
+    }
+  });
 });

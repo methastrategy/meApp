@@ -4,10 +4,11 @@
  * 100% In-Device Client-Side Execution
  */
 
-import { marked } from 'marked';
+import { marked, Marked } from 'marked';
 import katex from 'katex';
 import { countWordsThaiMixed } from '@mecraft/core-bridge';
 import { parseFrontMatter } from './FrontMatter.js';
+import { sanitizeDocumentHtml, decodeXmlEntities, escapeHtmlAttr } from './HtmlSanitizer.js';
 
 export interface DocumentStats {
   words: number;
@@ -159,6 +160,7 @@ export function renderMathExpression(expr: string, displayMode: boolean): string
     return katex.renderToString(expr.trim(), {
       displayMode,
       throwOnError: false,
+      trust: false,
       output: 'htmlAndMathml',
     });
   } catch (err) {
@@ -270,6 +272,265 @@ export async function renderMarkdown(markdown: string, options: RenderOptions = 
 
   const parsed = await marked.parse(textToParse, { renderer });
   return sanitizeRenderedHtml(parsed);
+}
+
+function makeUniqueTokenPrefix(source: string, base: string): string {
+  let prefix = base;
+  let counter = 0;
+  while (source.includes(prefix)) {
+    prefix = `${base}${++counter}X`;
+  }
+  return prefix;
+}
+
+/**
+ * Synchronously transforms Markdown (with optional YAML frontmatter, GFM tables,
+ * KaTeX math, code highlighting, and safe inline HTML) into sanitized rich HTML
+ * suitable for the WYSIWYG A4 paper editor and DOCX export pipeline.
+ */
+export function renderMarkdownToPaperHtml(markdown: string): string {
+  if (!markdown || typeof markdown !== 'string') return '';
+
+  const { data, content, hasFrontMatter } = parseFrontMatter(markdown);
+  let textToParse = hasFrontMatter && Object.keys(data).length > 0 ? content : markdown;
+
+  const codePrefix = makeUniqueTokenPrefix(textToParse, 'MEDOCCODEBLOCK');
+  const mathPrefix = makeUniqueTokenPrefix(textToParse, 'MEDOCMATHTOKEN');
+
+  const codeBlocks: string[] = [];
+  textToParse = textToParse.replace(/(```[\s\S]*?```|``(?:[^`\n]|`[^`\n])*?``|`[^`\n]+`)/g, (match) => {
+    const token = `${codePrefix}C${codeBlocks.length}E`;
+    codeBlocks.push(match);
+    return token;
+  });
+
+  const mathPlaceholders: Array<{ token: string; latex: string; displayMode: boolean }> = [];
+
+  textToParse = textToParse.replace(/\$\$([\s\S]+?)\$\$/g, (_, math) => {
+    const token = `${mathPrefix}D${mathPlaceholders.length}E`;
+    mathPlaceholders.push({ token, latex: math.trim(), displayMode: true });
+    return `\n\n${token}\n\n`;
+  });
+
+  textToParse = textToParse.replace(/(^|[^\$\\\w])\$([^\s\$](?:[^\$\n]*?[^\s\$])?)\$(?!\d)/g, (fullMatch, prefix, math) => {
+    if (/^\d+(?:\.\d+)?$/.test(math.trim())) {
+      return fullMatch;
+    }
+    const token = `${mathPrefix}I${mathPlaceholders.length}E`;
+    mathPlaceholders.push({ token, latex: math.trim(), displayMode: false });
+    return `${prefix}${token}`;
+  });
+
+  textToParse = textToParse.replace(new RegExp(`${codePrefix}C(\\d+)E`, 'g'), (_, idx) => {
+    return codeBlocks[parseInt(idx, 10)] ?? '';
+  });
+
+  const renderer = new marked.Renderer();
+
+  renderer.code = ({ text, lang }: { text: string; lang?: string }) => {
+    const rawLang = (lang || '').trim();
+    if (rawLang === 'mermaid') {
+      return `<div class="mermaid" style="background: #f8fafc; padding: 12px; margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 6px; white-space: pre-wrap;">${escapeHtml(text)}</div>\n`;
+    }
+    const highlighted = highlightCode(text, rawLang);
+    const langClass = rawLang ? ` language-${escapeHtmlAttr(rawLang)}` : '';
+    return `<pre class="medoc-code-block"><code class="${langClass}">${highlighted}</code></pre>\n`;
+  };
+
+  renderer.table = function (token: any): string {
+    let headerHtml = '';
+    if (token.header) {
+      headerHtml =
+        '<tr>' +
+        token.header
+          .map((cell: any) => {
+            const alignAttr = cell.align ? ` style="text-align: ${cell.align};"` : '';
+            return `<th${alignAttr}>${this.parser?.parseInline(cell.tokens) ?? escapeHtml(cell.text || '')}</th>`;
+          })
+          .join('') +
+        '</tr>';
+    }
+    let bodyHtml = '';
+    if (token.rows) {
+      bodyHtml = token.rows
+        .map(
+          (row: any) =>
+            '<tr>' +
+            row
+              .map((cell: any) => {
+                const alignAttr = cell.align ? ` style="text-align: ${cell.align};"` : '';
+                return `<td${alignAttr}>${this.parser?.parseInline(cell.tokens) ?? escapeHtml(cell.text || '')}</td>`;
+              })
+              .join('') +
+            '</tr>'
+        )
+        .join('');
+    }
+    return `<table class="medoc-paper-table"><thead>${headerHtml}</thead><tbody>${bodyHtml}</tbody></table>\n`;
+  };
+
+  renderer.blockquote = function (token: any): string {
+    const body = this.parser?.parse(token.tokens) || token.text || '';
+    return `<blockquote class="medoc-quote">${body}</blockquote>\n`;
+  };
+
+  const localMarked = new Marked({ gfm: true, breaks: true, renderer });
+  const rawHtml = localMarked.parse(textToParse, { async: false }) as string;
+
+  let safeHtml = sanitizeDocumentHtml(rawHtml);
+
+  if (mathPlaceholders.length > 0) {
+    const mathByToken = new Map<string, { latex: string; displayMode: boolean }>();
+    for (const entry of mathPlaceholders) {
+      mathByToken.set(entry.token, entry);
+      if (entry.displayMode) {
+        const rendered = renderMathExpression(entry.latex, true);
+        const blockHtml = `<div class="medoc-math-display" data-latex="${escapeHtmlAttr(entry.latex)}" contenteditable="false">${rendered}</div>`;
+        safeHtml = safeHtml.replace(`<p>${entry.token}</p>`, () => blockHtml);
+      }
+    }
+
+    const tokenRe = new RegExp(`${mathPrefix}[DI]\\d+E`, 'g');
+    safeHtml = safeHtml
+      .split(/(<[^>]+>)/g)
+      .map(part => {
+        if (!part) return part;
+        if (part.startsWith('<') && part.endsWith('>')) {
+          return part.replace(tokenRe, tok => {
+            const entry = mathByToken.get(tok);
+            if (!entry) return tok;
+            return entry.displayMode ? `$$${escapeHtmlAttr(entry.latex)}$$` : `$${escapeHtmlAttr(entry.latex)}$`;
+          });
+        }
+        return part.replace(tokenRe, tok => {
+          const entry = mathByToken.get(tok);
+          if (!entry) return tok;
+          const rendered = renderMathExpression(entry.latex, entry.displayMode);
+          return entry.displayMode
+            ? `<div class="medoc-math-display" data-latex="${escapeHtmlAttr(entry.latex)}" contenteditable="false">${rendered}</div>`
+            : `<span class="medoc-math-inline" data-latex="${escapeHtmlAttr(entry.latex)}" contenteditable="false">${rendered}</span>`;
+        });
+      })
+      .join('');
+  }
+
+  return safeHtml;
+}
+
+function readAttrValue(tagSource: string, attrName: string): string | null {
+  const re = new RegExp(`(?:^|\\s)${attrName}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i');
+  const match = re.exec(tagSource);
+  if (!match) return null;
+  return match[1] ?? match[2] ?? '';
+}
+
+function findMatchingCloseTag(html: string, startPos: number, tagName: string): { openEnd: number; closeStart: number; closeEnd: number } | null {
+  const lower = html.toLowerCase();
+  const len = html.length;
+  let pos = startPos;
+  let depth = 1;
+  const openPrefix = `<${tagName}`;
+  const closePrefix = `</${tagName}`;
+
+  while (pos < len && depth > 0) {
+    const nextLt = lower.indexOf('<', pos);
+    if (nextLt === -1) return null;
+
+    if (lower.startsWith(closePrefix, nextLt)) {
+      const after = nextLt + closePrefix.length;
+      if (after < len && /[\s>]/.test(lower[after])) {
+        const gt = html.indexOf('>', after);
+        if (gt === -1) return null;
+        depth--;
+        if (depth === 0) {
+          return { openEnd: startPos, closeStart: nextLt, closeEnd: gt + 1 };
+        }
+        pos = gt + 1;
+        continue;
+      }
+    }
+
+    if (lower.startsWith(openPrefix, nextLt)) {
+      const after = nextLt + openPrefix.length;
+      if (after < len && /[\s/>]/.test(lower[after])) {
+        const gt = html.indexOf('>', after);
+        if (gt === -1) return null;
+        depth++;
+        pos = gt + 1;
+        continue;
+      }
+    }
+
+    pos = nextLt + 1;
+  }
+
+  return null;
+}
+
+/**
+ * Sanitizes untrusted document HTML with sanitizeDocumentHtml while safely
+ * re-hydrating `.medoc-math-display` / `.medoc-math-inline` nodes from their
+ * `data-latex` attributes via KaTeX (`trust: false`) so `<svg>` roots and
+ * CSS layout positioning survive A4 pagination, PDF export, and doc switching.
+ */
+export function sanitizePaperHtmlPreservingMath(html: string): string {
+  const sanitized = sanitizeDocumentHtml(html);
+  if (!sanitized || (!sanitized.includes('medoc-math-display') && !sanitized.includes('medoc-math-inline'))) {
+    return sanitized;
+  }
+
+  const out: string[] = [];
+  let pos = 0;
+  const len = sanitized.length;
+
+  while (pos < len) {
+    const ltIdx = sanitized.indexOf('<', pos);
+    if (ltIdx === -1) {
+      out.push(sanitized.slice(pos));
+      break;
+    }
+
+    if (ltIdx > pos) {
+      out.push(sanitized.slice(pos, ltIdx));
+    }
+
+    const match = /^<(div|span)(?=\s)/i.exec(sanitized.slice(ltIdx));
+    if (!match) {
+      out.push(sanitized[ltIdx]);
+      pos = ltIdx + 1;
+      continue;
+    }
+
+    const gtIdx = sanitized.indexOf('>', ltIdx + match[0].length);
+    if (gtIdx === -1) {
+      out.push(sanitized.slice(ltIdx));
+      break;
+    }
+
+    const openTag = sanitized.slice(ltIdx, gtIdx + 1);
+    const tagName = match[1].toLowerCase();
+    const classAttr = readAttrValue(openTag, 'class') || '';
+    const classes = classAttr.split(/\s+/);
+    const isDisplay = tagName === 'div' && classes.includes('medoc-math-display');
+    const isInline = tagName === 'span' && classes.includes('medoc-math-inline');
+    const rawLatex = (isDisplay || isInline) ? readAttrValue(openTag, 'data-latex') : null;
+
+    if (rawLatex !== null && rawLatex.trim() !== '') {
+      const span = findMatchingCloseTag(sanitized, gtIdx + 1, tagName);
+      if (span) {
+        const latex = decodeXmlEntities(rawLatex);
+        const rendered = renderMathExpression(latex, isDisplay);
+        out.push(`${openTag}${rendered}</${tagName}>`);
+        pos = span.closeEnd;
+        continue;
+      }
+    }
+
+    out.push(openTag);
+    pos = gtIdx + 1;
+  }
+
+  return out.join('');
 }
 
 /**

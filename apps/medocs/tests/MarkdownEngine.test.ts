@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   renderMarkdown,
+  renderMarkdownToPaperHtml,
+  sanitizePaperHtmlPreservingMath,
   processMathInMarkdown,
   renderMathExpression,
   highlightCode,
@@ -145,6 +147,101 @@ describe('meDoc Studio — MarkdownEngine', () => {
       expect(rendered).not.toContain('onload=');
       expect(rendered).not.toContain('JAVASCRIPT:');
       expect(rendered).not.toContain('<object');
+    });
+  });
+
+  describe('Synchronous Paper WYSIWYG Conversion (renderMarkdownToPaperHtml)', () => {
+    it('strips YAML frontmatter and renders GFM tables, blockquotes, KaTeX math, and safe HTML', () => {
+      const md = `---
+title: Welcome to meDocs Studio
+tags: [markdown, katex]
+---
+
+# หัวข้อหลัก
+
+> **หมายเหตุ** สำคัญ
+
+---
+
+ราคา $100 และสมการ $E = mc^2$
+
+$$f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}}$$
+
+| คอลัมน์ 1 | คอลัมน์ 2 |
+| :--- | ---: |
+| **ค่าแรก** | 100 |
+
+<div align="center">
+
+ข้อความกลาง
+
+</div>`;
+
+      const html = renderMarkdownToPaperHtml(md);
+      expect(html).not.toContain('title: Welcome');
+      expect(html).not.toContain('tags:');
+      expect(html).toContain('<h1>หัวข้อหลัก</h1>');
+      expect(html).toContain('<blockquote class="medoc-quote">');
+      expect(html).toContain('<strong>หมายเหตุ</strong>');
+      expect(html).toContain('<hr>');
+      expect(html).toContain('$100');
+      expect(html).toContain('class="medoc-math-inline"');
+      expect(html).toContain('class="medoc-math-display"');
+      expect(html).toContain('data-latex="E = mc^2"');
+      expect(html).toContain('<table class="medoc-paper-table">');
+      expect(html).toContain('<strong>ค่าแรก</strong>');
+      expect(html).toContain('<div align="center">');
+      expect(html).not.toContain('**');
+      expect(html).not.toContain('$$');
+    });
+
+    it('preserves KaTeX structural SVG/style layout while neutralizing XSS payloads', () => {
+      const md = `# Safe
+
+$$\\sqrt{x + 1}$$
+
+<script>alert('xss')</script>
+<script>alert("$$y^2$$")</script>
+<img src="x" onerror="alert(2)" alt="$a$" />
+
+[bad](javascript:alert(3))
+<iframe src="https://evil.com">bad</iframe>`;
+
+      const html = renderMarkdownToPaperHtml(md);
+      expect(html).toContain('<h1>Safe</h1>');
+      expect(html).toContain('class="medoc-math-display"');
+      expect(html).toContain('top:');
+      expect(html).not.toContain('<script');
+      expect(html).not.toContain('alert(');
+      expect(html).not.toContain('onerror');
+      expect(html).not.toContain('javascript:');
+      expect(html).not.toContain('<iframe');
+      expect(html).toContain('alt="$a$"');
+    });
+
+    it('returns empty string for empty input and preserves code spans with dollar signs', () => {
+      expect(renderMarkdownToPaperHtml('')).toBe('');
+      const codeHtml = renderMarkdownToPaperHtml('Use `$x$` and `` `$y$` `` in code.');
+      expect(codeHtml).toContain('<code>$x$</code>');
+      expect(codeHtml).toContain('<code>`$y$`</code>');
+      expect(codeHtml).not.toContain('medoc-math-inline');
+    });
+
+    it('re-hydrates KaTeX SVG and positioning safely across sanitization while blocking injected payloads', () => {
+      const html = renderMarkdownToPaperHtml('Inline $E=mc^2$ and $$\\sqrt{x+1}$$');
+      const dirty =
+        html +
+        '<div class="medoc-math-display" onclick="alert(1)" data-latex="\\frac{a}{b}"><script>alert(2)</script><img src="x" onerror="alert(3)"></div>' +
+        '<span class="medoc-math-inline" data-latex="<script>alert(4)</script>">xss</span>' +
+        '<span class="medoc-math-inline" data-latex="\\href{javascript:alert(5)}{bad}">xss</span>';
+
+      const clean = sanitizePaperHtmlPreservingMath(dirty);
+      expect(clean).toContain('<svg');
+      expect(clean).toContain('top:');
+      expect(clean).not.toContain('onclick');
+      expect(clean).not.toContain('onerror');
+      expect(clean).not.toContain('<script');
+      expect(clean).not.toMatch(/href\s*=/i);
     });
   });
 });

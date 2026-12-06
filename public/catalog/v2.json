@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T06:10:19.331Z",
+  "generatedAt": "2026-12-05T16:18:36.531Z",
   "products": [
     {
       "id": "mecraft",
@@ -437,7 +437,7 @@
           "platform": "web",
           "type": "web-app",
           "stability": "stable",
-          "version": "1.0.4",
+          "version": "1.0.5",
           "url": "https://medocument.vercel.app/"
         },
         {

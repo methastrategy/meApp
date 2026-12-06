@@ -5,7 +5,7 @@
  */
 
 import { VaultManager, VaultDocument } from '../engines/VaultManager.js';
-import { renderMarkdown, computeDocumentStats, escapeHtml } from '../engines/MarkdownEngine.js';
+import { renderMarkdown, renderMarkdownToPaperHtml, sanitizePaperHtmlPreservingMath, computeDocumentStats, escapeHtml } from '../engines/MarkdownEngine.js';
 import { hasThaiOrNonWinAnsi, printDocument } from '../engines/PdfExporter.js';
 import { loadPaperFonts, renderPaperPages, watchPaperImages, type PaperContent } from '../engines/PaperPages.js';
 import { isPageNumberStart, MAX_PAGE_NUMBER_START } from '../engines/PageNumbering.js';
@@ -69,6 +69,7 @@ export class WriterApp {
   private renderDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingImport: { file: File; handle?: WritableFileHandle } | null = null;
   private importInProgress = false;
+  private loadedPaperState: { docId: string; sourceContent: string; normalizedHtml: string } | null = null;
 
   private ribbonToolbar = new RibbonToolbar();
   private sidebarPanel!: SidebarPanel;
@@ -582,7 +583,8 @@ export class WriterApp {
     this.statusSaveStateEl.textContent = statusLabel;
     this.vault.updateDocumentContent(this.activeDoc.id, content);
     this.textareaEl.value = content;
-    this.updateStatusTelemetry();
+    if (this.viewMode === 'pages') this.refreshPaperPages();
+    else this.updateStatusTelemetry();
     if (this.sidebarTab === 'toc') this.renderSidebar();
   }
 
@@ -844,7 +846,7 @@ export class WriterApp {
   private getPaperContent(): PaperContent {
     const { fontSize, lineHeight, textAlign } = this.paperPageEl.style;
     return {
-      body: sanitizeDocumentHtml(this.paperPageEl.innerHTML),
+      body: sanitizePaperHtmlPreservingMath(this.paperPageEl.innerHTML),
       header: sanitizeDocumentHtml(this.paperHeaderEl.innerHTML),
       footer: sanitizeDocumentHtml(this.paperFooterEl.innerHTML),
       margin: this.paperMargin,
@@ -989,11 +991,17 @@ export class WriterApp {
     const desktop = isDesktop();
     const paperHtml = this.paperPageEl.innerHTML;
     const format = doc.format ?? 'markdown';
+    const isUneditedLoadedPaper =
+      this.loadedPaperState?.docId === doc.id &&
+      this.loadedPaperState.sourceContent === doc.content &&
+      paperHtml === this.loadedPaperState.normalizedHtml;
     const unchangedMarkdown = !desktop && format === 'markdown' && !doc.content.trimStart().startsWith('<')
-      && paperHtml === this.markdownToInitialHtml(doc.content);
+      && (isUneditedLoadedPaper || paperHtml === this.markdownToInitialHtml(doc.content));
     let content = this.viewMode === 'split' ? this.textareaEl.value : unchangedMarkdown ? doc.content : paperHtml;
     if (format === 'text' && this.viewMode !== 'split') {
-      content = paperHtml === this.plainTextToHtml(doc.content) ? doc.content : this.paperPageEl.innerText;
+      content = (isUneditedLoadedPaper || paperHtml === this.plainTextToHtml(doc.content))
+        ? doc.content
+        : this.paperPageEl.innerText;
     }
     if (doc.content !== content) this.vault.updateDocumentContent(doc.id, content);
     const headerHtml = this.paperHeaderEl?.innerHTML ?? doc.headerHtml ?? '';
@@ -1139,11 +1147,12 @@ export class WriterApp {
     try {
       const src = await readImageDataUrl(file);
       if (this.activeDoc !== doc || this.modalManager.hasOpenModal()) return;
-      this.paperPageEl.focus();
-      const selection = window.getSelection();
-      if (selection && node && this.paperPageEl.contains(node)) {
+      this.paperPageEl.focus?.();
+      const selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
+      if (selection && node && this.paperPageEl.contains(node) && typeof document.createRange === 'function') {
         const range = document.createRange();
-        const maxOffset = node.nodeType === Node.TEXT_NODE ? node.textContent?.length ?? 0 : node.childNodes.length;
+        const textNodeType = typeof Node !== 'undefined' ? Node.TEXT_NODE : 3;
+        const maxOffset = node.nodeType === textNodeType ? node.textContent?.length ?? 0 : node.childNodes.length;
         range.setStart(node, Math.min(offset, maxOffset));
         range.collapse(true);
         selection.removeAllRanges();
@@ -1285,9 +1294,14 @@ export class WriterApp {
     const trimmed = doc.content.trim();
     const isHtml = trimmed.startsWith('<') || doc.format === 'docx';
     const rendered = isHtml
-      ? (doc.format === 'docx' ? doc.content : sanitizeDocumentHtml(doc.content))
+      ? (doc.format === 'docx' ? doc.content : sanitizePaperHtmlPreservingMath(doc.content))
       : this.markdownToInitialHtml(doc.content);
     this.paperPageEl.innerHTML = doc.format === 'text' ? this.plainTextToHtml(doc.content) : rendered;
+    this.loadedPaperState = {
+      docId: doc.id,
+      sourceContent: doc.content,
+      normalizedHtml: this.paperPageEl.innerHTML,
+    };
     this.textareaEl.value = doc.content;
     if (this.paperHeaderEl) this.paperHeaderEl.innerHTML = doc.headerHtml || '';
     if (this.paperFooterEl) this.paperFooterEl.innerHTML = doc.footerHtml || '';
@@ -1316,16 +1330,7 @@ export class WriterApp {
   }
 
   private markdownToInitialHtml(md: string): string {
-    return md.split('\n').map(line => {
-      const t = line.trim();
-      if (!t) return '<p><br></p>';
-      if (t.startsWith('# ')) return `<h1>${escapeHtml(t.slice(2))}</h1>`;
-      if (t.startsWith('## ')) return `<h2>${escapeHtml(t.slice(3))}</h2>`;
-      if (t.startsWith('### ')) return `<h3>${escapeHtml(t.slice(4))}</h3>`;
-      if (t.startsWith('> ')) return `<blockquote>${escapeHtml(t.slice(2))}</blockquote>`;
-      if (t.startsWith('- ')) return `<ul><li>${escapeHtml(t.slice(2))}</li></ul>`;
-      return `<p>${escapeHtml(t)}</p>`;
-    }).join('\n');
+    return renderMarkdownToPaperHtml(md);
   }
 
   public calculateA4PageCount(): number {

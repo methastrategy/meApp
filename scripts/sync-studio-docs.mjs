@@ -51,7 +51,8 @@ function buildStudioReadme(item, product, pkg, assets) {
   const displayName = product?.name ?? item.localHubFolder;
   const repoSlug = item.repo;
   const webPath = `/${appFolder}/`;
-  const webUrl = `https://mecrafts.vercel.app${webPath}`;
+  const webChannel = (product?.channels || []).find(ch => ch.platform === 'web');
+  const webUrl = webChannel?.url || `https://mecrafts.vercel.app${webPath}`;
 
   const statusBadge =
     status === 'active'

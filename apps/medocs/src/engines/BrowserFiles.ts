@@ -90,3 +90,25 @@ export function readImageDataUrl(file: File): Promise<string> {
     reader.readAsDataURL(file);
   });
 }
+
+export interface ServiceWorkerReloadGuard {
+  shouldReload: () => boolean;
+  onReload?: () => void;
+}
+
+export function attachServiceWorkerAutoReload(guard: ServiceWorkerReloadGuard): () => void {
+  if (isDesktop() || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
+    return () => {};
+  }
+  const sw = navigator.serviceWorker;
+  const hadController = Boolean(sw.controller);
+  let reloading = false;
+  const onControllerChange = () => {
+    if (!hadController || reloading || !guard.shouldReload()) return;
+    reloading = true;
+    if (guard.onReload) guard.onReload();
+    else window.location.reload();
+  };
+  sw.addEventListener?.('controllerchange', onControllerChange);
+  return () => sw.removeEventListener?.('controllerchange', onControllerChange);
+}

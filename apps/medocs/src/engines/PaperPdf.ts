@@ -1,6 +1,7 @@
 import type { PDFDocument, PDFFont, PDFPage } from 'pdf-lib';
 import { loadPaperFonts, renderPaperPages, type PaperContent } from './PaperPages.js';
 
+const TO_POINTS = 72 / 96;
 const FONT_FILES = {
   regular: 'Sarabun-Regular.ttf',
   bold: 'Sarabun-Bold.ttf',
@@ -10,8 +11,10 @@ const FONT_FILES = {
 type FontStyle = keyof typeof FONT_FILES;
 
 function fontStyle(style: CSSStyleDeclaration): FontStyle {
-  const bold = Number(style.fontWeight) >= 600;
-  const italic = style.fontStyle !== 'normal';
+  const weight = String(style.fontWeight || '').toLowerCase();
+  const bold = weight === 'bold' || weight === 'bolder' || Number(weight) >= 600;
+  const slant = String(style.fontStyle || '').toLowerCase();
+  const italic = slant === 'italic' || slant === 'oblique';
   return bold ? italic ? 'boldItalic' : 'bold' : italic ? 'italic' : 'regular';
 }
 
@@ -79,6 +82,8 @@ export async function exportPaperPdf(container: HTMLElement, title: string, cont
   const doc = container.ownerDocument;
   const stage = doc.createElement('div');
   stage.className = 'medoc-a4-stack medoc-a4-measure';
+  stage.style.opacity = '0';
+  stage.style.visibility = 'visible';
   stage.setAttribute('aria-hidden', 'true');
   container.append(stage);
 
@@ -89,7 +94,9 @@ export async function exportPaperPdf(container: HTMLElement, title: string, cont
       loadPaperFonts(doc.fonts),
     ]);
     renderPaperPages(stage, content);
-    const loadedImages = Array.from(stage.querySelectorAll('img'), img => img.decode());
+    const loadedImages = Array.from(stage.querySelectorAll('img'), img =>
+      typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve(),
+    );
     if (loadedImages.length) {
       await Promise.all(loadedImages);
       renderPaperPages(stage, content);
@@ -114,10 +121,24 @@ export async function exportPaperPdf(container: HTMLElement, title: string, cont
     const canvas = doc.createElement('canvas');
     const metrics = canvas.getContext('2d');
     if (!metrics) throw new Error('Text measurement is unavailable');
-    const toPoints = 72 / 96;
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
     const parseColor = (color: string) => {
-      const [r, g, b, alpha = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
-      return { color: rgb((r ?? 0) / 255, (g ?? 0) / 255, (b ?? 0) / 255), alpha };
+      const match = /^rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/i.exec(
+        (color || '').trim(),
+      );
+      if (!match) return { color: rgb(0, 0, 0), alpha: 0 };
+      const [, r, g, b, a] = match;
+      const red = Number(r);
+      const green = Number(g);
+      const blue = Number(b);
+      const alpha = a === undefined ? 1 : Number(a);
+      if (![red, green, blue, alpha].every(Number.isFinite)) {
+        return { color: rgb(0, 0, 0), alpha: 0 };
+      }
+      return {
+        color: rgb(clamp(red / 255), clamp(green / 255), clamp(blue / 255)),
+        alpha: clamp(alpha),
+      };
     };
 
     for (const card of stage.querySelectorAll<HTMLElement>('.medoc-a4-card')) {
@@ -125,33 +146,40 @@ export async function exportPaperPdf(container: HTMLElement, title: string, cont
       const [width, height] = content.orientation === 'landscape' ? [297, 210] : [210, 297];
       const page = pdf.addPage([width * 72 / 25.4, height * 72 / 25.4]);
       const box = (rect: DOMRect) => ({
-        x: (rect.left - bounds.left) * toPoints,
-        y: page.getHeight() - (rect.bottom - bounds.top) * toPoints,
-        width: rect.width * toPoints,
-        height: rect.height * toPoints,
+        x: (rect.left - bounds.left) * TO_POINTS,
+        y: page.getHeight() - (rect.bottom - bounds.top) * TO_POINTS,
+        width: rect.width * TO_POINTS,
+        height: rect.height * TO_POINTS,
       });
       drawBlockStyles(card, page, box, parseColor);
       for (const image of card.querySelectorAll('img')) {
+        if (isHiddenInCard(image, card)) continue;
         const rect = image.getBoundingClientRect();
-        if (!rect.width || !rect.height) continue;
-        const embedded = await embedImage(pdf, image);
-        const position = box(rect);
-        const fit = embedded.scaleToFit(position.width, position.height);
-        page.drawImage(embedded, {
-          x: position.x + (position.width - fit.width) / 2,
-          y: position.y + (position.height - fit.height) / 2,
-          ...fit,
-        });
+        if (!rect.width || !rect.height || !image.naturalWidth || !image.naturalHeight) continue;
+        try {
+          const embedded = await embedImage(pdf, image);
+          const position = box(rect);
+          const fit = embedded.scaleToFit(position.width, position.height);
+          page.drawImage(embedded, {
+            x: position.x + (position.width - fit.width) / 2,
+            y: position.y + (position.height - fit.height) / 2,
+            ...fit,
+          });
+        } catch {
+          // Skip unreadable or offline external images without aborting PDF export
+        }
       }
 
       const walker = doc.createTreeWalker(card, NodeFilter.SHOW_TEXT);
       let currentFont: PDFFont | undefined;
       for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
-        if (!node.data.trim() || !node.parentElement) continue;
-        const style = getComputedStyle(node.parentElement);
+        const parent = node.parentElement;
+        if (!node.data.trim() || !parent) continue;
+        if (parent.closest?.('.katex-mathml') || isHiddenInCard(parent, card)) continue;
+        const style = getComputedStyle(parent);
         const font = await getFont(fontStyle(style));
-        const size = parseFloat(style.fontSize);
-        metrics.font = `${style.fontStyle} ${style.fontWeight} ${size}px "meDocs Sarabun"`;
+        const size = parseFloat(style.fontSize) || 16;
+        metrics.font = `${style.fontStyle || 'normal'} ${style.fontWeight || '400'} ${size}px "meDocs Sarabun"`;
         const ascent = metrics.measureText('ทดสอบABC').fontBoundingBoxAscent ?? size * 0.8;
         for (const line of textLines(node)) {
           const text = line.text.replace(/[\u200b\u00ad]/g, '').replace(/[\r\n\t]/g, ' ');
@@ -163,8 +191,8 @@ export async function exportPaperPdf(container: HTMLElement, title: string, cont
           }
           page.drawText(text, {
             x: position.x,
-            y: page.getHeight() - (line.rect.top - bounds.top + ascent) * toPoints,
-            size: size * toPoints,
+            y: page.getHeight() - (line.rect.top - bounds.top + ascent) * TO_POINTS,
+            size: size * TO_POINTS,
             color: parseColor(style.color).color,
           });
         }
@@ -176,6 +204,19 @@ export async function exportPaperPdf(container: HTMLElement, title: string, cont
   }
 }
 
+function isHiddenInCard(element: Element, card: HTMLElement): boolean {
+  if (element.closest?.('[hidden]')) return true;
+  const style = getComputedStyle(element);
+  if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) <= 0) return true;
+  let cur = element.parentElement;
+  while (cur && cur !== card) {
+    const ancestorStyle = getComputedStyle(cur);
+    if (ancestorStyle.display === 'none' || parseFloat(ancestorStyle.opacity) <= 0) return true;
+    cur = cur.parentElement;
+  }
+  return false;
+}
+
 function drawBlockStyles(
   card: HTMLElement,
   page: PDFPage,
@@ -183,15 +224,61 @@ function drawBlockStyles(
   parseColor: (color: string) => { color: import('pdf-lib').RGB; alpha: number },
 ): void {
   for (const element of card.querySelectorAll('th, td, hr, pre, blockquote, [style]')) {
+    if (isHiddenInCard(element, card)) continue;
     const style = getComputedStyle(element);
     const rect = box(element.getBoundingClientRect());
-    if (!rect.width || !rect.height) continue;
+    if (rect.width <= 0 && rect.height <= 0) continue;
     const fill = parseColor(style.backgroundColor);
-    const border = parseColor(style.borderTopColor);
-    const thickness = parseFloat(style.borderTopWidth) * 0.75;
-    if (fill.alpha > 0) page.drawRectangle({ ...rect, color: fill.color, opacity: fill.alpha });
-    if (thickness > 0 && border.alpha > 0) {
-      page.drawRectangle({ ...rect, borderColor: border.color, borderWidth: thickness });
+    if (rect.width > 0 && rect.height > 0 && fill.alpha > 0) {
+      page.drawRectangle({ ...rect, color: fill.color, opacity: fill.alpha });
+    }
+    const sides = [
+      {
+        span: rect.width > 0,
+        width: style.borderTopWidth,
+        color: style.borderTopColor,
+        borderStyle: style.borderTopStyle,
+        start: { x: rect.x, y: rect.y + rect.height },
+        end: { x: rect.x + rect.width, y: rect.y + rect.height },
+      },
+      {
+        span: rect.height > 0,
+        width: style.borderRightWidth,
+        color: style.borderRightColor,
+        borderStyle: style.borderRightStyle,
+        start: { x: rect.x + rect.width, y: rect.y },
+        end: { x: rect.x + rect.width, y: rect.y + rect.height },
+      },
+      {
+        span: rect.width > 0,
+        width: style.borderBottomWidth,
+        color: style.borderBottomColor,
+        borderStyle: style.borderBottomStyle,
+        start: { x: rect.x, y: rect.y },
+        end: { x: rect.x + rect.width, y: rect.y },
+      },
+      {
+        span: rect.height > 0,
+        width: style.borderLeftWidth,
+        color: style.borderLeftColor,
+        borderStyle: style.borderLeftStyle,
+        start: { x: rect.x, y: rect.y },
+        end: { x: rect.x, y: rect.y + rect.height },
+      },
+    ];
+    for (const side of sides) {
+      if (!side.span || side.borderStyle === 'none' || side.borderStyle === 'hidden') continue;
+      const thickness = parseFloat(side.width || '0') * TO_POINTS;
+      if (!(thickness > 0)) continue;
+      const border = parseColor(side.color || '');
+      if (!(border.alpha > 0)) continue;
+      page.drawLine({
+        start: side.start,
+        end: side.end,
+        thickness,
+        color: border.color,
+        opacity: border.alpha,
+      });
     }
   }
 }

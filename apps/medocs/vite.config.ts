@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => ({
   base: mode === 'standalone' ? '/' : './',
   publicDir: 'web-public',
   plugins: mode === 'standalone' ? [VitePWA({
+    registerType: 'autoUpdate',
     scope: '/',
     manifest: {
       id: '/',
@@ -31,6 +32,7 @@ export default defineConfig(({ mode }) => ({
     workbox: {
       cleanupOutdatedCaches: true,
       clientsClaim: true,
+      skipWaiting: true,
       globPatterns: ['**/*.{html,js,css,png,woff,woff2,ttf}'],
       navigateFallback: 'index.html',
       runtimeCaching: [

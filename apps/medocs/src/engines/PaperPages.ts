@@ -105,6 +105,16 @@ function splitBlock(block: Node, body: HTMLElement): DocumentFragment | null {
   return range.cloneContents();
 }
 
+function hasVisibleContent(node: Node | null): boolean {
+  if (!node) return false;
+  if (node.nodeType === Node.TEXT_NODE) return Boolean(node.textContent?.trim());
+  if (node instanceof Element && node.matches('img, hr, table, svg, canvas')) return true;
+  for (const child of node.childNodes) {
+    if (hasVisibleContent(child)) return true;
+  }
+  return false;
+}
+
 export function renderPaperPages(target: HTMLElement, content: PaperContent): HTMLElement[] {
   const doc = target.ownerDocument;
   const source = doc.createElement('div');
@@ -153,7 +163,7 @@ export function renderPaperPages(target: HTMLElement, content: PaperContent): HT
       }
       while (body.scrollHeight > body.clientHeight + 1 && body.clientHeight > 0) {
         const remainder = splitBlock(block, body);
-        if (!remainder?.hasChildNodes()) {
+        if (!hasVisibleContent(remainder)) {
           if (body.childNodes.length > 1 && !remainder) {
             body = addPage();
             body.append(block);
@@ -164,11 +174,11 @@ export function renderPaperPages(target: HTMLElement, content: PaperContent): HT
           break;
         }
         body = addPage();
-        if (remainder.childNodes.length === 1) {
-          block = remainder.firstChild!;
+        if (remainder!.childNodes.length === 1) {
+          block = remainder!.firstChild!;
         } else {
           const wrapper = doc.createElement('div');
-          wrapper.append(remainder);
+          wrapper.append(remainder!);
           block = wrapper;
         }
         body.append(block);
