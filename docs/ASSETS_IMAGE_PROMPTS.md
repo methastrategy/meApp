@@ -1,11 +1,11 @@
-# 🎨 meCraft Suite — Official AI Image Generation Prompts (Hyper-Realistic Thai Luxury)
+# 🎨 meApp Suite — Official AI Image Generation Prompts (Hyper-Realistic Thai Luxury)
 
 > **Visual Direction:** Strictly **NON-ANIME, NON-CARTOON**.  
 > **Style Pillars:** 8K Photorealistic, Octane Render, Physically Based Rendering (PBR), Cinematic Volumetric Studio Lighting, Luxury OLED Obsidian Black & 24K Polished Gold, Royal Thai Craftsmanship (พญาครุฑ, พญานาค, ลายกนกเปลวเพลิง, ลายผ้าไหมไทยยกดอก).
 
 ---
 
-## 1. 🌟 meCraft Master Suite Hero Banner (GitHub & Website Header)
+## 1. 🌟 meApp Master Suite Hero Banner (GitHub & Website Header)
 *Aspect Ratio: 16:9 or 21:9 — Perfect for GitHub README header and `mecrafts.vercel.app` hero section.*
 
 ### Midjourney v6 / Flux.1 Prompt:
@@ -20,7 +20,7 @@ A panoramic, ultra-photorealistic 8K banner showcasing a high-end software suite
 
 ---
 
-## 2. 🚀 meCraft Ecosystem Master Logo / App Icon (Launcher & Favicon)
+## 2. 🚀 meApp Ecosystem Master Logo / App Icon (Launcher & Favicon)
 *Aspect Ratio: 1:1 — Icon for desktop launcher, taskbar, browser favicon, and social avatar.*
 
 ### Midjourney v6 / Flux.1 Prompt:

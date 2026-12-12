@@ -71,7 +71,7 @@ function buildStudioReadme(item, product, pkg, assets) {
   const statusNotice =
     status === 'active'
       ? winChannel
-        ? `> **Active Production Studio:** Available on Web ([${webUrl}](${webUrl})) and Windows (\`${path.basename(winChannel.url)}\` via [meCraft Releases](https://github.com/methastrategy/meCraft/releases)).`
+        ? `> **Active Production Studio:** Available on Web ([${webUrl}](${webUrl})) and Windows (\`${path.basename(winChannel.url)}\` via [meApp Releases](https://github.com/methastrategy/meCraft/releases)).`
         : `> **Active Web Studio:** Available directly on Web ([${webUrl}](${webUrl})) with 100% client-side in-device execution.`
       : `> [!NOTE]\n> **Preview Shell:** Currently a UI/UX workbench built on \`@mecraft/studio-shell\` and \`@mecraft/ui-tokens\`. Standalone Windows installers are not yet published for this preview studio.`;
 
@@ -121,11 +121,11 @@ ${specRows}` : ''}
 
 ## 🛠️ Build & Development
 
-This studio shares workspace packages (\`@mecraft/core-bridge\`, \`@mecraft/ui-tokens\`, \`@mecraft/studio-shell\`) from the main **meCraft** monorepo. To install dependencies and run locally, clone the monorepo:
+This studio shares workspace packages (\`@mecraft/core-bridge\`, \`@mecraft/ui-tokens\`, \`@mecraft/studio-shell\`) from the main **meApp** monorepo. To install dependencies and run locally, clone the monorepo:
 
 \`\`\`bash
 git clone https://github.com/methastrategy/meCraft.git
-cd meCraft
+cd meApp
 npm install
 
 # Run Web Dev Server

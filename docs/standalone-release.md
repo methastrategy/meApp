@@ -1,6 +1,6 @@
 # Standalone release migration
 
-The meCraft portal and catalog remain in this repository. The public Launcher repository publishes the shell consumed by the portal. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
+The meApp portal and catalog remain in this repository. The public Launcher repository publishes the shell consumed by the portal. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
 
 ## Rollback baseline
 

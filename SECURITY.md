@@ -1,13 +1,13 @@
-# Security Policy — meCraft
+# Security Policy — meApp
 
-The [meCraft Privacy Policy](https://mecrafts.vercel.app/privacy/) explains how local tools, optional sign-in, and online services handle data.
+The [meApp Privacy Policy](https://mecrafts.vercel.app/privacy/) explains how local tools, optional sign-in, and online services handle data.
 
 ## 🔒 Reporting a Vulnerability
 
-If you discover a security vulnerability or potential privacy leakage in meCraft, please report it responsibly:
+If you discover a security vulnerability or potential privacy leakage in meApp, please report it responsibly:
 
 - **Email:** `methastrategy@gmail.com`
-- **Subject:** `[SECURITY] meCraft Vulnerability Report`
+- **Subject:** `[SECURITY] meApp Vulnerability Report`
 
 Please include:
 - A description of the vulnerability and affected component.

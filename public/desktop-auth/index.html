@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>meCraft · กำลังเข้าสู่ระบบ / Desktop Sign-In</title>
+  <title>meApp · กำลังเข้าสู่ระบบ / Desktop Sign-In</title>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -75,9 +75,9 @@
 </head>
 <body>
   <div class="card">
-    <img src="/branding/mecraft-suite.png" class="logo" alt="meCraft" onerror="this.style.display='none'">
+    <img src="/branding/mecraft-suite.png" class="logo" alt="meApp" onerror="this.style.display='none'">
     <div class="spinner" id="spinner"></div>
-    <h1 id="title">กำลังเข้าสู่ระบบ meCraft</h1>
+    <h1 id="title">กำลังเข้าสู่ระบบ meApp</h1>
     <p id="status">กำลังส่งผลการยืนยันตัวตนกลับไปยังโปรแกรมบน Windows…</p>
     <a id="btn-manual" class="btn-manual" href="#">คลิกที่นี่เพื่อกลับสู่โปรแกรม</a>
   </div>
@@ -104,7 +104,7 @@
     } else {
       spinnerEl.style.display = 'none';
       titleEl.textContent = 'การเข้าสู่ระบบถูกยกเลิก';
-      statusEl.textContent = 'ไม่พบรหัสยืนยันตัวตนหรือคำขอหมดอายุ กรุณากลับไปที่หน้าต่าง meCraft แล้วลองใหม่อีกครั้ง';
+      statusEl.textContent = 'ไม่พบรหัสยืนยันตัวตนหรือคำขอหมดอายุ กรุณากลับไปที่หน้าต่าง meApp แล้วลองใหม่อีกครั้ง';
     }
   </script>
 </body>

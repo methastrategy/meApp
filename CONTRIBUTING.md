@@ -1,6 +1,6 @@
-# Contributing to meCraft
+# Contributing to meApp
 
-Thank you for your interest in contributing to **meCraft**! We welcome contributions to improve our 100% client-side, private-by-design document and photo engineering suite.
+Thank you for your interest in contributing to **meApp**! We welcome contributions to improve our 100% client-side, private-by-design document and photo engineering suite.
 
 ---
 
@@ -24,7 +24,7 @@ Before contributing, please review our core engineering invariants:
    - Design tokens must be imported from `@mecraft/ui-tokens` as the single source of truth.
 
 5. **Architectural References:**
-   - Review the [meCraft Blueprint](docs/meCrafts-architecture.md) before altering cross-package interfaces or planning milestones.
+   - Review the [meApp Blueprint](docs/meApp-architecture.md) before altering cross-package interfaces or planning milestones.
    - Review [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) before styling new UI surfaces.
 
 ---
@@ -40,7 +40,7 @@ Before contributing, please review our core engineering invariants:
 ```bash
 # Clone the repository
 git clone https://github.com/methastrategy/meCraft.git
-cd meCraft
+cd meApp
 
 # Install and link all workspace packages
 npm ci
