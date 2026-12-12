@@ -3,138 +3,138 @@
   "artifacts": [
     {
       "id": "launcher",
-      "repo": "methastrategy/meCraft-Launcher",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "8b699614d1ba74f4a57151d8a8d04d28507ae856",
+      "repo": "methastrategy/meApps",
+      "tag": "launcher-web-v1.15.1-meapps.1",
+      "commit": "aaf0df30f691590f978f3cd6cab07a1138866d0e",
       "asset": "mecraft-launcher-web.zip",
-      "size": 120062325,
-      "sha256": "ccffff1d733448dadb72eacc813b18996ab2a3c395c523835026b08ec40a66af"
+      "size": 119022635,
+      "sha256": "b9dec4a66dfcafa8002fd77e4246e1f8f01ff6d87764fe5467f884b0fd195cb3"
     },
     {
       "id": "me3d",
       "repo": "methastrategy/me3D",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "95d63b6103cfeb8bc5c80de78790c761aaa74b8f",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "6edde48f79a60187c1b7c9df70307bcf6a9f5c77",
       "asset": "mecraft-me3d-web.zip",
-      "size": 36078,
-      "sha256": "aad11a2e68c0647fbb2361da53c6fb18641995f0384ad56d3fdc4203117481b0"
+      "size": 36083,
+      "sha256": "4829585cb2fbf70c922571a051a8d9c793214b373bf61854895f83809931f32f"
     },
     {
       "id": "meaudio",
       "repo": "methastrategy/meAudio",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "075a5f5bd473c76d03901b56e4bf62cdab3bd9ca",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "93e9b538404e58057665110304ea48b9eb275564",
       "asset": "mecraft-meaudio-web.zip",
-      "size": 36943,
-      "sha256": "309460f804d60b7885e2c935ab9dd94a89ce10283741f18d5ac34d574ab775c0"
+      "size": 36947,
+      "sha256": "513bba4dc69dfd0a2017fc499985c34f0500044739ef282613e6e9042816dd7a"
     },
     {
       "id": "medeck",
       "repo": "methastrategy/meDeck",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "ab2d5eda10048f5318793692af21fbbf88db0679",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "9724600393bc95c2eb36208df0050089b21749ab",
       "asset": "mecraft-medeck-web.zip",
-      "size": 27237,
-      "sha256": "57e68477e4353ae44e6e004a9f4854df080c29eed87bb18c8322e17f795ad1d4"
+      "size": 27241,
+      "sha256": "52fa9847a47198262be56968a4ce12c9a03b4b9508ff455f0b237bdc42ab4efa"
     },
     {
       "id": "medesign",
       "repo": "methastrategy/meDesign",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "ac3bb78325475b41fff7cb3528341163d1e8764f",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "fc1f7f14fd5eb0ebf27f8efe33492648d8e2575d",
       "asset": "mecraft-medesign-web.zip",
-      "size": 34023,
-      "sha256": "93261c67208d3b5c084fb8433d5894d500431b8e6c44c1208785f36b8fca20b6"
+      "size": 34025,
+      "sha256": "2f3b4d951499122ff350454d4f322fce2876e37674c5b6d4ea1a215c9bf4be85"
     },
     {
       "id": "medocs",
       "repo": "methastrategy/meDocs",
-      "tag": "web-v1.0.0-meapp.1",
-      "commit": "f10a4096f4fc7ed48d7bd7cc95902af5d1c44df3",
+      "tag": "web-v1.0.0-meapps.1",
+      "commit": "0112691d177fb35e40e333e4c6bc3bd0a5150bb6",
       "asset": "mecraft-medocs-web.zip",
-      "size": 2188341,
-      "sha256": "38cc2e1fd504a5631a2bbd48984370188c10e17f00263f8764eb6f9c95459992"
+      "size": 2188348,
+      "sha256": "d6bc80a35a34ca4a483b7959a5289e70cf5e2ae650021318f2165510b6f695f1"
     },
     {
       "id": "medrop",
       "repo": "methastrategy/meDrop",
-      "tag": "web-v1.0.0-meapp.1",
-      "commit": "ab9de6e0cb423a0d18438407b5bfcd9318cabc02",
+      "tag": "web-v1.0.0-meapps.1",
+      "commit": "1e9763090156fcfbe54847e04cb0f68f751c8806",
       "asset": "mecraft-medrop-web.zip",
-      "size": 118185300,
-      "sha256": "b7dfb350395d03c03828f6f5581c17867b8350cb1b7032e4fe997ed83e4b0a1f"
+      "size": 118185304,
+      "sha256": "a5dff7069a6544926cf8201e20b7d7f40fa121fd4aa4fe4ee977f3d258c40a15"
     },
     {
       "id": "mefilm",
       "repo": "methastrategy/meFilm",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "4395ca76269e21c8da5c88964f5e25d27420ec11",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "13a3a58aa8850b62388ea85d0226ebc28a935fec",
       "asset": "mecraft-mefilm-web.zip",
-      "size": 38095,
-      "sha256": "22eac9a15e88c87d57b864e51036bd5e41c40c2a29dbceed4114034c7cee3a9e"
+      "size": 38096,
+      "sha256": "f53a9a8b600d02271912319e6695ac0c09860d30ea98500089c2eeb860e8befe"
     },
     {
       "id": "meide",
       "repo": "methastrategy/meIde",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "d684c5305775d519ad0de24158b292768796b9b8",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "8d60002b93efdafaa3fd69f6d520a8c6e453ecf9",
       "asset": "mecraft-meide-web.zip",
-      "size": 400188,
-      "sha256": "663584c27844e9a6ad8458d3438beebfe054b83c078d906ff7385ba7a053fbdb"
+      "size": 400193,
+      "sha256": "38c3702254ae416c51c4c67c41e872c4a0dda576c68c96564ebfc705ca1e0887"
     },
     {
       "id": "melight",
       "repo": "methastrategy/meLight",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "543797280f568079376cce3ab2143dfbf73abfa4",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "84a7073164ddd771315bb6631fbc601900018858",
       "asset": "mecraft-melight-web.zip",
-      "size": 40302,
-      "sha256": "42233278f3f07d1c57d08ff2af8b8cdd3e8dfd01e8eb7eed83c7d5cc3e7cd943"
+      "size": 40305,
+      "sha256": "d7b78538ea98622a5225bd349a45cb2e96bb375c2cada2739c83cb5e78adae6b"
     },
     {
       "id": "memotion",
       "repo": "methastrategy/meMotion",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "4e14f12b3589733062cebce43384072df8ec7b84",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "69f9a28055f653923e42ac6c68b389a0f3473922",
       "asset": "mecraft-memotion-web.zip",
-      "size": 36286,
-      "sha256": "33696ccda332798b0f02771232b8915a0ff5c051f0a828bd7b32cfc4270f5ef5"
+      "size": 36288,
+      "sha256": "77642bf49aea678a1831cd8d90f0cfaca0d8b05f9ffcade589015e5ecafa2fe3"
     },
     {
       "id": "mepdf",
       "repo": "methastrategy/mePdf",
-      "tag": "web-v1.0.0-meapp.1",
-      "commit": "045987b845550a216f5efa50137dc67bad381c35",
+      "tag": "web-v1.0.0-meapps.1",
+      "commit": "8a95b5eed974a3c20e513f61809c8a5fbbb994c9",
       "asset": "mecraft-mepdf-web.zip",
-      "size": 127074014,
-      "sha256": "feec89f98810d40500212ba38d86a7cc55dad34edfc6eeba370f28d95366fe10"
+      "size": 127074015,
+      "sha256": "5675c72aa8a716aa91c715f130bec7d992b276b443db3c5294a37a1408bbf0f3"
     },
     {
       "id": "mephoto",
       "repo": "methastrategy/mePhoto",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "0ea362b6c4b7799145c2d4c958d1b5241ffd9ba3",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "665153c239bbebe2fad6bb262a7a0a1c6da362a4",
       "asset": "mecraft-mephoto-web.zip",
-      "size": 118204855,
-      "sha256": "d847e5422b73b21f6073463cde98c2c407d1de7907e50a1e21dc4542bf7925c2"
+      "size": 118204862,
+      "sha256": "b6a000d439dc6948789ff65410a0d76d74ab518f79192c091f59917f48e16b8a"
     },
     {
       "id": "mesheet",
       "repo": "methastrategy/meSheet",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "3eb6cb0390452271469c2a7f8a2d92662a59567f",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "0f53250341630434397ed1cf9982fe4cdd8ea40e",
       "asset": "mecraft-mesheet-web.zip",
-      "size": 27681,
-      "sha256": "f6c81d286e81b0051277ed9866fb93bdda659a46a1cdfad7cd8d9b2429b6ebca"
+      "size": 27684,
+      "sha256": "2a19d9f681062177e864a95bb773418bbe42259341ccd0a98ebb0cd92089a136"
     },
     {
       "id": "mevector",
       "repo": "methastrategy/meVector",
-      "tag": "web-v1.0.2-meapp.1",
-      "commit": "6754bd01a7b66158af2cd0b82efc6f0ca7ae7bb1",
+      "tag": "web-v1.0.2-meapps.1",
+      "commit": "f6e415d863a3ecadb4072763f1b59eb5900941b5",
       "asset": "mecraft-mevector-web.zip",
-      "size": 35428,
-      "sha256": "0d8d51f661e1754ada2c4d3505082ada7f1e8e3d8f9e9c66a57903a38ef35e47"
+      "size": 35432,
+      "sha256": "2bda04bbcc2cec81475334c6e1dc86ff7cf5462535928a2febb7764086827c18"
     }
   ]
 }

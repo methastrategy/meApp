@@ -1,6 +1,6 @@
 # Standalone release migration
 
-The meApps portal and catalog remain in this repository. The source for the Windows Launcher and its web shell lives in launcher/ in this repository. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
+The portal, catalog, Windows Launcher, and its web shell are developed in this repository. Launcher source lives in launcher/. Studio repositories publish web builds independently. The production catalog and stable updater are served at https://meapps.vercel.app. Existing Launcher versions with the old hostname require that alias to reach the catalog and update feed.
 
 ## Rollback baseline
 
@@ -17,4 +17,4 @@ The meApps portal and catalog remain in this repository. The source for the Wind
 4. Use each application's own Windows workflow for candidate verification. The Launcher's `unsigned-qa` job tests a private candidate on a disposable Windows runner. Windows `1.14.2` remains the public manual installer. Public signing and switching the stable updater require trusted signing and a verified upgrade from existing installations.
 5. Roll back a website deployment to the previous known-good Vercel deployment and revert the portal lock PR if needed. Switch the stable manifest and signature only as a verified pair. Keep existing installer releases available.
 
-The last portal commit that retained the legacy source tree was `20451d7789252286a812107f5bcfc6d8040c35d1`. Use the standalone repositories for app changes. Working branches and releases remain in Git history.
+The last portal commit that retained the legacy source tree was `20451d7789252286a812107f5bcfc6d8040c35d1`. Use launcher/ for Launcher changes and the standalone repositories for Studio changes. Working branches and releases remain in Git history.
