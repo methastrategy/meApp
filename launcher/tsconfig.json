@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "noEmit": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@mecraft/core-bridge": ["./packages/core-bridge/src/index.ts"],
+      "@mecraft/core-bridge/*": ["./packages/core-bridge/src/*"],
+      "@mecraft/ui-tokens": ["./packages/ui-tokens/src/index.ts"],
+      "@mecraft/ui-tokens/*": ["./packages/ui-tokens/*"],
+      "@mecraft/photo-core": ["./packages/photo-core/src/index.ts"],
+      "@mecraft/photo-core/*": ["./packages/photo-core/src/*"],
+      "@mecraft/studio-shell": ["./packages/studio-shell/src/index.ts"],
+      "@mecraft/studio-shell/*": ["./packages/studio-shell/src/*"],
+      "@mecraft/mevector": ["./studios/mevector/src/index.ts"],
+      "@mecraft/me3d": ["./studios/me3d/src/index.ts"],
+      "@mecraft/meaudio": ["./studios/meaudio/src/index.ts"],
+      "@mecraft/medeck": ["./studios/medeck/src/index.ts"],
+      "@mecraft/medesign": ["./studios/medesign/src/index.ts"],
+      "@mecraft/mefilm": ["./studios/mefilm/src/index.ts"],
+      "@mecraft/melight": ["./studios/melight/src/index.ts"],
+      "@mecraft/memotion": ["./studios/memotion/src/index.ts"],
+      "@mecraft/mesheet": ["./studios/mesheet/src/index.ts"],
+      "@mecraft/medocs": ["./studios/medocs/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests"]
+}

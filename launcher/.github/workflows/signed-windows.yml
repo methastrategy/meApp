@@ -1,0 +1,173 @@
+name: Build signed Launcher preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Installer validation mode
+        type: choice
+        required: true
+        options: [signed, unsigned-qa]
+        default: unsigned-qa
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launcher-windows-${{ inputs.mode }}
+
+jobs:
+  authenticode:
+    if: inputs.mode == 'signed' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check SignPath and updater configuration
+        shell: pwsh
+        env:
+          HAS_SIGNPATH_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+          HAS_UPDATER_KEY: ${{ secrets.MECRAFT_UPDATER_PRIVATE_KEY != '' && secrets.MECRAFT_UPDATER_PRIVATE_KEY_PASSWORD != '' }}
+          SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          SIGNPATH_PROJECT_SLUG: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          SIGNPATH_SIGNING_POLICY_SLUG: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          SIGNPATH_ARTIFACT_CONFIGURATION_SLUG: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          PUBLISHER_THUMBPRINT: ${{ vars.MECRAFT_SIGNING_THUMBPRINT }}
+        run: |
+          if ($env:HAS_SIGNPATH_TOKEN -ne 'true' -or $env:HAS_UPDATER_KEY -ne 'true' -or
+              -not $env:SIGNPATH_ORGANIZATION_ID -or -not $env:SIGNPATH_PROJECT_SLUG -or
+              -not $env:SIGNPATH_SIGNING_POLICY_SLUG -or -not $env:SIGNPATH_ARTIFACT_CONFIGURATION_SLUG -or
+              $env:PUBLISHER_THUMBPRINT -notmatch '^[0-9A-Fa-f]{40}$' -or $env:PUBLISHER_THUMBPRINT -match '^0{40}$') {
+            throw 'Configure the approved SignPath project, trusted publisher and existing updater secrets before requesting a signed preview.'
+          }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - name: Verify update worker and rollback
+        shell: powershell
+        run: ./src-tauri/tests/update-worker.test.ps1
+
+      - name: Build the unsigned installer for SignPath
+        id: unsigned
+        shell: pwsh
+        run: |
+          npm run desktop:build -- --ci --bundles nsis
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Content -Raw 'package.json' | ConvertFrom-Json).version
+          $installer = Get-Item -LiteralPath "src-tauri/target/release/bundle/nsis/meApp_${version}_x64-setup.exe"
+          $productVersion = $installer.VersionInfo.ProductVersion
+          if ($installer.VersionInfo.ProductName -cne 'meApp' -or
+              $productVersion -notmatch ('^' + [regex]::Escape($version) + '(\.0)?$')) {
+            throw 'The installer PE metadata does not match the Launcher.'
+          }
+          New-Item -ItemType Directory -Path 'signpath-input' | Out-Null
+          Copy-Item -LiteralPath $installer.FullName -Destination 'signpath-input/mecraft.exe'
+          "product-version=$productVersion" >> $env:GITHUB_OUTPUT
+
+      - name: Upload only the unsigned NSIS installer
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mecraft-signpath-input
+          path: signpath-input/mecraft.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Request SignPath Authenticode signing
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.artifact.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1200
+          output-artifact-directory: signpath-output
+          parameters: |
+            version: ${{ toJSON(steps.unsigned.outputs.product-version) }}
+
+      - name: Transfer only the Authenticode-signed installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: mecraft-signpath-signed
+          path: signpath-output/mecraft.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  updater-preview:
+    needs: authenticode
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: mecraft-signpath-signed
+          path: signpath-output
+      - name: Verify Authenticode, then sign the updater manifest and installer
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.MECRAFT_UPDATER_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.MECRAFT_UPDATER_PRIVATE_KEY_PASSWORD }}
+          MECRAFT_SIGNING_THUMBPRINT: ${{ vars.MECRAFT_SIGNING_THUMBPRINT }}
+        run: ./scripts/finalize-signed-preview.ps1 -SignedInstaller 'signpath-output/mecraft.exe'
+
+      - name: Verify clean installation and upgrades on the Windows runner
+        run: node scripts/test-windows-install.cjs launcher-preview-artifacts/mecraft.exe
+
+      - name: Upload the verified preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: mecraft-launcher-signed-preview
+          path: launcher-preview-artifacts/
+          if-no-files-found: error
+          retention-days: 1
+
+  unsigned-install-qa:
+    if: inputs.mode == 'unsigned-qa'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - name: Build a private unsigned installer and test it on the runner
+        shell: pwsh
+        run: |
+          npm run desktop:build -- --ci --bundles nsis
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Content -Raw 'package.json' | ConvertFrom-Json).version
+          node scripts/test-windows-install.cjs "src-tauri/target/release/bundle/nsis/meApp_${version}_x64-setup.exe"
