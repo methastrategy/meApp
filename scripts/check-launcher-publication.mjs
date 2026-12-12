@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const endpoint = 'https://meapps.vercel.app/updates/launcher/preview.json';
+const updateDirectory = 'https://meapps.vercel.app/updates/launcher/';
 const permittedHosts = new Set(['meapps.vercel.app', 'github.com', 'release-assets.githubusercontent.com']);
 const maximumInstallerSize = 512 * 1024 * 1024;
 
@@ -38,15 +38,17 @@ async function download(url, limit, fetcher) {
   throw new Error('Too many redirects');
 }
 
-export async function checkPublication(manifestBytes, signatureBytes, fetcher = fetch) {
+export async function checkPublication(manifestBytes, signatureBytes, fetcher = fetch, channel = "preview") {
+  if (!["preview", "stable"].includes(channel)) throw new Error("Unknown publication channel");
+  const endpoint = new URL(`${channel}.json`, updateDirectory).href;
   const manifest = JSON.parse(manifestBytes.toString('utf8'));
   const artifact = manifest.platforms?.['windows-x86_64'];
   if (!artifact || !Number.isSafeInteger(artifact.size) || artifact.size < 1 || artifact.size > maximumInstallerSize || !/^[a-f0-9]{64}$/i.test(artifact.sha256)) {
     throw new Error('Invalid installer metadata');
   }
   const artifactName = new URL(artifact.url).pathname.split('/').at(-1)?.toLowerCase();
-  if (artifactName !== 'mecraft.exe' && artifactName !== 'mecraft-hub.msi') {
-    throw new Error('Launcher release must use mecraft.exe');
+  if (artifactName !== 'mecraft.exe' && artifactName !== 'mecraft-hub.msi' && !/^meapps_\d+\.\d+\.\d+_x64-setup\.exe$/.test(artifactName ?? '')) {
+    throw new Error('Launcher release must use the versioned meApps installer or a recognized legacy filename');
   }
   for (const [url, expected] of [[endpoint, manifestBytes], [`${endpoint}.sig`, signatureBytes]]) {
     const actual = await download(url, 64 * 1024, fetcher);
@@ -57,15 +59,17 @@ export async function checkPublication(manifestBytes, signatureBytes, fetcher = 
 }
 
 async function main() {
-  const manifestPath = process.argv[2];
-  if (!manifestPath) throw new Error('Usage: node scripts/check-launcher-publication.mjs <signed-preview.json> [launcher-repo]');
-  const repo = resolve(process.argv[3] ?? fileURLToPath(new URL('../launcher/', import.meta.url)));
+  const args = process.argv.slice(2);
+  const channel = args.includes('--stable') ? 'stable' : 'preview';
+  const [manifestPath, launcherPath] = args.filter(argument => argument !== '--stable');
+  if (!manifestPath) throw new Error('Usage: node scripts/check-launcher-publication.mjs <signed-manifest.json> [launcher-repo] [--stable]');
+  const repo = resolve(launcherPath ?? fileURLToPath(new URL('../launcher/', import.meta.url)));
   const path = resolve(manifestPath);
   execFileSync('cargo', ['test', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--lib', 'launcher_update::tests::checks_signed_manifest_and_rejects_tampering', '--', '--ignored'], {
     cwd: repo, env: { ...process.env, MECRAFT_TEST_MANIFEST: path }, stdio: 'inherit',
   });
   const [manifest, signature] = await Promise.all([readFile(path), readFile(`${path}.sig`)]);
-  await checkPublication(manifest, signature);
+  await checkPublication(manifest, signature, fetch, channel);
   console.log('Published Launcher manifest, signature and installer match the verified files.');
 }
 

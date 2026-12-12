@@ -19,7 +19,7 @@ Submit through the [SignPath Foundation free OSS application](https://signpath.o
 
 meApps Launcher is the public Windows x64 desktop companion to the meApps suite. It lists, installs and opens the suite's creative and document applications. Users can uninstall it through Windows. The Launcher retrieves release metadata and downloads from meApps services and GitHub Releases. Optional account sign-in uses Supabase Auth.
 
-The Windows installer was previously released from the meApps monorepo. We are moving its Windows build and signing process to the standalone meApps Launcher repository above. We request Foundation-backed Authenticode signing for the Launcher NSIS executable built by GitHub Actions from that public repository. The request covers the Launcher installer; the other applications are released independently.
+The Windows installer was previously released from the meApps monorepo. Its Windows build and signing workflow now run from the launcher directory of the meApps repository above. We request Foundation-backed Authenticode signing for the Launcher NSIS executable built by GitHub Actions from that public repository. The request covers the Launcher installer; the other applications are released independently.
 
 Our planned workflow submits the unsigned installer built on a standard GitHub-hosted Windows runner and requests maintainer approval for each release. It verifies the returned Authenticode signature and uses our existing Tauri updater key in a separate job to sign the final installer and preview manifest. The Tauri key remains with the project. We are applying for the free program.
 
