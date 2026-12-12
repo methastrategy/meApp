@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { checkPublication } from './check-launcher-publication.mjs';
 
-const endpoint = 'https://mecrafts.vercel.app/updates/launcher/preview.json';
+const endpoint = 'https://meapps.vercel.app/updates/launcher/preview.json';
 const installer = Buffer.from('signed installer fixture');
 const signature = Buffer.from('signed manifest fixture');
 const artifactUrl = 'https://github.com/example/releases/download/v1/mecraft-hub.msi';

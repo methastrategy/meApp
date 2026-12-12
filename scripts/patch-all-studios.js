@@ -85,7 +85,7 @@ const replacementMethod = `  private isDesktopMode(): boolean {
             <!-- Redirect to Web Portal for Registration -->
             <div class="desktop-auth-signup-box" style="margin-top:14px; padding:12px 14px; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.15); border-radius:10px; text-align:center;">
               <span style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">ยังไม่มีบัญชี meCraft หรือต้องการสร้างบัญชีใหม่?</span>
-              <a href="https://mecrafts.vercel.app/auth?action=signup&source=desktop" target="_blank" class="btn-desktop-web-link" id="modal-link-web-signup" style="color:#d4af37; font-size:13px; font-weight:600; text-decoration:none;">
+              <a href="https://meapps.vercel.app/auth?action=signup&source=desktop" target="_blank" class="btn-desktop-web-link" id="modal-link-web-signup" style="color:#d4af37; font-size:13px; font-weight:600; text-decoration:none;">
                 สมัครสมาชิกบนเว็บพอร์ทัล (Web Portal) →
               </a>
             </div>

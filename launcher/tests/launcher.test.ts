@@ -523,7 +523,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       const welcome = portal.ideFiles.find((f: IdeFile) => f.id === 'welcome-md');
       expect(welcome).toBeDefined();
       expect(welcome?.language).toBe('markdown');
-      expect(welcome?.content).toContain('meApp AI IDE Workstation');
+      expect(welcome?.content).toContain('meApps AI IDE Workstation');
     });
 
     it('renders full IDE Workspace layout when in default workstation view', () => {
@@ -553,7 +553,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(editorArea).not.toBeNull();
       const textarea = doc.getElementById('ide-editor-textarea') as HTMLTextAreaElement;
       expect(textarea).not.toBeNull();
-      expect(textarea.textContent || (textarea as any).value).toContain('meApp AI IDE Workstation');
+      expect(textarea.textContent || (textarea as any).value).toContain('meApps AI IDE Workstation');
 
       // 4. Integrated Terminal Panel
       const terminal = doc.getElementById('ide-bottom-panel');
@@ -819,14 +819,14 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
         expect((portal as any).launcherUpdateState).toBe('checking');
         await (portal as any).checkLauncherUpdate();
         expect(fetchCatalog).toHaveBeenCalledExactlyOnceWith(
-          'https://mecrafts.vercel.app/catalog/v2.json',
+          'https://meapps.vercel.app/catalog/v2.json',
           expect.objectContaining({ cache: 'no-store' }),
         );
         respond(Response.json({ schemaVersion: 2, products: [launcher] }));
         await pending;
 
         expect((portal as any).launcherUpdateState).toBe('available');
-        expect(doc.getElementById('btn-update-now')?.getAttribute('href')).toBe('https://mecrafts.vercel.app/downloads/');
+        expect(doc.getElementById('btn-update-now')?.getAttribute('href')).toBe('https://meapps.vercel.app/downloads/');
         expect(focusDownload).toHaveBeenCalledOnce();
         expect(install).not.toHaveBeenCalled();
         expect(vi.mocked((await import('../src/launcher-updater')).runLauncherUpdate)).not.toHaveBeenCalled();
@@ -1103,7 +1103,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
 
       // Mock source=desktop in query
       delete (window as any).location;
-      (window as any).location = new URL('https://mecrafts.vercel.app/auth?source=desktop');
+      (window as any).location = new URL('https://meapps.vercel.app/auth?source=desktop');
 
       const verified = await portal.handleVerifyOtp();
       expect(verified).toBe(true);
@@ -1260,7 +1260,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       doc.body.innerHTML = '<div id="app"></div>';
       delete (win as any).__TAURI_INTERNALS__;
       delete (globalThis as any).__TAURI_INTERNALS__;
-      win.location.hostname = 'mecrafts.vercel.app';
+      win.location.hostname = 'meapps.vercel.app';
       win.location.pathname = '/';
       win.location.search = '?mode=web';
       const pushStateSpy = vi.fn((_state: unknown, _title: string, url?: string | URL | null) => {

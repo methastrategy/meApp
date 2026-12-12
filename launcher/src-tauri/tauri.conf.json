@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "meApp",
+  "productName": "meApps",
   "version": "1.15.1",
   "identifier": "com.mecraft.launcher",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "meApp",
+        "title": "meApps",
         "width": 1280,
         "height": 840,
         "resizable": true,
@@ -23,14 +23,14 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.github.com https://raw.githubusercontent.com https://mecrafts.vercel.app https://xljpiwxamqzsqlvdwbvy.supabase.co;"
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.github.com https://raw.githubusercontent.com https://meapps.vercel.app https://xljpiwxamqzsqlvdwbvy.supabase.co;"
     }
   },
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY2Qzc2QzU5NTYxMUIyQzgKUldUSXNoRldXV3pIOXNOeXhOamtvdVRDUGxNR3JzTTJZUTZ4VUllWlVub01nL2Y1VDRDWXRlUHIK",
       "requireSignedVersion": true,
-      "endpoints": ["https://mecrafts.vercel.app/updates/launcher/stable.json"],
+      "endpoints": ["https://meapps.vercel.app/updates/launcher/stable.json"],
       "windows": { "installMode": "passive" }
     }
   },
@@ -55,7 +55,7 @@
       "nsis": {
         "installerIcon": "icons/icon.ico",
         "installerHooks": "hooks.nsh",
-        "startMenuFolder": "meApp",
+        "startMenuFolder": "meApps",
         "installMode": "currentUser",
         "languages": [
           "English",

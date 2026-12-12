@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const endpoint = 'https://mecrafts.vercel.app/updates/launcher/preview.json';
-const permittedHosts = new Set(['mecrafts.vercel.app', 'github.com', 'release-assets.githubusercontent.com']);
+const endpoint = 'https://meapps.vercel.app/updates/launcher/preview.json';
+const permittedHosts = new Set(['meapps.vercel.app', 'github.com', 'release-assets.githubusercontent.com']);
 const maximumInstallerSize = 512 * 1024 * 1024;
 
 function permittedUrl(value) {

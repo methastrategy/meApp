@@ -52,7 +52,7 @@ try {
         npm run desktop:build -- --ci --bundles nsis --config $configPath
         if ($LASTEXITCODE -ne 0) { throw 'Signed Launcher build failed.' }
         $version = (Get-Content -Raw -LiteralPath (Join-Path $repo 'package.json') | ConvertFrom-Json).version
-        $installer = Join-Path $repo "src-tauri/target/release/bundle/nsis/meApp_$($version)_x64-setup.exe"
+        $installer = Join-Path $repo "src-tauri/target/release/bundle/nsis/meApps_$($version)_x64-setup.exe"
         $signature = Get-AuthenticodeSignature -LiteralPath $installer
         if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $certificateThumbprint) {
             throw 'Installer Authenticode signature or publisher did not match the configured certificate.'

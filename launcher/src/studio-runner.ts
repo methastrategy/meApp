@@ -1,7 +1,7 @@
 /**
  * @file studio-runner.ts
  * Multi-Studio Web Router & In-Browser Studio Orchestrator
- * Supports rendering all 13 meApp creative and document studios with dedicated URL routes
+ * Supports rendering all 13 meApps creative and document studios with dedicated URL routes
  */
 
 import { StudioShell } from '@mecraft/studio-shell';
@@ -365,12 +365,12 @@ function renderStudioHeader(currentStudio: StudioInfo, lang: 'en' | 'th'): strin
   return `
     <header class="studio-global-nav" style="--studio-accent: ${currentStudio.accentColor};">
       <div class="studio-nav-left">
-        <a href="./" class="studio-back-btn" id="studio-btn-back-workstation" title="${isTh ? 'กลับไปยังโปรแกรมแก้ไข meApp' : 'Back to meApp IDE Workspace'}">
+        <a href="./" class="studio-back-btn" id="studio-btn-back-workstation" title="${isTh ? 'กลับไปยังโปรแกรมแก้ไข meApps' : 'Back to meApps IDE Workspace'}">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
           <span class="studio-back-emblem">⚡</span>
-          <span class="studio-back-text"><strong>meApp</strong> IDE Workspace</span>
+          <span class="studio-back-text"><strong>meApps</strong> IDE Workspace</span>
         </a>
         <div class="studio-nav-divider"></div>
         <div class="studio-nav-current">

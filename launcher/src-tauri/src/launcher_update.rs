@@ -47,7 +47,7 @@ fn validate_url(url: &reqwest::Url) -> bool {
         && url.password().is_none()
         && matches!(
             url.host_str(),
-            Some("github.com" | "mecrafts.vercel.app" | "release-assets.githubusercontent.com")
+            Some("github.com" | "meapps.vercel.app" | "release-assets.githubusercontent.com")
         )
 }
 
@@ -167,7 +167,7 @@ fn start_update_worker(
         .file_name()
         .ok_or("Recovery directory name missing")?;
     let recovery_shortcut = desktop.join(format!(
-        "meApp Recovery ({}).lnk",
+        "meApps Recovery ({}).lnk",
         backup_name.to_string_lossy()
     ));
     let powershell = std::path::PathBuf::from(

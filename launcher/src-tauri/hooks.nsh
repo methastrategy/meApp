@@ -9,7 +9,7 @@ Var LegacyLauncherDir
     ${GetParent} $LegacyLauncherDir $LegacyLauncherDir
     ${If} $LegacyLauncherDir == $INSTDIR
       ; Never run the old uninstaller against the new installation.
-      MessageBox MB_ICONSTOP "Select a different installation folder for meApp." /SD IDOK
+      MessageBox MB_ICONSTOP "Select a different installation folder for meApps." /SD IDOK
       SetErrorLevel 1
       Abort
     ${EndIf}
@@ -22,7 +22,7 @@ Var LegacyLauncherDir
     ; /UPDATE preserves the shared profile.
     ExecWait '"$LegacyLauncherDir\uninstall.exe" /S /UPDATE' $0
     ${If} $0 != 0
-      MessageBox MB_ICONEXCLAMATION "Close meCraft and run the meApp installer again to complete the upgrade." /SD IDOK
+      MessageBox MB_ICONEXCLAMATION "Close meCraft and run the meApps installer again to complete the upgrade." /SD IDOK
       SetErrorLevel 1
     ${Else}
       Delete "$SMPROGRAMS\meCraft\meCraft.lnk"
@@ -31,9 +31,9 @@ Var LegacyLauncherDir
     ${EndIf}
   ${EndIf}
   Delete "$DESKTOP\meCraft.lnk"
-  CreateShortCut "$DESKTOP\meApp.lnk" "$INSTDIR\mecraft-launcher.exe" "" "$INSTDIR\mecraft-launcher.exe" 0
+  CreateShortCut "$DESKTOP\meApps.lnk" "$INSTDIR\mecraft-launcher.exe" "" "$INSTDIR\mecraft-launcher.exe" 0
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
-  Delete "$DESKTOP\meApp.lnk"
+  Delete "$DESKTOP\meApps.lnk"
 !macroend

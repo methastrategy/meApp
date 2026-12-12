@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = fs.realpathSync(path.resolve(__dirname, '..'));
 
-console.log('[build-web] Starting unified meApp multi-app web build...');
+console.log('[build-web] Starting unified meApps multi-app web build...');
 
 // 0. Validate and build central catalog (v2.json + v1.json)
 console.log('[build-web] Validating and building catalog/v2.json and catalog/v1.json...');
@@ -67,7 +67,7 @@ function copyDir(src, dest) {
 }
 
 // 3. Assemble distribution:
-// Root (/) -> meApp Launcher Web Portal
+// Root (/) -> meApps Launcher Web Portal
 console.log('[build-web] Assembling root portal from the Launcher web artifact...');
 copyDir(sourceDist('launcher'), distDir);
 
@@ -166,8 +166,8 @@ if (fs.existsSync(catalogV2Path)) {
     const appRouteDir = path.join(distDir, 'apps', product.id);
     fs.mkdirSync(appRouteDir, { recursive: true });
     const appHtml = rootPathedHtml.replace(
-      /<title>me(?:App|Crafts)<\/title>/,
-      `<title>${product.name} — meApp</title>`,
+      /<title>me(?:Apps?|Crafts)<\/title>/,
+      `<title>${product.id === "mecraft" ? "meApps" : product.name + " — meApps"}</title>`,
     );
     fs.writeFileSync(path.join(appRouteDir, 'index.html'), appHtml, 'utf-8');
   }

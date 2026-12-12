@@ -83,7 +83,7 @@ async function main() {
   const { version } = require('../package.json');
   assert.ok(!baselines.has(version), 'Run the upgrade check with a candidate on a new version');
   const appData = process.env.LOCALAPPDATA;
-  const directory = join(appData, 'meApp');
+  const directory = join(appData, 'meApps');
   const legacyInstalled = join(appData, 'meCraft', 'mecraft-launcher.exe');
   const installed = join(directory, 'mecraft-launcher.exe');
   const uninstaller = join(directory, 'uninstall.exe');

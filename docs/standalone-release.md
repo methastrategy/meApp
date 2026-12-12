@@ -1,12 +1,12 @@
 # Standalone release migration
 
-The meApp portal and catalog remain in this repository. The source for the Windows Launcher and its web shell lives in launcher/ in this repository. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
+The meApps portal and catalog remain in this repository. The source for the Windows Launcher and its web shell lives in launcher/ in this repository. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
 
 ## Rollback baseline
 
 - Portal and catalog commit: `81719ed9337b7fa18698e73125ce729e6514e15c`.
 - [Portal deployment at baseline](https://vercel.com/metha-treepraphankijs-projects/mecraft/EW1sZpNP6HazGCsVCGwNebvwRKR2).
-- [Manual Launcher 1.14.2 release](https://github.com/methastrategy/meApp/releases/tag/1.14.2). Installer SHA-256: `f1e7def91c437194877df9882153d880ee82fac741fced4731833954b7c13161`.
+- [Manual Launcher 1.14.2 release](https://github.com/methastrategy/meApps/releases/tag/1.14.2). Installer SHA-256: `f1e7def91c437194877df9882153d880ee82fac741fced4731833954b7c13161`.
 - Stable updater baseline: `1.0.13`, with the original `public/updates/launcher/stable.json` and `.sig` pair. Keep these two files byte-identical during the web rollout.
 
 ## Portal and studio releases

@@ -5,7 +5,7 @@ import JSZip from 'jszip';
 import { APP_REPO_MAP } from './app-repo-map.mjs';
 
 const expectedRepos = new Map([
-  ['launcher', 'methastrategy/meApp'],
+  ['launcher', 'methastrategy/meApps'],
   ...APP_REPO_MAP.map(({ appDir, repo }) => [appDir.split('/').at(-1), repo]),
 ]);
 const maxArchiveBytes = 256 * 1024 * 1024;

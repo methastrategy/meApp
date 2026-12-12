@@ -65,7 +65,7 @@ export function parseMeDocCatalog(input: unknown): MeDocPackage | null {
 
 export async function fetchMeDocPackage(): Promise<MeDocPackage | null> {
   try {
-    const response = await fetch('https://mecrafts.vercel.app/catalog/v1.json', {
+    const response = await fetch('https://meapps.vercel.app/catalog/v1.json', {
       signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) throw new Error('Package catalog unavailable');

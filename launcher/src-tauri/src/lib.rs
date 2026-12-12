@@ -157,7 +157,7 @@ async fn download_and_install_app(
         return Err(format!("Invalid release URL scheme: {}", release_url));
     }
     let is_trusted = release_url.starts_with("https://github.com/methastrategy/")
-        || release_url.starts_with("https://mecrafts.vercel.app/")
+        || release_url.starts_with("https://meapps.vercel.app/")
         || release_url.starts_with("https://raw.githubusercontent.com/methastrategy/")
         || release_url.starts_with("http://localhost:");
     if !is_trusted {
@@ -471,7 +471,7 @@ Connection: close\r\n\r\n";
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>meApp · เข้าสู่ระบบสำเร็จ</title>
+  <title>meApps · เข้าสู่ระบบสำเร็จ</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -534,7 +534,7 @@ Connection: close\r\n\r\n";
 <body>
   <div class="card">
     <div class="icon">✨</div>
-    <h1>เข้าสู่ระบบ meApp สำเร็จแล้ว</h1>
+    <h1>เข้าสู่ระบบ meApps สำเร็จแล้ว</h1>
     <p>เชื่อมต่อและส่งข้อมูลเข้าสู่โปรแกรมบนเครื่องของคุณเรียบร้อยแล้ว<br /><strong>สามารถปิดหน้าต่างเบราว์เซอร์นี้ได้ทันที</strong></p>
     <div class="badge">✓ เชื่อมต่อแอปเรียบร้อย</div>
   </div>

@@ -471,7 +471,7 @@ export function renderHomeScreenGuideModal(isOpen: boolean, lang: 'en' | 'th'): 
       <div class="homescreen-modal-backdrop" id="homescreen-modal-backdrop"></div>
       <div class="homescreen-modal-card">
         <div class="homescreen-modal-header">
-          <h2 id="homescreen-modal-title">📲 ${th ? 'เพิ่ม meApp ไปยังหน้าจอโฮม' : 'Add meApp to Home Screen'}</h2>
+          <h2 id="homescreen-modal-title">📲 ${th ? 'เพิ่ม meApps ไปยังหน้าจอโฮม' : 'Add meApps to Home Screen'}</h2>
           <button type="button" id="btn-close-homescreen-modal" aria-label="${th ? 'ปิด' : 'Close'}">✕</button>
         </div>
         <div class="homescreen-modal-body">

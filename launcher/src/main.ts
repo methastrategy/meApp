@@ -149,7 +149,7 @@ export interface PortalTranslations {
 
 const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
   en: {
-    brandTitle: 'meApp',
+    brandTitle: 'meApps',
     brandSubtitle: 'Official Creative Suite',
     headerCta: 'Download Windows Installer',
     heroTitle: 'Private-First Creative Studios for Windows',
@@ -175,14 +175,14 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
     manifestoTitle: 'Privacy Architecture Manifesto',
     manifestoSubtitle: 'Every byte stays on your machine. Always.',
     col1Title: 'Traditional Cloud Subscriptions',
-    col2Title: 'meApp Private-First',
+    col2Title: 'meApps Private-First',
     specsTitle: 'Technical Specifications',
     specsSubtitle: 'Built for Windows. Engineered for speed.',
     footerTagline: 'Private-First Creative Studios for Windows',
     footerCopyright: '© 2024 MeStrategy. Open-Source under MIT License.',
     signInBtn: 'Sign In',
     signUpBtn: 'Create Account',
-    authModalTitle: 'meApp Studio Account',
+    authModalTitle: 'meApps Studio Account',
     authModalSubtitle: 'Access Private Suite & Synchronize Entitlements',
     syncDesktopBtn: 'Sync to Desktop',
     dropzoneTitle: '⚡ Drop PDF or Image files here for instant private processing',
@@ -192,13 +192,13 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
     openWebBtn: 'Open Web Studio',
     recentProjectsTitle: 'Recent Projects',
     noRecentProjects: 'No recent files. Drag & drop any PDF or photo above to get started.',
-    userProfileTitle: 'meApp Studio Account',
+    userProfileTitle: 'meApps Studio Account',
     signOutBtn: 'Sign Out',
   },
   th: {
-    brandTitle: 'meApp',
+    brandTitle: 'meApps',
     brandSubtitle: 'ชุดโปรแกรมสร้างสรรค์ทางการ',
-    headerCta: 'ดาวน์โหลด meApp (.exe)',
+    headerCta: 'ดาวน์โหลด meApps (.exe)',
     heroTitle: 'ชุดสตูดิโอสร้างสรรค์ที่เน้นความเป็นส่วนตัวสำหรับ Windows',
     heroSubtitle: 'ชุดสตูดิโอสร้างสรรค์และเครื่องมือเฉพาะทางระดับเวิลด์คลาส ประมวลผลบนเครื่อง 100% ทำงานกับไฟล์จริง และรักษาความเป็นส่วนตัวสูงสุด — ทำงานออฟไลน์สมบูรณ์แบบ ฟรีตลอดชีพ',
     heroBadge1: 'ความเป็นส่วนตัว 100%',
@@ -222,14 +222,14 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
     manifestoTitle: 'หลักการสถาปัตยกรรมความเป็นส่วนตัว',
     manifestoSubtitle: 'ทุก Byte อยู่บนเครื่องของคุณ ตลอดเวลา',
     col1Title: 'Cloud Subscription แบบดั้งเดิม',
-    col2Title: 'meApp Private-First',
+    col2Title: 'meApps Private-First',
     specsTitle: 'ข้อกำหนดทางเทคนิค',
     specsSubtitle: 'สร้างสำหรับ Windows วิศวกรรมเพื่อความเร็ว',
     footerTagline: 'ชุดโปรแกรมสร้างสรรค์ที่ให้ความเป็นส่วนตัวก่อน สำหรับ Windows',
     footerCopyright: '© 2024 MeStrategy. Open-Source ภายใต้สัญญาอนุญาต MIT',
     signInBtn: 'เข้าสู่ระบบ',
     signUpBtn: 'สมัครสมาชิก',
-    authModalTitle: 'บัญชี meApp Studio',
+    authModalTitle: 'บัญชี meApps Studio',
     authModalSubtitle: 'เข้าใช้งานชุดโปรแกรมและเชื่อมต่อสิทธิ์การใช้งาน',
     syncDesktopBtn: 'เชื่อมต่อ Desktop',
     dropzoneTitle: '⚡ ลากไฟล์ PDF หรือ รูปภาพ มาวางที่นี่เพื่อเริ่มทำงานทันที',
@@ -239,7 +239,7 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
     openWebBtn: 'เปิดบน Web Studio',
     recentProjectsTitle: 'ไฟล์งานล่าสุด',
     noRecentProjects: 'ยังไม่มีประวัติไฟล์งาน ลากไฟล์ PDF หรือ รูปภาพ มาวางด้านบนเพื่อเริ่มทำงาน',
-    userProfileTitle: 'ข้อมูลบัญชี meApp Studio',
+    userProfileTitle: 'ข้อมูลบัญชี meApps Studio',
     signOutBtn: 'ออกจากระบบ',
   },
 };
@@ -270,7 +270,7 @@ export interface ReleaseBinaryItem {
 export const RELEASE_BINARIES: ReleaseBinaryItem[] = [
   {
     id: 'mecraft-suite',
-    name: 'meApp Installer',
+    name: 'meApps Installer',
     category: { en: 'All-in-One Creative & Document Suite', th: 'ชุดโปรแกรมสร้างสรรค์และจัดการเอกสารครบวงจร' },
     version: formatLauncherVersion(publishedWindowsInstaller.version),
     releaseDate: { en: 'Check the download page', th: 'ตรวจสอบบนหน้าดาวน์โหลด' },
@@ -284,8 +284,8 @@ export const RELEASE_BINARIES: ReleaseBinaryItem[] = [
     accentColor: '#d4af37',
     glowColor: 'rgba(212, 175, 55, 0.4)',
     highlights: {
-      en: ['Install the meApp Launcher', 'Manage available apps from Library', 'Signed update packages'],
-      th: ['ติดตั้ง meApp Launcher', 'จัดการแอปที่พร้อมใช้งานจาก Library', 'แพ็กเกจอัปเดตตรวจลายเซ็น'],
+      en: ['Install the meApps Launcher', 'Manage available apps from Library', 'Signed update packages'],
+      th: ['ติดตั้ง meApps Launcher', 'จัดการแอปที่พร้อมใช้งานจาก Library', 'แพ็กเกจอัปเดตตรวจลายเซ็น'],
     },
   },
   {
@@ -346,7 +346,7 @@ export const RELEASE_BINARIES: ReleaseBinaryItem[] = [
     releaseDate: { en: 'Web Studio Ready', th: 'พร้อมใช้งานบนเว็บ' },
     fileName: 'Web App (/medrop/)',
     fileSize: 'Web Instant',
-    downloadUrl: 'https://mecrafts.vercel.app/medrop/',
+    downloadUrl: 'https://meapps.vercel.app/medrop/',
     status: 'active',
     architecture: 'WebAssembly · Zero-Install Browser Studio',
     sha256: 'Web-Delivered (No Standalone Binary)',
@@ -621,14 +621,14 @@ export const SHOWCASE_APPS: ShowcaseApp[] = [
       th: 'วงแหวนแปลงไฟล์เรเดียลรอบเคอร์เซอร์เมาส์ ลากวางแปลงทันทีใน RAM',
     },
     description: {
-      en: 'Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meApp studios.',
-      th: 'เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meApp',
+      en: 'Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meApps studios.',
+      th: 'เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meApps',
     },
     status: 'active',
     version: 'v1.0.0',
     exeName: 'Web App',
     exeSize: 'Web Instant',
-    downloadUrl: 'https://mecrafts.vercel.app/medrop/',
+    downloadUrl: 'https://meapps.vercel.app/medrop/',
     suiteDownloadUrl: SUITE_DOWNLOAD_URL,
     artcraftEquivalent: 'storytold/craft-anything',
     industryCounterpart: { en: 'Zero-Window Radial Converter HUD', th: 'วงแหวนเรเดียลแปลงไฟล์ใน RAM ทันที' },
@@ -1655,7 +1655,7 @@ function escapeHtml(str: string): string {
 
 
 // ─────────────────────────────────────────────────────────────────────────────
-// meApp IDE Workspace Models & Helpers
+// meApps IDE Workspace Models & Helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface IdeFile {
@@ -1868,7 +1868,7 @@ class MeCraftsPortal {
   public isSteamUpdating: boolean = false;
   public steamUpdateProgress: number = 0;
   public steamUpdateStatus: string = 'Checking for updates...';
-  public steamUpdateSubstatus: string = 'Connecting to meApp Package Registry...';
+  public steamUpdateSubstatus: string = 'Connecting to meApps Package Registry...';
   public steamUpdateSpeed: string = '1.8 MB/s';
   public steamUpdateStep: number = 1;
   public steamUpdateLogs: string[] = [];
@@ -1923,7 +1923,7 @@ class MeCraftsPortal {
   private isDetailModalOpen = false;
     public desktopView: 'studios' | 'installed' | 'workbench' | 'recents' | 'vault' = 'studios';
 
-  // ── meApp IDE Workspace State ──
+  // ── meApps IDE Workspace State ──
   public openedFolderName: string = 'workspace';
   public openedDirectoryHandle: any = null;
   public isContextMenuOpen: boolean = false;
@@ -1935,11 +1935,11 @@ class MeCraftsPortal {
       name: 'welcome.md',
       path: '/workspace/welcome.md',
       language: 'markdown',
-      content: `# Welcome to meApp AI IDE Workstation 🚀
+      content: `# Welcome to meApps AI IDE Workstation 🚀
 
 ### 100% In-Device Client-Side Execution · Zero Cloud Uploads
 
-meApp is your private-first AI-augmented creative and development environment.
+meApps is your private-first AI-augmented creative and development environment.
 Open and edit text files, markdown documents, configurations, and source code with zero latency.
 
 ---
@@ -1969,12 +1969,12 @@ Open and edit text files, markdown documents, configurations, and source code wi
       name: 'scratchpad.txt',
       path: '/workspace/scratchpad.txt',
       language: 'plaintext',
-      content: `// meApp Instant Scratchpad
+      content: `// meApps Instant Scratchpad
 // Type anything here — notes, snippets, thoughts, tasks.
 // Everything runs strictly inside your local machine RAM.
 
 [TODO List]
-- [x] Launch meApp IDE Workspace
+- [x] Launch meApps IDE Workspace
 - [ ] Review document drafts
 - [ ] Process batch photos with mePhoto Studio
 - [ ] Export final PDF package`,
@@ -2001,7 +2001,7 @@ Open and edit text files, markdown documents, configurations, and source code wi
       name: 'main.ts',
       path: '/workspace/main.ts',
       language: 'typescript',
-      content: `// meApp TypeScript Sample Engine
+      content: `// meApps TypeScript Sample Engine
 export interface StudioConfig {
   id: string;
   name: string;
@@ -2010,7 +2010,7 @@ export interface StudioConfig {
 }
 
 export function initializeStudio(config: StudioConfig): string {
-  console.log(\`[meApp] Initializing \${config.name} v\${config.version}...\`);
+  console.log(\`[meApps] Initializing \${config.name} v\${config.version}...\`);
   return \`Studio \${config.id} is ready with 100% In-Device RAM safety.\`;
 }
 
@@ -2032,14 +2032,14 @@ console.log(initializeStudio(pdfStudio));`,
   public isTerminalOpen: boolean = true;
   public activeTerminalTab: 'terminal' | 'output' | 'problems' = 'terminal';
   public ideTerminalHistory: string[] = [
-    'meApp Terminal Engine v1.0.3 (Windows x64 Native)',
+    'meApps Terminal Engine v1.0.3 (Windows x64 Native)',
     '100% Client-Side In-Device RAM. Zero telemetry.',
     'Type "help" to see available commands or "studios" to view creative tools.',
   ];
   public aiChatMessages: Array<{ sender: 'ai' | 'user'; text: string; time: string }> = [
     {
       sender: 'ai',
-      text: 'Hello! I am your meApp in-device AI Copilot. How can I assist you with your code, documents, or creative studios today?',
+      text: 'Hello! I am your meApps in-device AI Copilot. How can I assist you with your code, documents, or creative studios today?',
       time: 'Just now',
     },
   ];
@@ -2069,7 +2069,7 @@ console.log(initializeStudio(pdfStudio));`,
     this.currentSession = urlSession || getAuthSession();
     this.appEl = document.getElementById('app')!;
     if (typeof document !== 'undefined') {
-      document.title = 'meApp';
+      document.title = 'meApps';
     }
     if (!this.bridge.isTauri() && typeof window !== 'undefined' && window.location?.search) {
       const modeParam = new URLSearchParams(window.location.search).get('mode');
@@ -2126,7 +2126,7 @@ console.log(initializeStudio(pdfStudio));`,
               }
             }
           } catch (e) {
-            console.warn('[meApp:auth] Supabase hash token relay failed:', e);
+            console.warn('[meApps:auth] Supabase hash token relay failed:', e);
           }
           return;
         }
@@ -2156,7 +2156,7 @@ console.log(initializeStudio(pdfStudio));`,
           this.syncSupabaseSession(session);
         }
       }).catch((err) => {
-        console.warn('[meApp:auth] Session check error:', err);
+        console.warn('[meApps:auth] Session check error:', err);
       });
 
       supabase.auth.onAuthStateChange((event, session) => {
@@ -2227,7 +2227,7 @@ console.log(initializeStudio(pdfStudio));`,
       const { invoke } = await import('@tauri-apps/api/core');
       const cached = await invoke<any>('load_account_entitlements');
       if (cached && cached.is_offline_valid) {
-        console.info('[meApp:entitlements] Loaded offline entitlements from SQLite vault for:', cached.email, cached.tier);
+        console.info('[meApps:entitlements] Loaded offline entitlements from SQLite vault for:', cached.email, cached.tier);
         const studios = cached.studios_json ? JSON.parse(cached.studios_json) : {};
         const features = cached.features_json ? JSON.parse(cached.features_json) : {};
         this.currentEntitlements = {
@@ -2269,7 +2269,7 @@ console.log(initializeStudio(pdfStudio));`,
         this.render();
       }
     } catch (e) {
-      console.warn('[meApp:entitlements] Failed to load local SQLite vault:', e);
+      console.warn('[meApps:entitlements] Failed to load local SQLite vault:', e);
     }
   }
 
@@ -2280,7 +2280,7 @@ console.log(initializeStudio(pdfStudio));`,
         const installedVersion = await getVersion();
         if (installedVersion) launcherVersion = installedVersion;
       } catch (error) {
-        console.warn('[meApp] Could not read installed application version:', error);
+        console.warn('[meApps] Could not read installed application version:', error);
       }
     }
     await this.loadDesktopEntitlements();
@@ -2300,7 +2300,7 @@ console.log(initializeStudio(pdfStudio));`,
           }
         }
       } catch (error) {
-        console.warn('[meApp:updater] Could not read update result:', error);
+        console.warn('[meApps:updater] Could not read update result:', error);
         this.updateLauncherStatus('error');
         await this.loadMeDocLibrary();
         return;
@@ -2312,15 +2312,15 @@ console.log(initializeStudio(pdfStudio));`,
   private launcherUpdateMessage(): string {
     const th = this.lang === 'th';
     switch (this.launcherUpdateState) {
-      case 'checking': return th ? 'กำลังตรวจสอบอัปเดต meApp…' : 'Checking for meApp updates…';
-      case 'available': return th ? `มี meApp v${formatLauncherVersion(this.updateInfo?.latestVersion)} ให้ดาวน์โหลด` : `meApp v${formatLauncherVersion(this.updateInfo?.latestVersion)} is available to download`;
-      case 'current': return th ? 'meApp เป็นเวอร์ชันล่าสุดแล้ว' : 'meApp is up to date';
+      case 'checking': return th ? 'กำลังตรวจสอบอัปเดต meApps…' : 'Checking for meApps updates…';
+      case 'available': return th ? `มี meApps v${formatLauncherVersion(this.updateInfo?.latestVersion)} ให้ดาวน์โหลด` : `meApps v${formatLauncherVersion(this.updateInfo?.latestVersion)} is available to download`;
+      case 'current': return th ? 'meApps เป็นเวอร์ชันล่าสุดแล้ว' : 'meApps is up to date';
       case 'error': return th ? 'ตรวจสอบอัปเดตไม่ได้ ลองตรวจการเชื่อมต่อแล้วกดอีกครั้ง' : 'Could not check for updates. Check your connection and try again.';
       case 'restored': return th ? 'อัปเดตไม่สำเร็จ ระบบเปิดรุ่นก่อนหน้าแล้ว ลองอีกครั้งในการตั้งค่า' : 'Update failed. The previous version was restored. Retry in Settings.';
       case 'recovery_required': return th
-        ? `อัปเดตถูกขัดจังหวะ กรุณารีสตาร์ต Windows แล้วเปิดทางลัด meApp Recovery บน Desktop หากยังไม่สำเร็จ สำเนาสำรองอยู่ที่ ${this.launcherRecoveryPath}`
-        : `Update interrupted. Restart Windows and open the meApp Recovery shortcut on the Desktop. The backup is at ${this.launcherRecoveryPath}`;
-      case 'busy': return th ? 'มีการอัปเดต meApp กำลังดำเนินการอยู่' : 'A meApp update is already running.';
+        ? `อัปเดตถูกขัดจังหวะ กรุณารีสตาร์ต Windows แล้วเปิดทางลัด meApps Recovery บน Desktop หากยังไม่สำเร็จ สำเนาสำรองอยู่ที่ ${this.launcherRecoveryPath}`
+        : `Update interrupted. Restart Windows and open the meApps Recovery shortcut on the Desktop. The backup is at ${this.launcherRecoveryPath}`;
+      case 'busy': return th ? 'มีการอัปเดต meApps กำลังดำเนินการอยู่' : 'A meApps update is already running.';
       default: return '';
     }
   }
@@ -2347,7 +2347,7 @@ console.log(initializeStudio(pdfStudio));`,
       this.updateInfo = null;
       this.isUpdateModalOpen = false;
       this.updateLauncherStatus('error');
-      console.warn('[meApp:updater] Update check error:', error);
+      console.warn('[meApps:updater] Update check error:', error);
     } finally {
       this.isCheckingUpdate = false;
       this.render();
@@ -2420,7 +2420,7 @@ console.log(initializeStudio(pdfStudio));`,
 
   private async syncSupabaseSession(supabaseSession: { user: any; access_token: string; refresh_token?: string; expires_at?: number }) {
     let tier: SubscriptionTier = 'free_member';
-    let fullName = supabaseSession.user.user_metadata?.full_name || supabaseSession.user.email?.split('@')[0] || 'meApp User';
+    let fullName = supabaseSession.user.user_metadata?.full_name || supabaseSession.user.email?.split('@')[0] || 'meApps User';
     let avatarUrl = supabaseSession.user.user_metadata?.avatar_url || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(supabaseSession.user.email || 'user')}`;
     let createdAt = supabaseSession.user.created_at || new Date().toISOString();
     let storageUsedBytes = 0;
@@ -2460,7 +2460,7 @@ console.log(initializeStudio(pdfStudio));`,
           }
         }
       } catch (e) {
-        console.warn('[meApp:auth] Profile lookup skipped:', e);
+        console.warn('[meApps:auth] Profile lookup skipped:', e);
       }
     }
 
@@ -2501,9 +2501,9 @@ console.log(initializeStudio(pdfStudio));`,
             refresh_token: supabaseSession.refresh_token,
           },
         });
-        console.info('[meApp:entitlements] Synchronized account entitlements to local SQLite vault');
+        console.info('[meApps:entitlements] Synchronized account entitlements to local SQLite vault');
       } catch (err) {
-        console.warn('[meApp:entitlements] Failed to save to local SQLite vault:', err);
+        console.warn('[meApps:entitlements] Failed to save to local SQLite vault:', err);
       }
     }
 
@@ -2672,7 +2672,7 @@ console.log(initializeStudio(pdfStudio));`,
             if (this.desktopOAuthState !== state) return;
             this.desktopOAuthState = null;
             this.authLoading = false;
-            this.authError = errMsg || (this.lang === 'th' ? 'เข้าสู่ระบบไม่สำเร็จ ลองใหม่จาก meApp' : 'Sign-in could not be completed. Try again from meCraft.');
+            this.authError = errMsg || (this.lang === 'th' ? 'เข้าสู่ระบบไม่สำเร็จ ลองใหม่จาก meApps' : 'Sign-in could not be completed. Try again from meCraft.');
             this.render();
             this.attachListeners();
           };
@@ -2684,15 +2684,15 @@ console.log(initializeStudio(pdfStudio));`,
             }
             let success = false;
             try {
-              console.log('[meApp:desktop-auth] Received OAuth code, exchanging for session...');
+              console.log('[meApps:desktop-auth] Received OAuth code, exchanging for session...');
               const { data, error } = await client.auth.exchangeCodeForSession(event.code);
               if (error) {
-                console.error('[meApp:desktop-auth] exchangeCodeForSession error:', error);
+                console.error('[meApps:desktop-auth] exchangeCodeForSession error:', error);
                 fail(this.lang === 'th' ? `เข้าสู่ระบบไม่สำเร็จ: ${error.message}` : `Sign-in failed: ${error.message}`);
                 return;
               }
               if (!data.session) {
-                console.warn('[meApp:desktop-auth] No session returned from exchangeCodeForSession');
+                console.warn('[meApps:desktop-auth] No session returned from exchangeCodeForSession');
                 fail(this.lang === 'th' ? 'ไม่พบข้อมูลเซสชันจากระบบยืนยันตัวตน' : 'No session received from auth provider.');
                 return;
               }
@@ -2701,7 +2701,7 @@ console.log(initializeStudio(pdfStudio));`,
               this.desktopOAuthState = null;
               success = true;
             } catch (err: any) {
-              console.error('[meApp:desktop-auth] Exception during session exchange:', err);
+              console.error('[meApps:desktop-auth] Exception during session exchange:', err);
               fail(err?.message);
               success = false;
             } finally {
@@ -2711,20 +2711,20 @@ console.log(initializeStudio(pdfStudio));`,
           };
           try {
             const port = await invoke<number>('start_desktop_oauth', { state, onEvent: channel });
-            console.log(`[meApp:desktop-auth] Local loopback listener started on 127.0.0.1:${port}`);
-            const redirect = new URL('https://mecrafts.vercel.app/desktop-auth/');
+            console.log(`[meApps:desktop-auth] Local loopback listener started on 127.0.0.1:${port}`);
+            const redirect = new URL('https://meapps.vercel.app/desktop-auth/');
             redirect.search = new URLSearchParams({ port: String(port), desktop_state: state }).toString();
             const { data, error } = await client.auth.signInWithOAuth({
               provider: 'google', options: { redirectTo: redirect.href, skipBrowserRedirect: true },
             });
             if (error || !data.url) {
-              console.error('[meApp:desktop-auth] signInWithOAuth error:', error);
+              console.error('[meApps:desktop-auth] signInWithOAuth error:', error);
               throw new Error(error?.message || 'Could not start Google sign-in.');
             }
-            console.log(`[meApp:desktop-auth] Opening browser OAuth URL: ${data.url}`);
+            console.log(`[meApps:desktop-auth] Opening browser OAuth URL: ${data.url}`);
             await invoke('open_browser_url', { url: data.url });
           } catch (err: any) {
-            console.error('[meApp:desktop-auth] Failed to initiate desktop OAuth:', err);
+            console.error('[meApps:desktop-auth] Failed to initiate desktop OAuth:', err);
             fail(err?.message);
           }
           return;
@@ -2744,7 +2744,7 @@ console.log(initializeStudio(pdfStudio));`,
       }
 
       if (supabase) {
-        const origin = (typeof window !== 'undefined' && window.location?.origin) || 'https://mecrafts.vercel.app';
+        const origin = (typeof window !== 'undefined' && window.location?.origin) || 'https://meapps.vercel.app';
         const pathname = (typeof window !== 'undefined' && window.location?.pathname) || '/';
         const search = (typeof window !== 'undefined' && window.location?.search) || '';
         const { error } = await supabase.auth.signInWithOAuth({
@@ -2801,7 +2801,7 @@ console.log(initializeStudio(pdfStudio));`,
       try {
         await supabase.auth.signOut();
       } catch (e) {
-        console.warn('[meApp:auth] Sign out error:', e);
+        console.warn('[meApps:auth] Sign out error:', e);
       }
     }
     if (this.bridge.isTauri()) {
@@ -2809,7 +2809,7 @@ console.log(initializeStudio(pdfStudio));`,
         const { invoke } = await import('@tauri-apps/api/core');
         await invoke('clear_account_entitlements');
       } catch (e) {
-        console.warn('[meApp:entitlements] Error clearing SQLite vault:', e);
+        console.warn('[meApps:entitlements] Error clearing SQLite vault:', e);
       }
     }
     this.currentEntitlements = null;
@@ -2961,7 +2961,7 @@ console.log(initializeStudio(pdfStudio));`,
       if (typeof document !== 'undefined') {
         const product = this.catalogProducts.find(p => p.id === id);
         if (product) {
-          document.title = `${product.name} — meApp`;
+          document.title = product.id === "mecraft" ? "meApps" : `${product.name} — meApps`;
         }
       }
       window.scrollTo?.({ top: 0, behavior: 'smooth' });
@@ -2977,7 +2977,7 @@ console.log(initializeStudio(pdfStudio));`,
       window.history.pushState({}, '', targetHash ? `/${targetHash}` : '/');
     }
     if (typeof document !== 'undefined') {
-      document.title = 'meApp';
+      document.title = 'meApps';
     }
     this.render();
     this.attachListeners();
@@ -2996,7 +2996,7 @@ console.log(initializeStudio(pdfStudio));`,
     <header class="ws-titlebar" data-tauri-drag-region>
       <div class="ws-titlebar-left" data-tauri-drag-region>
         <img src="./branding/mecraft-suite.png" class="ws-titlebar-icon" alt="" onerror="this.style.display='none'" />
-        <span class="ws-titlebar-text" data-tauri-drag-region>meApp (${launcherVersion.split('.').slice(0, 2).join('.')})</span>
+        <span class="ws-titlebar-text" data-tauri-drag-region>meApps (${launcherVersion.split('.').slice(0, 2).join('.')})</span>
       </div>
       <div class="ws-titlebar-controls">
         <button type="button" class="ws-win-btn" id="ws-win-min" aria-label="Minimize" title="Minimize">
@@ -3310,7 +3310,7 @@ console.log(initializeStudio(pdfStudio));`,
           <aside class="ide-ai-dock" aria-label="AI Copilot">
             <div class="ide-ai-header">
               <div class="ide-ai-title">
-                <span>✨ meApp AI Copilot</span>
+                <span>✨ meApps AI Copilot</span>
                 <span class="ide-ai-badge">100% In-Device</span>
               </div>
               <button type="button" class="ide-icon-btn" id="ide-btn-close-ai" title="${isTh ? 'ซ่อน Copilot' : 'Hide Copilot'}">
@@ -3418,7 +3418,7 @@ console.log(initializeStudio(pdfStudio));`,
     <div class="ws-view ws-view-studios">
       <header class="ws-view-header">
         <h1 class="ws-view-title">${isTh ? 'คลังโปรแกรม' : 'Library'}</h1>
-        <p class="ws-view-subtitle">${isTh ? 'จัดการโปรแกรมบนเครื่องและสำรวจสตูดิโอสร้างสรรค์ในเครือ meApp' : 'Manage your installed apps and explore creative studios.'}</p>
+        <p class="ws-view-subtitle">${isTh ? 'จัดการโปรแกรมบนเครื่องและสำรวจสตูดิโอสร้างสรรค์ในเครือ meApps' : 'Manage your installed apps and explore creative studios.'}</p>
         <p class="ws-view-subtitle" id="ws-launcher-update-status" role="status">${escapeHtml(this.launcherUpdateMessage())}</p>
       </header>
       ${this.renderMeDocLibraryCard()}
@@ -3673,7 +3673,7 @@ console.log(initializeStudio(pdfStudio));`,
         this.catalogProducts = v2Result.catalog.products;
       }
       this.meDocPackage = getMeDocPackageFromCatalogV2(v2Result.catalog) ?? await fetchMeDocPackage().catch(error => {
-        console.warn('[meApp:meDocs] Cannot check packages', error);
+        console.warn('[meApps:meDocs] Cannot check packages', error);
         return null;
       });
       this.meDocMessage = this.meDocPackage ? '' : (th
@@ -3682,7 +3682,7 @@ console.log(initializeStudio(pdfStudio));`,
     } catch (error) {
       this.meDocError = true;
       this.meDocMessage = th ? 'ตรวจสถานะ meDocs ในเครื่องไม่ได้' : 'Could not read the local meDocs status.';
-      console.warn('[meApp:meDocs]', error);
+      console.warn('[meApps:meDocs]', error);
     } finally {
       this.meDocBusy = false;
       this.render();
@@ -3736,12 +3736,12 @@ console.log(initializeStudio(pdfStudio));`,
           ? 'ทำรายการไม่สำเร็จ ปิด meDocs หากเปิดอยู่ แล้วลองอีกครั้ง'
           : 'Could not complete the action. Close meDocs if it is running, then try again.';
       }
-      console.warn('[meApp:meDocs]', error);
+      console.warn('[meApps:meDocs]', error);
     } finally {
       try {
         this.meDocStatus = await this.bridge.checkAppStatus('medocs');
       } catch (error) {
-        console.warn('[meApp:meDocs] Cannot refresh status', error);
+        console.warn('[meApps:meDocs] Cannot refresh status', error);
       }
       this.meDocBusy = false;
       this.meDocProgress = null;
@@ -3758,7 +3758,7 @@ console.log(initializeStudio(pdfStudio));`,
       <header class="ws-view-header ws-header-with-actions">
         <div>
           <h1 class="ws-view-title">${isTh ? 'ไฟล์ล่าสุด' : 'Recent files'}</h1>
-          <p class="ws-view-subtitle">${isTh ? 'ประวัติการเปิดไฟล์ใน meApp บนเครื่องนี้' : 'Files recently opened through meApp on this PC.'}</p>
+          <p class="ws-view-subtitle">${isTh ? 'ประวัติการเปิดไฟล์ใน meApps บนเครื่องนี้' : 'Files recently opened through meApps on this PC.'}</p>
         </div>
         ${this.recentProjects.length > 0 ? `
           <button type="button" class="ws-btn-outline" id="ws-btn-clear-recents">
@@ -3822,7 +3822,7 @@ console.log(initializeStudio(pdfStudio));`,
     <div class="ws-view ws-view-vault">
       <header class="ws-view-header">
         <h1 class="ws-view-title">${isTh ? 'การตั้งค่า' : 'Settings'}</h1>
-        <p class="ws-view-subtitle">${isTh ? 'จัดการบัญชีและการอัปเดต meApp' : 'Manage your account and meApp updates.'}</p>
+        <p class="ws-view-subtitle">${isTh ? 'จัดการบัญชีและการอัปเดต meApps' : 'Manage your account and meApps updates.'}</p>
       </header>
 
       <div class="ws-vault-grid">
@@ -3850,7 +3850,7 @@ console.log(initializeStudio(pdfStudio));`,
               </div>
             ` : `
               <div class="ws-auth-guest">
-                <span>${isTh ? 'กำลังใช้งานแบบผู้เยี่ยมชม' : 'Using meApp as a guest'}</span>
+                <span>${isTh ? 'กำลังใช้งานแบบผู้เยี่ยมชม' : 'Using meApps as a guest'}</span>
                 <button type="button" class="ws-btn-outline" id="ws-btn-vault-signin">${isTh ? 'เข้าสู่ระบบ' : 'Sign in'}</button>
               </div>
             `}
@@ -3876,7 +3876,7 @@ console.log(initializeStudio(pdfStudio));`,
             🚀
           </div>
           <h2 class="auth-title" id="modal-update-title">${this.lang === 'th' ? 'ตรวจพบการอัปเดตใหม่ (Software Update)' : 'Software Update Available'}</h2>
-          <p class="auth-subtitle">${this.lang === 'th' ? 'meApp Workstation มีเวอร์ชันใหม่พร้อมใช้งาน' : 'A newer version of meApp Workstation is available.'}</p>
+          <p class="auth-subtitle">${this.lang === 'th' ? 'meApps Workstation มีเวอร์ชันใหม่พร้อมใช้งาน' : 'A newer version of meApps Workstation is available.'}</p>
         </div>
 
         <!-- Version Comparison Card -->
@@ -3974,7 +3974,7 @@ console.log(initializeStudio(pdfStudio));`,
               📋 ${isTh ? 'คัดลอก' : 'Copy'}
             </button>
           </div>
-          <span style="font-size: 11px; color: var(--text-muted);">${isTh ? 'ใช้รหัสนี้สำหรับนำเข้าข้อมูลใน meApp Desktop Engine' : 'Use this token to import your profile into meApp Desktop.'}</span>
+          <span style="font-size: 11px; color: var(--text-muted);">${isTh ? 'ใช้รหัสนี้สำหรับนำเข้าข้อมูลใน meApps Desktop Engine' : 'Use this token to import your profile into meApps Desktop.'}</span>
         </div>
       `;
     } else if (activeTab === 'preferences') {
@@ -4134,7 +4134,7 @@ console.log(initializeStudio(pdfStudio));`,
 
   private renderAuthPrivacyNotice(): string {
     const isTh = this.lang === 'th';
-    const policyUrl = (this.bridge.isTauri() ? 'https://mecrafts.vercel.app/privacy/' : '/privacy/') + (isTh ? '' : '#english');
+    const policyUrl = (this.bridge.isTauri() ? 'https://meapps.vercel.app/privacy/' : '/privacy/') + (isTh ? '' : '#english');
     return `
       <p class="auth-footer-terms">
         ${isTh ? 'ใช้ข้อมูลบัญชีเพื่อยืนยันตัวตนและจัดการสิทธิ์ในแอป อ่าน' : 'We use account information to sign you in and manage app access. Read the'}
@@ -4153,9 +4153,9 @@ console.log(initializeStudio(pdfStudio));`,
       <div class="auth-gate-card">
         <div class="auth-brand">
           <div class="auth-brand-emblem" aria-hidden="true">
-            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApp" />
+            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApps" />
           </div>
-          <h1 class="auth-title">meApp Studio</h1>
+          <h1 class="auth-title">meApps Studio</h1>
           <p class="auth-subtitle">${this.lang === 'en' ? 'Creative & Document Workstation Suite' : 'ศูนย์กลางชุดโปรแกรมสร้างสรรค์และเอกสาร'}</p>
         </div>
 
@@ -4206,7 +4206,7 @@ console.log(initializeStudio(pdfStudio));`,
           <button type="submit" class="btn-auth-submit" id="btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
             ${this.authLoading 
               ? (this.lang === 'en' ? 'Authenticating...' : 'กำลังประมวลผล...') 
-              : (isSignIn ? (this.lang === 'en' ? 'Sign In to meApp' : 'เข้าสู่ระบบ meApp') : (this.lang === 'en' ? 'Create Free Member Account' : 'สร้างบัญชีสมาชิกฟรี'))}
+              : (isSignIn ? (this.lang === 'en' ? 'Sign In to meApps' : 'เข้าสู่ระบบ meApps') : (this.lang === 'en' ? 'Create Free Member Account' : 'สร้างบัญชีสมาชิกฟรี'))}
           </button>
 
           <div class="auth-divider"><span>${this.lang === 'en' ? 'OR CONTINUE WITH' : 'หรือเข้าใช้งานด้วย'}</span></div>
@@ -4221,7 +4221,7 @@ console.log(initializeStudio(pdfStudio));`,
             <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">
               ${this.showSyncImport 
                 ? (this.lang === 'en' ? '▲ Hide Web Sync Input' : '▲ ซ่อนช่องกรอกรหัสจากเว็บ') 
-                : (this.lang === 'en' ? '📥 Or Paste Sync Code from meApp Web' : '📥 หรือวางรหัสเชื่อมต่อจาก meApp Web')}
+                : (this.lang === 'en' ? '📥 Or Paste Sync Code from meApps Web' : '📥 หรือวางรหัสเชื่อมต่อจาก meApps Web')}
             </button>
             <div class="sync-import-form" id="sync-import-drawer" style="${this.showSyncImport ? '' : 'display: none;'}">
               <input type="text" id="input-sync-code" placeholder="MC3.xxx..." class="input-sync-code" spellcheck="false" />
@@ -4246,14 +4246,14 @@ console.log(initializeStudio(pdfStudio));`,
       <div class="steam-splash-card">
         <div class="steam-splash-header">
           <div class="steam-splash-emblem" aria-hidden="true">
-            <img src="./branding/mecraft-suite.png" alt="meApp" />
+            <img src="./branding/mecraft-suite.png" alt="meApps" />
           </div>
           <div class="steam-splash-title-area">
             <div class="steam-splash-brand">
               <span>●</span>
-              <span>meApp Steam-Class Engine</span>
+              <span>meApps Steam-Class Engine</span>
             </div>
-            <h2 class="steam-splash-title">${isTh ? 'กำลังอัปเดตระบบ meCraft...' : 'Updating meApp Suite...'}</h2>
+            <h2 class="steam-splash-title">${isTh ? 'กำลังอัปเดตระบบ meCraft...' : 'Updating meApps Suite...'}</h2>
           </div>
         </div>
 
@@ -4295,8 +4295,8 @@ console.log(initializeStudio(pdfStudio));`,
     <div class="steam-dialog-window" id="steam-splash-overlay">
       <div class="steam-dialog-topbar" data-tauri-drag-region>
         <div class="steam-dialog-brand" data-tauri-drag-region>
-          <img src="./branding/mecraft-suite.png" alt="meApp" class="steam-dialog-icon" onerror="this.style.display='none'" />
-          <span class="steam-dialog-title-text" data-tauri-drag-region>meApp</span>
+          <img src="./branding/mecraft-suite.png" alt="meApps" class="steam-dialog-icon" onerror="this.style.display='none'" />
+          <span class="steam-dialog-title-text" data-tauri-drag-region>meApps</span>
         </div>
         <div class="steam-dialog-controls">
           <button type="button" class="steam-dialog-winbtn" id="btn-steam-min" aria-label="Minimize" title="Minimize">−</button>
@@ -4327,12 +4327,12 @@ console.log(initializeStudio(pdfStudio));`,
     return `
     <div class="steam-compact-window steam-loading-user-win" id="steam-loading-user">
       <div class="steam-compact-topbar" data-tauri-drag-region>
-        <span class="steam-compact-brand-text" data-tauri-drag-region>meApp</span>
+        <span class="steam-compact-brand-text" data-tauri-drag-region>meApps</span>
         <button type="button" class="steam-compact-close" id="btn-steam-close" aria-label="Close">✕</button>
       </div>
       <div class="steam-loading-center">
         <div class="steam-spinner-ring">
-          <img src="./branding/mecraft-suite.png" alt="meApp" />
+          <img src="./branding/mecraft-suite.png" alt="meApps" />
         </div>
         <div class="steam-loading-label">${isTh ? 'กำลังโหลดข้อมูลบัญชี...' : 'Loading user data...'}</div>
         <div class="steam-user-chip">
@@ -4349,7 +4349,7 @@ console.log(initializeStudio(pdfStudio));`,
     <dialog class="steam-auth-win ws-auth-dialog" id="steam-auth-gate" aria-labelledby="ws-auth-title">
       <div class="steam-auth-body">
         <div class="auth-brand">
-          <h2 class="auth-title" id="ws-auth-title">${isTh ? 'เข้าสู่ระบบ meApp' : 'Sign in to meApp'}</h2>
+          <h2 class="auth-title" id="ws-auth-title">${isTh ? 'เข้าสู่ระบบ meApps' : 'Sign in to meApps'}</h2>
           <p class="auth-subtitle">${isTh ? 'คุณใช้คลังโปรแกรมต่อในฐานะผู้เยี่ยมชมได้' : 'You can keep using the Library as a guest.'}</p>
         </div>
 
@@ -4390,7 +4390,7 @@ console.log(initializeStudio(pdfStudio));`,
           </div>
 
           <button type="submit" class="btn-auth-submit" id="modal-btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
-            ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Authenticating...') : (this.authTab === 'signin' ? (isTh ? 'เข้าสู่ระบบ meApp' : this.t.signInBtn) : (isTh ? 'สร้างบัญชีใหม่' : 'Create Account'))}
+            ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Authenticating...') : (this.authTab === 'signin' ? (isTh ? 'เข้าสู่ระบบ meApps' : this.t.signInBtn) : (isTh ? 'สร้างบัญชีใหม่' : 'Create Account'))}
           </button>
 
           <div class="auth-divider"><span>${isTh ? 'หรือ' : 'OR'}</span></div>
@@ -4439,7 +4439,7 @@ console.log(initializeStudio(pdfStudio));`,
         <button type="button" class="auth-modal-close" id="btn-close-auth-modal" aria-label="Close dialog">✕</button>
         <div class="auth-brand">
           <div class="auth-brand-emblem" aria-hidden="true">
-            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApp" />
+            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApps" />
           </div>
           <h2 class="auth-title" id="modal-auth-title">${this.t.authModalTitle}</h2>
           <p class="auth-subtitle">${isTh ? 'เข้าสู่ระบบด้วยบัญชี Google เพื่อซิงค์สิทธิ์และใบอนุญาตโปรแกรม' : 'Sign in with Google to synchronize your licenses and cloud entitlements.'}</p>
@@ -4460,8 +4460,8 @@ console.log(initializeStudio(pdfStudio));`,
 
         <!-- Redirect to Web Portal for Registration -->
         <div class="desktop-auth-signup-box">
-          <span>${isTh ? 'ยังไม่มีบัญชี meApp หรือต้องการสมัครสมาชิกใหม่?' : "Don't have an account or need to register?"}</span>
-          <a href="https://mecrafts.vercel.app/?action=signup&source=desktop" target="_blank" class="btn-desktop-web-link" id="modal-link-web-signup">
+          <span>${isTh ? 'ยังไม่มีบัญชี meApps หรือต้องการสมัครสมาชิกใหม่?' : "Don't have an account or need to register?"}</span>
+          <a href="https://meapps.vercel.app/?action=signup&source=desktop" target="_blank" class="btn-desktop-web-link" id="modal-link-web-signup">
             <span>${isTh ? 'ไปยังหน้าเว็บเพื่อสมัครสมาชิก →' : 'Register on Web Portal →'}</span>
           </a>
         </div>
@@ -4471,7 +4471,7 @@ console.log(initializeStudio(pdfStudio));`,
           <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">
             ${this.showSyncImport 
               ? (isTh ? '▲ ซ่อนช่องกรอกรหัสจากเว็บ' : '▲ Hide Web Sync Input') 
-              : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApp Web' : '📥 Or Paste Sync Code from meApp Web')}
+              : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApps Web' : '📥 Or Paste Sync Code from meApps Web')}
           </button>
           <div class="sync-import-form" id="sync-import-drawer" style="${this.showSyncImport ? '' : 'display: none;'}">
             <input type="text" id="input-sync-code" placeholder="MC3.eyJhbGciOi..." class="input-sync-code" spellcheck="false" />
@@ -4515,14 +4515,14 @@ console.log(initializeStudio(pdfStudio));`,
         <button type="button" class="auth-modal-close" id="btn-close-auth-modal" aria-label="Close dialog">✕</button>
         <div class="auth-brand">
           <div class="auth-brand-emblem" aria-hidden="true">
-            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApp" />
+            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApps" />
           </div>
           <h2 class="auth-title" id="modal-auth-title">
             ${isOtp ? (isTh ? 'ยืนยันรหัสความปลอดภัย OTP' : 'Verify Security OTP') : this.t.authModalTitle}
           </h2>
           <p class="auth-subtitle">
             ${isOtp 
-              ? (isTh ? 'ระบบความปลอดภัย meApp Enterprise Security Hub' : 'meApp Enterprise Security Hub with Anti-Bruteforce')
+              ? (isTh ? 'ระบบความปลอดภัย meApps Enterprise Security Hub' : 'meApps Enterprise Security Hub with Anti-Bruteforce')
               : this.t.authModalSubtitle}
           </p>
         </div>
@@ -4586,7 +4586,7 @@ console.log(initializeStudio(pdfStudio));`,
         <button type="submit" class="btn-auth-submit" id="modal-btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
           ${this.authLoading 
             ? (isTh ? 'กำลังประมวลผล...' : 'Authenticating...') 
-            : (isSignIn ? (isTh ? 'เข้าสู่ระบบ meApp' : 'Sign In to meApp') : (isTh ? 'ต่อไป: ยืนยันรหัส Gmail OTP →' : 'Proceed to Gmail OTP Verification →'))}
+            : (isSignIn ? (isTh ? 'เข้าสู่ระบบ meApps' : 'Sign In to meApps') : (isTh ? 'ต่อไป: ยืนยันรหัส Gmail OTP →' : 'Proceed to Gmail OTP Verification →'))}
         </button>
 
         <div class="auth-divider"><span>${isTh ? 'หรือเข้าใช้งานด้วย' : 'OR CONTINUE WITH'}</span></div>
@@ -4602,7 +4602,7 @@ console.log(initializeStudio(pdfStudio));`,
           <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">
             ${this.showSyncImport 
               ? (isTh ? '▲ ซ่อนช่องกรอกรหัสจากเว็บ' : '▲ Hide Web Sync Input') 
-              : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApp Web' : '📥 Or Paste Sync Code from meApp Web')}
+              : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApps Web' : '📥 Or Paste Sync Code from meApps Web')}
           </button>
           <div class="sync-import-form" id="sync-import-drawer" style="${this.showSyncImport ? '' : 'display: none;'}">
             <input type="text" id="input-sync-code" placeholder="MC3.eyJhbGciOi..." class="input-sync-code" spellcheck="false" />
@@ -4702,12 +4702,12 @@ console.log(initializeStudio(pdfStudio));`,
           ${isTh ? 'เข้าสู่ระบบสำเร็จ! ส่งต่อไปยัง Desktop App' : 'Authentication Successful! Relay to Desktop'}
         </h3>
         <p style="margin: 0 0 16px 0; font-size: 13px; color: #94a3b8;">
-          ${isTh ? 'บัญชีของคุณพร้อมใช้งานแล้ว สามารถกดเปิดแอป meApp บนเครื่อง หรือคัดลอกรหัสซิงค์' : 'Your meApp account is verified. Click below to open the desktop app or copy the sync token.'}
+          ${isTh ? 'บัญชีของคุณพร้อมใช้งานแล้ว สามารถกดเปิดแอป meApps บนเครื่อง หรือคัดลอกรหัสซิงค์' : 'Your meApps account is verified. Click below to open the desktop app or copy the sync token.'}
         </p>
 
         <a href="mecraft://auth?token=${encodeURIComponent(this.desktopRelayToken)}" class="btn-desktop-deeplink" id="btn-open-desktop-app">
           <span>⚡</span>
-          <span>${isTh ? 'เปิดโปรแกรม meApp บนเครื่อง' : 'Open meApp Desktop App'}</span>
+          <span>${isTh ? 'เปิดโปรแกรม meApps บนเครื่อง' : 'Open meApps Desktop App'}</span>
         </a>
 
         <div class="relay-sync-box">
@@ -5025,7 +5025,7 @@ console.log(initializeStudio(pdfStudio));`,
                 <div class="mockup-sheet-meta">Agreement No: MC-2026-0881 · Digitally Executed & Sealed</div>
               </div>
               <div class="mockup-sheet-body">
-                <p>This Agreement is entered into by and between the parties for the delivery of meApp Creative Suite and zero-cloud 100% In-Device Memory Execution architecture.</p>
+                <p>This Agreement is entered into by and between the parties for the delivery of meApps Creative Suite and zero-cloud 100% In-Device Memory Execution architecture.</p>
                 <table class="mockup-sheet-table">
                   <thead>
                     <tr><th>No.</th><th>Module Description</th><th>Security Architecture</th><th>Delivery Status</th></tr>
@@ -5644,7 +5644,7 @@ console.log(initializeStudio(pdfStudio));`,
       return `
         <!-- Upcoming Creative Suite Preview (Intentionally Blurred via .body-is-wireframe) -->
         <div class="mockup-menubar">
-          <span class="mockup-menu-item"><b>meApp Lab</b></span>
+          <span class="mockup-menu-item"><b>meApps Lab</b></span>
           <span class="mockup-menu-item">Canvas</span>
           <span class="mockup-menu-item">Vector</span>
           <span class="mockup-menu-item">Color RAW</span>
@@ -5764,9 +5764,9 @@ console.log(initializeStudio(pdfStudio));`,
     return `
     <header class="portal-header" role="banner">
       <div class="portal-header-inner">
-        <a class="portal-brand" href="/" aria-label="meApp home">
+        <a class="portal-brand" href="/" aria-label="meApps home">
           <div class="portal-brand-emblem" aria-hidden="true">
-            <img src="/branding/mecraft-suite.png" class="portal-brand-img" alt="meApp" onerror="this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='inline-flex';}" />
+            <img src="/branding/mecraft-suite.png" class="portal-brand-img" alt="meApps" onerror="this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='inline-flex';}" />
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" class="portal-brand-fallback" style="display:none;">
               <defs>
                 <linearGradient id="emblem-g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
@@ -5880,7 +5880,7 @@ console.log(initializeStudio(pdfStudio));`,
           ` : `
             <a href="./downloads" class="hero-cta-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none; font-size: 15px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>${this.lang === 'th' ? 'ดาวน์โหลด meApp สำหรับ Windows' : 'Download meApp for Windows'}</span>
+              <span>${this.lang === 'th' ? 'ดาวน์โหลด meApps สำหรับ Windows' : 'Download meApps for Windows'}</span>
             </a>
             <a href="#shared-product-library" class="hero-cta-secondary" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: var(--radius-md); font-weight: 600; text-decoration: none; font-size: 15px;">
               <span>${this.exploreStudiosLabel}</span>
@@ -5965,7 +5965,7 @@ console.log(initializeStudio(pdfStudio));`,
         <div class="showcase-header showcase-library-header">
           <div class="showcase-header-left">
             <div class="section-eyebrow" aria-hidden="true">${this.studioProducts.length} SHARED PRODUCTS · WEB &amp; WINDOWS</div>
-            <h2 class="section-title" id="apps-title">${isTh ? 'คลังผลิตภัณฑ์ meApp &amp; meApp' : 'meApp &amp; meApp Shared Product Library'}</h2>
+            <h2 class="section-title" id="apps-title">${isTh ? 'คลังผลิตภัณฑ์ meApps &amp; meApps' : 'meApps &amp; meApps Shared Product Library'}</h2>
             <p class="section-subtitle">${isTh ? 'ค้นหา กรองตามหมวด แพลตฟอร์ม และสถานะ สำรวจโปรแกรม แชร์ลิงก์ /apps/<id>/ หรือดาวน์โหลดรุ่น Windows ได้โดยไม่ต้องล็อกอิน' : 'Search and filter by category, platform, and status. Explore studios, share /apps/<id>/ links, or download for Windows without signing in.'}</p>
           </div>
           <div class="showcase-header-pill" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -6002,7 +6002,7 @@ console.log(initializeStudio(pdfStudio));`,
               <span class="ecosystem-count-pill">${apps.length} / ${SHOWCASE_APPS.length} ${isTh ? 'โปรแกรม' : 'Apps'}</span>
             </div>
           </div>
-          <div class="ecosystem-grid" id="ecosystem-grid" role="list" aria-label="meApp ecosystem catalog">
+          <div class="ecosystem-grid" id="ecosystem-grid" role="list" aria-label="meApps ecosystem catalog">
             ${apps.length > 0 ? apps.map(app => this.renderEcosystemCard(app, app.id === activeEcoApp.id)).join('') : ''}
           </div>
         </div>
@@ -6279,7 +6279,7 @@ console.log(initializeStudio(pdfStudio));`,
               <span>🚀 ${isTh ? `เปิด ${app.name} บนเบราว์เซอร์` : `Open ${app.name} in Browser`}</span>
             </button>
             <a href="${SUITE_DOWNLOAD_URL}" class="btn-detail-download">
-              <span>⬇️ ${isTh ? 'รับผ่าน meApp' : 'Get via meApp'}</span>
+              <span>⬇️ ${isTh ? 'รับผ่าน meApps' : 'Get via meApps'}</span>
             </a>
           </div>
         </div>
@@ -6327,7 +6327,7 @@ console.log(initializeStudio(pdfStudio));`,
             </div>
             <div>
               <h2 class="downloads-modal-title" id="modal-downloads-title">
-                ${this.lang === 'th' ? 'ดาวน์โหลด meApp สำหรับ Windows' : 'Download meApp for Windows'}
+                ${this.lang === 'th' ? 'ดาวน์โหลด meApps สำหรับ Windows' : 'Download meApps for Windows'}
               </h2>
               <p class="downloads-modal-subtitle">
                 ${this.lang === 'th'
@@ -6517,15 +6517,15 @@ console.log(initializeStudio(pdfStudio));`,
         </div>
         <div class="specs-cta-row">
           <div class="specs-box-showcase">
-            <img src="/branding/suite-installer-box.png" class="specs-box-img" alt="meApp Suite Windows Package" loading="lazy" />
+            <img src="/branding/suite-installer-box.png" class="specs-box-img" alt="meApps Suite Windows Package" loading="lazy" />
             <div class="specs-box-desc">
-              <h4>${this.lang === 'th' ? 'meApp Installer สำหรับ Windows 11 / 10' : 'meApp Installer for Windows 11 / 10'}</h4>
-              <p>${this.lang === 'th' ? 'ติดตั้ง meApp Launcher แล้วเลือกแอปที่พร้อมใช้งานจาก Library' : 'Install the meApp Launcher, then choose available apps from its Library.'}</p>
+              <h4>${this.lang === 'th' ? 'meApps Installer สำหรับ Windows 11 / 10' : 'meApps Installer for Windows 11 / 10'}</h4>
+              <p>${this.lang === 'th' ? 'ติดตั้ง meApps Launcher แล้วเลือกแอปที่พร้อมใช้งานจาก Library' : 'Install the meApps Launcher, then choose available apps from its Library.'}</p>
             </div>
           </div>
           <div class="specs-actions">
             <a href="${SUITE_DOWNLOAD_URL}" class="hero-cta-primary">
-              ${this.lang === 'en' ? 'Download meApp for Windows' : 'ดาวน์โหลด meApp สำหรับ Windows'}
+              ${this.lang === 'en' ? 'Download meApps for Windows' : 'ดาวน์โหลด meApps สำหรับ Windows'}
             </a>
             <a href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer" class="hero-cta-secondary">
               ${this.lang === 'en' ? 'View All Releases & Source on GitHub →' : 'ดูประวัติ Releases และ Source Code บน GitHub →'}
@@ -6541,13 +6541,13 @@ console.log(initializeStudio(pdfStudio));`,
     <footer class="portal-footer" role="contentinfo">
       <div class="portal-footer-inner">
         <div class="footer-brand">
-          <span class="footer-brand-name">meApp</span>
+          <span class="footer-brand-name">meApps</span>
           <span class="footer-tagline">${this.t.footerTagline}</span>
         </div>
         <nav class="footer-links" aria-label="Footer links">
           <a href="https://github.com/methastrategy/meCraft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a>
           <a href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer" class="footer-link">Releases</a>
-          <a href="./downloads" class="footer-link" id="footer-btn-open-downloads">${this.lang === 'th' ? 'ดาวน์โหลด meApp' : 'Download meApp'}</a>
+          <a href="./downloads" class="footer-link" id="footer-btn-open-downloads">${this.lang === 'th' ? 'ดาวน์โหลด meApps' : 'Download meApps'}</a>
           <a href="https://github.com/methastrategy/meCraft/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link">MIT License</a>
           ${!this.currentSession ? `
             <button type="button" class="footer-link btn-trigger-auth" id="footer-btn-open-auth">${this.t.signInBtn}</button>
@@ -6593,7 +6593,7 @@ console.log(initializeStudio(pdfStudio));`,
         reader.readAsText(file);
         return;
       } catch (err) {
-        console.warn('[meApp:ide] Failed to read text file:', err);
+        console.warn('[meApps:ide] Failed to read text file:', err);
       }
     }
 
@@ -6632,7 +6632,7 @@ console.log(initializeStudio(pdfStudio));`,
     try {
       if (target === 'web') {
         if (/^[a-z0-9-]+$/.test(appId)) {
-          await this.bridge.openExternal(`https://mecrafts.vercel.app/${appId}/`);
+          await this.bridge.openExternal(`https://meapps.vercel.app/${appId}/`);
         }
         return;
       }
@@ -6656,7 +6656,7 @@ console.log(initializeStudio(pdfStudio));`,
         }
       }
     } catch (err) {
-      console.warn(`[meApp:launch] Error launching ${appId}:`, err);
+      console.warn(`[meApps:launch] Error launching ${appId}:`, err);
     }
   }
 
@@ -6948,7 +6948,7 @@ console.log(initializeStudio(pdfStudio));`,
         const isTh = this.lang === 'th';
         btn.textContent = this.showSyncImport
           ? (isTh ? '▲ ซ่อนช่องกรอกรหัสจากเว็บ' : '▲ Hide Web Sync Input')
-          : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApp Web' : '📥 Or Paste Sync Code from meApp Web');
+          : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApps Web' : '📥 Or Paste Sync Code from meApps Web');
       }
     });
 
@@ -7358,7 +7358,7 @@ console.log(initializeStudio(pdfStudio));`,
         this.attachListeners();
         document.getElementById('ws-btn-check-update-vault')?.focus();
       } catch (error) {
-        console.warn('[meApp:updater] Could not clear recovery status:', error);
+        console.warn('[meApps:updater] Could not clear recovery status:', error);
       }
     });
 
@@ -7591,7 +7591,7 @@ console.log(initializeStudio(pdfStudio));`,
   }
 
 
-  // ── meApp IDE Workspace Handlers ──
+  // ── meApps IDE Workspace Handlers ──
   public async handleOpenFolder(mockDirName?: string, mockFiles?: IdeFile[]): Promise<boolean> {
     if (mockDirName) {
       this.openedFolderName = mockDirName;
@@ -7649,7 +7649,7 @@ console.log(initializeStudio(pdfStudio));`,
           return true;
         }
       } catch (err) {
-        console.warn('[meApp:ide] showDirectoryPicker cancelled or failed:', err);
+        console.warn('[meApps:ide] showDirectoryPicker cancelled or failed:', err);
       }
     } else {
       const folderInput = document.getElementById('ws-folder-input') as HTMLInputElement | null;
@@ -7668,7 +7668,7 @@ console.log(initializeStudio(pdfStudio));`,
         await writable.write(activeFile.content);
         await writable.close();
       } catch (err) {
-        console.warn('[meApp:ide] Error writing to FileSystemFileHandle:', err);
+        console.warn('[meApps:ide] Error writing to FileSystemFileHandle:', err);
       }
     }
 
@@ -7807,7 +7807,7 @@ console.log(initializeStudio(pdfStudio));`,
         this.ideTerminalHistory.push('  studios / ls      - List all 19 standalone creative studios');
         this.ideTerminalHistory.push('  run <studio_id>   - Launch a studio (e.g. run mepdf, run mephoto)');
         this.ideTerminalHistory.push('  clear             - Clear terminal screen output');
-        this.ideTerminalHistory.push('  version           - Display meApp IDE build and platform info');
+        this.ideTerminalHistory.push('  version           - Display meApps IDE build and platform info');
         this.ideTerminalHistory.push('  stats             - Display 100% In-Device RAM privacy status');
         this.ideTerminalHistory.push('  echo <message>    - Print text to the terminal');
         break;
@@ -7838,7 +7838,7 @@ console.log(initializeStudio(pdfStudio));`,
         }
         break;
       case 'version':
-        this.ideTerminalHistory.push('meApp AI IDE Workstation v1.0.3 (Windows x64 Native)');
+        this.ideTerminalHistory.push('meApps AI IDE Workstation v1.0.3 (Windows x64 Native)');
         this.ideTerminalHistory.push('Engine: 100% In-Device Memory Execution · Zero Telemetry');
         break;
       case 'stats':
@@ -7908,7 +7908,7 @@ console.log(initializeStudio(pdfStudio));`,
         aiReply = activeFile ? 'Formatted line breaks and indentation for **' + activeFile.name + '**.' : 'No active file.';
       }
     } else if (lower.includes('audit') || lower.includes('security')) {
-      aiReply = '🛡️ **meApp Local Security Audit:**\n• Privacy Invariant: Verified (100% Client-Side RAM)\n• Cloud Leaks: 0 Detected\n• Third-Party Trackers: 0\n• File Sandboxing: Enforced.';
+      aiReply = '🛡️ **meApps Local Security Audit:**\n• Privacy Invariant: Verified (100% Client-Side RAM)\n• Cloud Leaks: 0 Detected\n• Third-Party Trackers: 0\n• File Sandboxing: Enforced.';
     } else {
       aiReply = 'Understood. Working on "' + trimmed + '" strictly in local RAM. Let me know if you want me to explain code, format documents, or inspect studios.';
     }
@@ -8285,7 +8285,7 @@ console.log(initializeStudio(pdfStudio));`,
       if (this.isDesktopMode()) {
         heroCta1.textContent = this.lang === 'th' ? '📂 เปิดไฟล์ในเครื่อง…' : '📂 Open Local File…';
       } else {
-        heroCta1.textContent = this.lang === 'th' ? 'ดาวน์โหลด meApp สำหรับ Windows' : 'Download meApp for Windows';
+        heroCta1.textContent = this.lang === 'th' ? 'ดาวน์โหลด meApps สำหรับ Windows' : 'Download meApps for Windows';
       }
     }
 
@@ -8392,12 +8392,12 @@ console.log(initializeStudio(pdfStudio));`,
     if (specsP) specsP.textContent = this.t.specsSubtitle;
 
     const specsBoxH4 = document.querySelector('.specs-box-desc h4');
-    if (specsBoxH4) specsBoxH4.textContent = this.lang === 'th' ? 'meApp Installer สำหรับ Windows 11 / 10' : 'meApp Installer for Windows 11 / 10';
+    if (specsBoxH4) specsBoxH4.textContent = this.lang === 'th' ? 'meApps Installer สำหรับ Windows 11 / 10' : 'meApps Installer for Windows 11 / 10';
     const specsBoxP = document.querySelector('.specs-box-desc p');
-    if (specsBoxP) specsBoxP.textContent = this.lang === 'th' ? 'ติดตั้ง meApp Launcher แล้วเลือกแอปที่พร้อมใช้งานจาก Library' : 'Install the meApp Launcher, then choose available apps from its Library.';
+    if (specsBoxP) specsBoxP.textContent = this.lang === 'th' ? 'ติดตั้ง meApps Launcher แล้วเลือกแอปที่พร้อมใช้งานจาก Library' : 'Install the meApps Launcher, then choose available apps from its Library.';
 
     const footerDl = document.getElementById('footer-btn-open-downloads');
-    if (footerDl) footerDl.textContent = this.lang === 'th' ? 'ดาวน์โหลด meApp' : 'Download meApp';
+    if (footerDl) footerDl.textContent = this.lang === 'th' ? 'ดาวน์โหลด meApps' : 'Download meApps';
   }
 
   private updateGrid() {

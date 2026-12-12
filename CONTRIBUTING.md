@@ -1,6 +1,6 @@
-# Contributing to meApp
+# Contributing to meApps
 
-Thank you for your interest in contributing to **meApp**! We welcome contributions to improve our 100% client-side, private-by-design document and photo engineering suite.
+Thank you for your interest in contributing to **meApps**! We welcome contributions to improve our 100% client-side, private-by-design document and photo engineering suite.
 
 ---
 
@@ -24,7 +24,7 @@ Before contributing, please review our core engineering invariants:
    - Design tokens must be imported from `@mecraft/ui-tokens` as the single source of truth.
 
 5. **Architectural References:**
-   - Review the [meApp Blueprint](docs/meApp-architecture.md) before altering cross-package interfaces or planning milestones.
+   - Review the [meApps Blueprint](docs/meApps-architecture.md) before altering cross-package interfaces or planning milestones.
    - Review [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) before styling new UI surfaces.
 
 ---
@@ -39,8 +39,8 @@ Before contributing, please review our core engineering invariants:
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/methastrategy/meApp.git
-cd meApp
+git clone https://github.com/methastrategy/meApps.git
+cd meApps
 
 # Install and link all workspace packages
 npm ci
@@ -121,5 +121,5 @@ meCraft/
 
 ## 💬 Community & Support
 
-- Report bugs or propose features using the [GitHub Issues](https://github.com/methastrategy/meApp/issues) templates.
+- Report bugs or propose features using the [GitHub Issues](https://github.com/methastrategy/meApps/issues) templates.
 - Pull Requests should adhere to the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).

@@ -31,7 +31,7 @@ describe('meDoc Library package', () => {
     const fetchCatalog = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(catalog))).mockRejectedValue(new Error('offline'));
     vi.stubGlobal('fetch', fetchCatalog);
     const online = await fetchMeDocPackage();
-    expect(fetchCatalog.mock.calls[0][0]).toBe('https://mecrafts.vercel.app/catalog/v1.json');
+    expect(fetchCatalog.mock.calls[0][0]).toBe('https://meapps.vercel.app/catalog/v1.json');
     expect(online?.version).toBe('1.0.4');
     expect(await fetchMeDocPackage()).toEqual(online);
   });

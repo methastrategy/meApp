@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T20:29:16.453Z",
+  "generatedAt": "2026-12-12T21:30:20.042Z",
   "products": [
     {
       "id": "mecraft",
-      "name": "meApp",
+      "name": "meApps",
       "category": "utility",
       "categoryLabel": {
         "en": "Suite & Launcher",
         "th": "ชุดโปรแกรมและ Launcher"
       },
       "tagline": {
-        "en": "Official meApp Hub & Windows Launcher for Private-First Studios",
-        "th": "ศูนย์รวมและตัวจัดการแอป meApp บน Windows พร้อมคลังแอปและตัวติดตั้งสำหรับดาวน์โหลดเอง"
+        "en": "Official meApps Hub & Windows Launcher for Private-First Studios",
+        "th": "ศูนย์รวมและตัวจัดการแอป meApps บน Windows พร้อมคลังแอปและตัวติดตั้งสำหรับดาวน์โหลดเอง"
       },
       "description": {
-        "en": "Central Windows launcher and web portal for meApp studios. Installs verified packages with SHA-256 checks, launches offline apps, and syncs account entitlements.",
-        "th": "ศูนย์กลางคลังผลิตภัณฑ์ meApp บน Windows และเว็บ ตรวจขนาดและ SHA-256 ก่อนติดตั้ง เปิดใช้งานแอปในเครื่องได้แม้ไม่มีอินเทอร์เน็ต"
+        "en": "Central Windows launcher and web portal for meApps studios. Installs verified packages with SHA-256 checks, launches offline apps, and syncs account entitlements.",
+        "th": "ศูนย์กลางคลังผลิตภัณฑ์ meApps บน Windows และเว็บ ตรวจขนาดและ SHA-256 ก่อนติดตั้ง เปิดใช้งานแอปในเครื่องได้แม้ไม่มีอินเทอร์เน็ต"
       },
       "status": "active",
       "version": "1.14.2",
@@ -69,7 +69,7 @@
           "type": "web-app",
           "stability": "stable",
           "version": "1.14.2",
-          "url": "https://mecrafts.vercel.app/"
+          "url": "https://meapps.vercel.app/"
         }
       ]
     },
@@ -134,7 +134,7 @@
           "type": "web-app",
           "stability": "stable",
           "version": "1.0.4",
-          "url": "https://mecrafts.vercel.app/mepdf/"
+          "url": "https://meapps.vercel.app/mepdf/"
         },
         {
           "platform": "windows",
@@ -213,7 +213,7 @@
           "type": "web-app",
           "stability": "stable",
           "version": "1.0.4",
-          "url": "https://mecrafts.vercel.app/mephoto/"
+          "url": "https://meapps.vercel.app/mephoto/"
         },
         {
           "platform": "windows",
@@ -242,8 +242,8 @@
         "th": "วงแหวนแปลงไฟล์เรเดียลรอบเคอร์เซอร์เมาส์ ลากวางแปลงทันทีใน RAM"
       },
       "description": {
-        "en": "Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meApp studios.",
-        "th": "เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meApp"
+        "en": "Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meApps studios.",
+        "th": "เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meApps"
       },
       "status": "active",
       "version": "1.0.0",
@@ -293,7 +293,7 @@
           "type": "web-app",
           "stability": "stable",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/medrop/"
+          "url": "https://meapps.vercel.app/medrop/"
         }
       ]
     },
@@ -355,7 +355,7 @@
           "type": "web-app",
           "stability": "stable",
           "version": "1.0.4",
-          "url": "https://mecrafts.vercel.app/meide/"
+          "url": "https://meapps.vercel.app/meide/"
         },
         {
           "platform": "windows",
@@ -528,7 +528,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/mevector/"
+          "url": "https://meapps.vercel.app/mevector/"
         }
       ]
     },
@@ -595,7 +595,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/me3d/"
+          "url": "https://meapps.vercel.app/me3d/"
         }
       ]
     },
@@ -661,7 +661,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/mefilm/"
+          "url": "https://meapps.vercel.app/mefilm/"
         }
       ]
     },
@@ -727,7 +727,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/melight/"
+          "url": "https://meapps.vercel.app/melight/"
         }
       ]
     },
@@ -792,7 +792,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/memotion/"
+          "url": "https://meapps.vercel.app/memotion/"
         }
       ]
     },
@@ -857,7 +857,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/medesign/"
+          "url": "https://meapps.vercel.app/medesign/"
         }
       ]
     },
@@ -924,7 +924,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/meaudio/"
+          "url": "https://meapps.vercel.app/meaudio/"
         }
       ]
     },
@@ -988,7 +988,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/medeck/"
+          "url": "https://meapps.vercel.app/medeck/"
         }
       ]
     },
@@ -1110,7 +1110,7 @@
           "type": "web-app",
           "stability": "preview",
           "version": "1.0.0",
-          "url": "https://mecrafts.vercel.app/mesheet/"
+          "url": "https://meapps.vercel.app/mesheet/"
         }
       ]
     },

@@ -22,7 +22,7 @@ if (resolve(installer) !== expectedInstaller || resolve(signatureFile) !== `${ex
   throw new Error('Supply the matching installer and signature from the launcher build');
 }
 const url = new URL(downloadUrl);
-if (url.protocol !== 'https:' || url.username || url.password || !['github.com', 'mecrafts.vercel.app'].includes(url.hostname)) {
+if (url.protocol !== 'https:' || url.username || url.password || !['github.com', 'meapps.vercel.app'].includes(url.hostname)) {
   throw new Error('Installer URL must use an approved HTTPS host');
 }
 if (basename(url.pathname).toLowerCase() !== 'mecraft.exe') {

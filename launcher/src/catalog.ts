@@ -87,7 +87,7 @@ const ID_REGEX = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const SHA256_REGEX = /^[a-f0-9]{64}$/i;
 
 export const CATALOG_V2_CACHE_KEY = 'mecraft.catalog.v2';
-export const DEFAULT_DESKTOP_CATALOG_V2_URL = 'https://mecrafts.vercel.app/catalog/v2.json';
+export const DEFAULT_DESKTOP_CATALOG_V2_URL = 'https://meapps.vercel.app/catalog/v2.json';
 export const DEFAULT_WEB_CATALOG_V2_URL = '/catalog/v2.json';
 
 function isValidHttpsUrl(raw: unknown): raw is string {
