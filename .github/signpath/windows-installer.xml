@@ -3,7 +3,7 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="mecraft.exe" product-name="meCraft" product-version="${version}">
+    <pe-file path="mecraft.exe" product-name="meApp" product-version="${version}">
       <authenticode-sign />
     </pe-file>
   </zip-file>

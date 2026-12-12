@@ -471,7 +471,7 @@ Connection: close\r\n\r\n";
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>meCraft · เข้าสู่ระบบสำเร็จ</title>
+  <title>meApp · เข้าสู่ระบบสำเร็จ</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -534,7 +534,7 @@ Connection: close\r\n\r\n";
 <body>
   <div class="card">
     <div class="icon">✨</div>
-    <h1>เข้าสู่ระบบ meCraft สำเร็จแล้ว</h1>
+    <h1>เข้าสู่ระบบ meApp สำเร็จแล้ว</h1>
     <p>เชื่อมต่อและส่งข้อมูลเข้าสู่โปรแกรมบนเครื่องของคุณเรียบร้อยแล้ว<br /><strong>สามารถปิดหน้าต่างเบราว์เซอร์นี้ได้ทันที</strong></p>
     <div class="badge">✓ เชื่อมต่อแอปเรียบร้อย</div>
   </div>

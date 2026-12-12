@@ -167,7 +167,7 @@ fn start_update_worker(
         .file_name()
         .ok_or("Recovery directory name missing")?;
     let recovery_shortcut = desktop.join(format!(
-        "meCraft Recovery ({}).lnk",
+        "meApp Recovery ({}).lnk",
         backup_name.to_string_lossy()
     ));
     let powershell = std::path::PathBuf::from(

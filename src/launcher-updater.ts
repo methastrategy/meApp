@@ -12,7 +12,7 @@ export interface LauncherDownloadCheck {
 
 export async function checkLauncherDownload(currentVersion: string): Promise<LauncherDownloadCheck> {
   const { catalog, error } = await fetchCatalogV2(DEFAULT_DESKTOP_CATALOG_V2_URL, 'no-store');
-  if (error || !catalog) throw new Error(error || 'Cannot read the meCraft download catalog');
+  if (error || !catalog) throw new Error(error || 'Cannot read the meApp download catalog');
 
   const installer = catalog.products.find(product => product.id === 'mecraft')?.channels.find(channel =>
     channel.platform === 'windows' &&

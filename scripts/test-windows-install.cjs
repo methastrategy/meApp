@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { execFileSync, spawn } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const { access, mkdir, readFile, writeFile } = require('node:fs/promises');
-const { join, resolve } = require('node:path');
+const { dirname, join, resolve } = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
 const baselines = new Map([
@@ -83,7 +83,8 @@ async function main() {
   const { version } = require('../package.json');
   assert.ok(!baselines.has(version), 'Run the upgrade check with a candidate on a new version');
   const appData = process.env.LOCALAPPDATA;
-  const directory = join(appData, 'meCraft');
+  const directory = join(appData, 'meApp');
+  const legacyInstalled = join(appData, 'meCraft', 'mecraft-launcher.exe');
   const installed = join(directory, 'mecraft-launcher.exe');
   const uninstaller = join(directory, 'uninstall.exe');
   const profile = join(appData, 'com.mecraft.launcher');
@@ -99,7 +100,7 @@ async function main() {
   for (const [previous, hash] of baselines) {
     const baseline = await downloadBaseline(previous, hash, process.env.RUNNER_TEMP);
     silentSetup(baseline);
-    assertInstalledVersion(installed, previous);
+    assertInstalledVersion(legacyInstalled, previous);
     await mkdir(profile, { recursive: true });
     await writeFile(marker, previous);
     silentSetup(installer);
