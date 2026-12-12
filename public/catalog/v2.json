@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T23:20:21.314Z",
+  "generatedAt": "2026-12-12T20:29:16.453Z",
   "products": [
     {
       "id": "mecraft",
-      "name": "meCraft",
+      "name": "meApp",
       "category": "utility",
       "categoryLabel": {
         "en": "Suite & Launcher",
         "th": "ชุดโปรแกรมและ Launcher"
       },
       "tagline": {
-        "en": "Official meCraft Hub & Windows Launcher for Private-First Studios",
-        "th": "ศูนย์รวมและตัวจัดการแอป meCraft บน Windows พร้อมคลังแอปและตัวติดตั้งสำหรับดาวน์โหลดเอง"
+        "en": "Official meApp Hub & Windows Launcher for Private-First Studios",
+        "th": "ศูนย์รวมและตัวจัดการแอป meApp บน Windows พร้อมคลังแอปและตัวติดตั้งสำหรับดาวน์โหลดเอง"
       },
       "description": {
-        "en": "Central Windows launcher and web portal for meCraft studios. Installs verified packages with SHA-256 checks, launches offline apps, and syncs account entitlements.",
-        "th": "ศูนย์กลางคลังผลิตภัณฑ์ meCraft บน Windows และเว็บ ตรวจขนาดและ SHA-256 ก่อนติดตั้ง เปิดใช้งานแอปในเครื่องได้แม้ไม่มีอินเทอร์เน็ต"
+        "en": "Central Windows launcher and web portal for meApp studios. Installs verified packages with SHA-256 checks, launches offline apps, and syncs account entitlements.",
+        "th": "ศูนย์กลางคลังผลิตภัณฑ์ meApp บน Windows และเว็บ ตรวจขนาดและ SHA-256 ก่อนติดตั้ง เปิดใช้งานแอปในเครื่องได้แม้ไม่มีอินเทอร์เน็ต"
       },
       "status": "active",
       "version": "1.14.2",
@@ -242,8 +242,8 @@
         "th": "วงแหวนแปลงไฟล์เรเดียลรอบเคอร์เซอร์เมาส์ ลากวางแปลงทันทีใน RAM"
       },
       "description": {
-        "en": "Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meCraft studios.",
-        "th": "เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meCraft"
+        "en": "Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meApp studios.",
+        "th": "เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meApp"
       },
       "status": "active",
       "version": "1.0.0",
