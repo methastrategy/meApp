@@ -121,7 +121,7 @@ flowchart TD
 | Local folder | Responsibility | Dedicated GitHub Repo | Sync Mode |
 |:---|:---|:---|:---|
 | `meApp/` | Portal, catalog, shared packages | [`methastrategy/meApp`](https://github.com/methastrategy/meApp) | Production web host |
-| `meApp-Launcher/` | Windows Launcher and the portal shell | [`methastrategy/meApp-Launcher`](https://github.com/methastrategy/meApp-Launcher) | Standalone repository |
+| [launcher/](launcher/) | Windows Launcher and the portal shell | This repository | Build and release source |
 | `meDocs/` | App source and builds | [`methastrategy/meDocs`](https://github.com/methastrategy/meDocs) | Standalone repository |
 | `meIde/` | App source and builds | [`methastrategy/meIde`](https://github.com/methastrategy/meIde) | Standalone repository |
 | `mePdf/` | App source and builds | [`methastrategy/mePdf`](https://github.com/methastrategy/mePdf) | Standalone repository |
@@ -191,7 +191,7 @@ npm run check:docs
 npm run build:web
 ~~~
 
-The portal build assembles the pinned Launcher and Studio web releases in dist/. For local development, clone the Launcher or Studio repository listed above and follow its README. See [the release guide](docs/standalone-release.md) for updating the artifact lock and validating a preview.
+The portal build assembles the pinned Launcher and Studio web releases in dist/. For local development, use launcher/ for the Launcher or follow the standalone Studio README. See [the release guide](docs/standalone-release.md) for updating the artifact lock and validating a preview.
 
 ## 📄 License
 

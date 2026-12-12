@@ -6,7 +6,7 @@ Submit through the [SignPath Foundation free OSS application](https://signpath.o
 | --- | --- |
 | Project | meApp Launcher |
 | GitHub maintainer | [methastrategy](https://github.com/methastrategy) |
-| Public source | https://github.com/methastrategy/meApp-Launcher |
+| Public source | https://github.com/methastrategy/meApp/tree/main/launcher |
 | Project website | https://mecrafts.vercel.app/ |
 | Download page | https://mecrafts.vercel.app/downloads/ |
 | License | [MIT for the Launcher source](../LICENSE). The repository also contains upstream dependencies governed by their own licenses. |

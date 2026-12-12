@@ -5,7 +5,7 @@ import JSZip from 'jszip';
 import { APP_REPO_MAP } from './app-repo-map.mjs';
 
 const expectedRepos = new Map([
-  ['launcher', 'methastrategy/meCraft-Launcher'],
+  ['launcher', 'methastrategy/meApp'],
   ...APP_REPO_MAP.map(({ appDir, repo }) => [appDir.split('/').at(-1), repo]),
 ]);
 const maxArchiveBytes = 256 * 1024 * 1024;
@@ -19,10 +19,13 @@ export function parseWebArtifactsLock(lock) {
   }
   const seen = new Set();
   for (const entry of lock.artifacts) {
-    if (!entry || !expectedRepos.has(entry.id) || seen.has(entry.id) || entry.repo !== expectedRepos.get(entry.id)) {
+    const legacyLauncher = entry?.id === 'launcher' && entry.repo === 'methastrategy/meCraft-Launcher';
+    if (!entry || !expectedRepos.has(entry.id) || seen.has(entry.id) ||
+        (!legacyLauncher && entry.repo !== expectedRepos.get(entry.id))) {
       throw new Error('Web artifact lock has an unknown app, source repository, or duplicate app');
     }
-    if (!/^web-v[0-9][0-9A-Za-z.-]*$/.test(entry.tag) || !/^[a-f0-9]{40}$/.test(entry.commit) ||
+    const tagPrefix = entry.id === 'launcher' && !legacyLauncher ? 'launcher-web-v' : 'web-v';
+    if (typeof entry.tag !== 'string' || !entry.tag.startsWith(tagPrefix) || !/^[0-9][0-9A-Za-z.-]*$/.test(entry.tag.slice(tagPrefix.length)) || !/^[a-f0-9]{40}$/.test(entry.commit) ||
       entry.asset !== `mecraft-${entry.id}-web.zip` ||
       !Number.isSafeInteger(entry.size) || entry.size < 1 || entry.size > maxArchiveBytes ||
       !/^[a-f0-9]{64}$/.test(entry.sha256)) {

@@ -1,6 +1,10 @@
 name: Build signed Launcher preview
 
 on:
+  pull_request:
+    paths:
+      - "launcher/**"
+      - ".github/workflows/launcher-windows.yml"
   workflow_dispatch:
     inputs:
       mode:
@@ -14,10 +18,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: launcher-windows-${{ inputs.mode }}
+  group: launcher-windows-${{ github.event_name == 'pull_request' && github.ref || inputs.mode }}
 
 jobs:
   authenticode:
+    defaults:
+      run:
+        working-directory: launcher
     if: inputs.mode == 'signed' && github.ref == 'refs/heads/main'
     runs-on: windows-latest
     timeout-minutes: 45
@@ -49,10 +56,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: launcher/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: launcher/src-tauri
       - run: npm ci
       - run: npm test
       - run: npm run typecheck
@@ -82,7 +90,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mecraft-signpath-input
-          path: signpath-input/mecraft.exe
+          path: launcher/signpath-input/mecraft.exe
           if-no-files-found: error
           retention-days: 1
 
@@ -97,7 +105,7 @@ jobs:
           github-artifact-id: ${{ steps.artifact.outputs.artifact-id }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 1200
-          output-artifact-directory: signpath-output
+          output-artifact-directory: launcher/signpath-output
           parameters: |
             version: ${{ toJSON(steps.unsigned.outputs.product-version) }}
 
@@ -105,11 +113,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mecraft-signpath-signed
-          path: signpath-output/mecraft.exe
+          path: launcher/signpath-output/mecraft.exe
           if-no-files-found: error
           retention-days: 1
 
   updater-preview:
+    defaults:
+      run:
+        working-directory: launcher
     needs: authenticode
     runs-on: windows-latest
     timeout-minutes: 35
@@ -119,16 +130,17 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: launcher/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: launcher/src-tauri
       - run: npm ci
       - run: npm run build
       - uses: actions/download-artifact@v4
         with:
           name: mecraft-signpath-signed
-          path: signpath-output
+          path: launcher/signpath-output
       - name: Verify Authenticode, then sign the updater manifest and installer
         shell: pwsh
         env:
@@ -144,12 +156,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mecraft-launcher-signed-preview
-          path: launcher-preview-artifacts/
+          path: launcher/launcher-preview-artifacts/
           if-no-files-found: error
           retention-days: 1
 
   unsigned-install-qa:
-    if: inputs.mode == 'unsigned-qa'
+    defaults:
+      run:
+        working-directory: launcher
+    if: github.event_name == 'pull_request' || inputs.mode == 'unsigned-qa'
     runs-on: windows-latest
     timeout-minutes: 35
     steps:
@@ -158,10 +173,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: launcher/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: launcher/src-tauri
       - run: npm ci
       - run: npm test
       - name: Build a private unsigned installer and test it on the runner

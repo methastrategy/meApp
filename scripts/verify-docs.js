@@ -19,7 +19,7 @@ let hasWarnings = false;
 
 // Check that the contributor-facing repository list includes every publisher.
 const readmeContent = fs.readFileSync(readmePath, 'utf-8');
-for (const repo of ['methastrategy/meApp-Launcher', ...APP_REPO_MAP.map(entry => entry.repo)]) {
+for (const repo of APP_REPO_MAP.map(entry => entry.repo)) {
   if (!readmeContent.includes(`https://github.com/${repo}`)) {
     console.warn(`README.md is missing the standalone repository ${repo}`);
     hasWarnings = true;
@@ -44,6 +44,7 @@ if (fs.existsSync(packagesDir)) {
 const coreDocs = [
   readmePath,
   blueprintPath,
+  path.join(rootDir, "launcher/README.md"),
   changelogPath,
   contributingPath
 ];

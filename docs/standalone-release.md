@@ -1,6 +1,6 @@
 # Standalone release migration
 
-The meApp portal and catalog remain in this repository. The public Launcher repository publishes the shell consumed by the portal. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
+The meApp portal and catalog remain in this repository. The source for the Windows Launcher and its web shell lives in launcher/ in this repository. Studio repositories publish web builds independently. Legacy installer releases and the stable updater URLs remain available on their original hosts.
 
 ## Rollback baseline
 
@@ -12,7 +12,7 @@ The meApp portal and catalog remain in this repository. The public Launcher repo
 ## Portal and studio releases
 
 1. Run the application tests and build from its standalone repository. Publish a new `web-v*` tag for a changed web distribution. Keep the existing ZIP and provenance immutable.
-2. Open a portal PR that updates `catalog/web-artifacts.lock.json`. The lock binds each app to a public repository, tag, commit, ZIP name, size and SHA-256. Run `npm run build:web` and verify the Vercel Preview before merging. Check the public aliases, authentication and installer metadata after deployment.
+2. For the Launcher, use a launcher-web-v* tag in this repo. Open a portal PR that updates `catalog/web-artifacts.lock.json`. The lock binds each app to a public repository, tag, commit, ZIP name, size and SHA-256. Run `npm run build:web` and verify the Vercel Preview before merging. Check the public aliases, authentication and installer metadata after deployment.
 3. The standalone Vercel meDocs project builds from `methastrategy/meDocs`. Verify it independently of the portal, including opening, exporting and reopening a real DOCX.
 4. Use each application's own Windows workflow for candidate verification. The Launcher's `unsigned-qa` job tests a private candidate on a disposable Windows runner. Windows `1.14.2` remains the public manual installer. Public signing and switching the stable updater require trusted signing and a verified upgrade from existing installations.
 5. Roll back a website deployment to the previous known-good Vercel deployment and revert the portal lock PR if needed. Switch the stable manifest and signature only as a verified pair. Keep existing installer releases available.

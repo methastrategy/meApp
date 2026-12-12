@@ -32,7 +32,7 @@ describe('🛡️ meCraft Ecosystem Security Hardening Verification Suite', () =
   describe('Step 1: Desktop Tauri CSP Invariant across All 15 Apps', () => {
     for (const app of APPS_15) {
       it(`enforces strict Content Security Policy in ${app}/src-tauri/tauri.conf.json`, () => {
-        const confPath = path.join(appsDir, app, 'src-tauri', 'tauri.conf.json');
+        const confPath = path.join(app === 'mecraft-launcher' ? path.join(rootDir, 'launcher') : path.join(appsDir, app), 'src-tauri', 'tauri.conf.json');
         expect(fs.existsSync(confPath)).toBe(true);
 
         const conf = JSON.parse(fs.readFileSync(confPath, 'utf8'));
@@ -50,7 +50,7 @@ describe('🛡️ meCraft Ecosystem Security Hardening Verification Suite', () =
   describe('Step 2: Filesystem ACL Hardening across All 15 Apps', () => {
     for (const app of APPS_15) {
       it(`restricts filesystem access in ${app}/src-tauri/capabilities/default.json to explicit sandboxed directories`, () => {
-        const capPath = path.join(appsDir, app, 'src-tauri', 'capabilities', 'default.json');
+        const capPath = path.join(app === 'mecraft-launcher' ? path.join(rootDir, 'launcher') : path.join(appsDir, app), 'src-tauri', 'capabilities', 'default.json');
         expect(fs.existsSync(capPath)).toBe(true);
 
         const cap = JSON.parse(fs.readFileSync(capPath, 'utf8'));
