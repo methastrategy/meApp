@@ -6,21 +6,20 @@ Generates:
 2. apps/mecraft-launcher/src-tauri/icons/installer-header.bmp (150 x 57 px, 24-bit RGB BMP)
    Featuring mini Golden M Monogram, luxury slate background, and crisp header title.
 3. github-social-preview.png & .webp (2752 x 1536 px)
-   Featuring the Cyber Sanctuary environment, glowing Golden M Monogram, and meCrafts branding.
+   Featuring the Cyber Sanctuary environment, glowing Golden M Monogram, and meApp branding.
 Distributes to all monorepo branding directories.
 """
 
 import os
 import sys
 import math
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 MONOGRAM_PATH = os.path.join(ROOT_DIR, 'public', 'branding', 'mecraft-suite.png')
-CYBER_SANCTUARY_PATH = r'D:\Users\hotme\Downloads\Cyber_sanctuary_with_floating_pa…_d7af2773_2K.jpg'
+CYBER_SANCTUARY_PATH = os.path.join(ROOT_DIR, 'public', 'assets', 'branding', 'hero-cyber-sanctuary.jpg')
 
 FONT_BOLD = r'C:\Windows\Fonts\segoeuib.ttf'
 FONT_REGULAR = r'C:\Windows\Fonts\segoeui.ttf'
@@ -78,7 +77,7 @@ def generate_installer_sidebar():
     f_item = get_font(FONT_BOLD, 9)
     f_tag = get_font(FONT_REGULAR, 8)
 
-    draw_centered_text(draw, 142, "MECRAFT", f_title, (255, 255, 255), width)
+    draw_centered_text(draw, 142, "meApp", f_title, (255, 255, 255), width)
     draw_centered_text(draw, 164, "SUITE V3.2", f_sub, (6, 182, 212), width)
     
     draw_centered_text(draw, 186, "100% PRIVATE", f_item, (203, 213, 225), width)
@@ -114,7 +113,7 @@ def generate_installer_header():
     # Left text
     f_head = get_font(FONT_BOLD, 12)
     f_desc = get_font(FONT_REGULAR, 8)
-    draw.text((12, 12), "meCraft Suite", font=f_head, fill=(255, 255, 255))
+    draw.text((12, 12), "meApp Suite", font=f_head, fill=(255, 255, 255))
     draw.text((12, 30), "Private Creative Lab", font=f_desc, fill=(148, 163, 184))
 
     # Right mini emblem
@@ -185,12 +184,12 @@ def generate_social_preview():
     f_badge = get_font(FONT_BOLD, 26)
 
     # Title with subtle shadow
-    bbox_hero = f_hero.getbbox("meCrafts")
+    bbox_hero = f_hero.getbbox("meApp")
     hero_w = bbox_hero[2] - bbox_hero[0]
     hx = (width - hero_w) // 2
     hy = 910
-    t_draw.text((hx + 3, hy + 3), "meCrafts", font=f_hero, fill=(0, 0, 0, 200))
-    t_draw.text((hx, hy), "meCrafts", font=f_hero, fill=(255, 255, 255, 255))
+    t_draw.text((hx + 3, hy + 3), "meApp", font=f_hero, fill=(0, 0, 0, 200))
+    t_draw.text((hx, hy), "meApp", font=f_hero, fill=(255, 255, 255, 255))
 
     # Subhead
     sub_text = "Private-First Creative & Document Workstation Suite"
