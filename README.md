@@ -8,10 +8,10 @@
 > Built with **Tauri v2 (Rust), Vite, TypeScript, Web Workers, Canvas API, and WebAssembly**.
 
 [![Official Web Portal](https://img.shields.io/badge/Web%20Portal-mecrafts.vercel.app-6366f1?style=for-the-badge&logo=vercel&logoColor=white)](https://mecrafts.vercel.app)
-[![CI/CD](https://github.com/methastrategy/meCraft/actions/workflows/pull-request.yml/badge.svg)](https://github.com/methastrategy/meCraft/actions/workflows/pull-request.yml)
-[![GitHub Release](https://img.shields.io/badge/Release-v1.0.0-emerald?style=for-the-badge&logo=github)](https://github.com/methastrategy/meCraft/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/methastrategy/meCraft?style=for-the-badge&logo=github)](https://github.com/methastrategy/meCraft/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/methastrategy/meCraft?style=for-the-badge&logo=github)](https://github.com/methastrategy/meCraft/network)
+[![CI/CD](https://github.com/methastrategy/meApp/actions/workflows/pull-request.yml/badge.svg)](https://github.com/methastrategy/meApp/actions/workflows/pull-request.yml)
+[![GitHub Release](https://img.shields.io/badge/Release-v1.0.0-emerald?style=for-the-badge&logo=github)](https://github.com/methastrategy/meApp/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/methastrategy/meApp?style=for-the-badge&logo=github)](https://github.com/methastrategy/meApp/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/methastrategy/meApp?style=for-the-badge&logo=github)](https://github.com/methastrategy/meApp/network)
 [![Tauri v2](https://img.shields.io/badge/Desktop-Tauri%20v2%20(Rust)-ea580c?style=for-the-badge&logo=tauri)](https://tauri.app/)
 [![Client-Side Privacy](https://img.shields.io/badge/Privacy-100%25%20On--Device-blue?style=for-the-badge&logo=shield)](SECURITY.md)
 [![Tests Passing](https://img.shields.io/badge/Tests-502%2B%20Passing-brightgreen?style=for-the-badge&logo=vitest)](https://vitest.dev/)
@@ -120,8 +120,8 @@ flowchart TD
 
 | Local folder | Responsibility | Dedicated GitHub Repo | Sync Mode |
 |:---|:---|:---|:---|
-| `meCraft/` | Portal, catalog, shared packages | [`methastrategy/meCraft`](https://github.com/methastrategy/meCraft) | Production web host |
-| `meCraft-Launcher/` | Windows Launcher and the portal shell | [`methastrategy/meCraft-Launcher`](https://github.com/methastrategy/meCraft-Launcher) | Standalone repository |
+| `meApp/` | Portal, catalog, shared packages | [`methastrategy/meApp`](https://github.com/methastrategy/meApp) | Production web host |
+| `meApp-Launcher/` | Windows Launcher and the portal shell | [`methastrategy/meApp-Launcher`](https://github.com/methastrategy/meApp-Launcher) | Standalone repository |
 | `meDocs/` | App source and builds | [`methastrategy/meDocs`](https://github.com/methastrategy/meDocs) | Standalone repository |
 | `meIde/` | App source and builds | [`methastrategy/meIde`](https://github.com/methastrategy/meIde) | Standalone repository |
 | `mePdf/` | App source and builds | [`methastrategy/mePdf`](https://github.com/methastrategy/mePdf) | Standalone repository |
@@ -179,43 +179,19 @@ flowchart TD
 
 ---
 
-## 💻 Building & Packaging
+## Building the portal
 
-### Quick Start
-```bash
-# Clone the repository
-git clone https://github.com/methastrategy/meCraft.git
-cd meCraft
+Run these commands from the portal repository root:
 
-# Install all workspace dependencies
-npm install
-
-# Run automated test suites (486+ passing tests across 40 test files)
+~~~sh
+npm ci
 npm test
-
-# Typecheck across all 19 workspaces (0 errors)
 npm run typecheck
-
-```
-
-### Local Development
-```bash
-# Web development servers
-# Run npm run dev in the standalone Launcher repository
-npm run dev:pdf        # mePDF Studio (http://localhost:5173)
-npm run dev:photo      # mePhoto Studio (http://localhost:5174)
-```
-
-### Production Build & Packaging
-```bash
-# Assemble multi-app web distribution into dist/
+npm run check:docs
 npm run build:web
+~~~
 
-# Generate installer luxury dark bitmaps
-npm run generate:bitmaps
-```
-
----
+The portal build assembles the pinned Launcher and Studio web releases in dist/. For local development, clone the Launcher or Studio repository listed above and follow its README. See [the release guide](docs/standalone-release.md) for updating the artifact lock and validating a preview.
 
 ## 📄 License
 

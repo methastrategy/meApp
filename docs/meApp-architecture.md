@@ -24,7 +24,7 @@ flowchart TD
     Callback --> Launcher
 ```
 
-- **Portal และแค็ตตาล็อก** อยู่ใน `methastrategy/meCraft` เว็บ `mecrafts.vercel.app` โหลดไฟล์เว็บของ Launcher และสตูดิโอจาก GitHub Releases ตาม `catalog/web-artifacts.lock.json` ทั้งบน Preview และ Production
+- **Portal และแค็ตตาล็อก** อยู่ใน `methastrategy/meApp` เว็บ `mecrafts.vercel.app` โหลดไฟล์เว็บของ Launcher และสตูดิโอจาก GitHub Releases ตาม `catalog/web-artifacts.lock.json` ทั้งบน Preview และ Production
 - **Launcher และสตูดิโอ** พัฒนาและทดสอบใน GitHub repo ของแต่ละแอปตาม [รายชื่อ repo](../README.md) งาน Windows build ใช้ workflow ใน repo เจ้าของแอป
 - **meDocs Standalone Web** ที่ `medocument.vercel.app` build ตรงจาก root ของ `methastrategy/meDocs` ผ่าน `npm run build -- --mode standalone` ส่วน `/medocs/` ของเว็บรวมยังใช้ไฟล์ที่ระบุในแค็ตตาล็อกของพอร์ทัล
 - **ตัวติดตั้งและ stable feed** ใช้ปลายทางเดิม ดู [ขั้นตอนเผยแพร่และย้อนกลับ](standalone-release.md) ก่อนเปลี่ยนช่องดาวน์โหลดหรือไฟล์อัปเดต

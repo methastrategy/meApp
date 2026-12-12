@@ -39,7 +39,7 @@ Before contributing, please review our core engineering invariants:
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/methastrategy/meCraft.git
+git clone https://github.com/methastrategy/meApp.git
 cd meApp
 
 # Install and link all workspace packages
@@ -121,5 +121,5 @@ meCraft/
 
 ## 💬 Community & Support
 
-- Report bugs or propose features using the [GitHub Issues](https://github.com/methastrategy/meCraft/issues) templates.
+- Report bugs or propose features using the [GitHub Issues](https://github.com/methastrategy/meApp/issues) templates.
 - Pull Requests should adhere to the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).
