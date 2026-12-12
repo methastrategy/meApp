@@ -523,7 +523,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       const welcome = portal.ideFiles.find((f: IdeFile) => f.id === 'welcome-md');
       expect(welcome).toBeDefined();
       expect(welcome?.language).toBe('markdown');
-      expect(welcome?.content).toContain('meCraft AI IDE Workstation');
+      expect(welcome?.content).toContain('meApp AI IDE Workstation');
     });
 
     it('renders full IDE Workspace layout when in default workstation view', () => {
@@ -553,7 +553,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(editorArea).not.toBeNull();
       const textarea = doc.getElementById('ide-editor-textarea') as HTMLTextAreaElement;
       expect(textarea).not.toBeNull();
-      expect(textarea.textContent || (textarea as any).value).toContain('meCraft AI IDE Workstation');
+      expect(textarea.textContent || (textarea as any).value).toContain('meApp AI IDE Workstation');
 
       // 4. Integrated Terminal Panel
       const terminal = doc.getElementById('ide-bottom-panel');
