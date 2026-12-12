@@ -1,12 +1,12 @@
 # Code signing policy
 
-meCraft Launcher is applying for free Authenticode signing through SignPath Foundation. The signing integration described here is pending approval.
+meApp Launcher is applying for free Authenticode signing through SignPath Foundation. The signing integration described here is pending approval.
 
 If accepted, free code signing will be provided by [SignPath.io](https://signpath.io/), with the certificate provided by [SignPath Foundation](https://signpath.org/).
 
 - Committers and reviewers are maintained by [methastrategy](https://github.com/methastrategy). The repository owner is responsible for approving signing requests. GitHub and SignPath accounts used for signing must have multifactor authentication.
 - Only the Windows NSIS installer built from this public repository is in scope. The signing configuration targets `mecraft.exe` and checks its PE product name and version.
-- File processing is local. The Launcher contacts the meCraft catalog, release and update endpoints for downloads and updates. Optional sign-in uses Supabase Auth and the user's selected provider. Users can keep using local features without signing in. See the [Supabase privacy policy](https://supabase.com/privacy) and [Google privacy policy](https://policies.google.com/privacy) for those services.
+- File processing is local. The Launcher contacts the meApp catalog, release and update endpoints for downloads and updates. Optional sign-in uses Supabase Auth and the user's selected provider. Users can keep using local features without signing in. See the [Supabase privacy policy](https://supabase.com/privacy) and [Google privacy policy](https://policies.google.com/privacy) for those services.
 
 ## Configure the free SignPath project after acceptance
 

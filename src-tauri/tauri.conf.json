@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "meCraft",
+        "title": "meApp",
         "width": 1280,
         "height": 840,
         "resizable": true,

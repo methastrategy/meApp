@@ -2,7 +2,7 @@
 @import '@mecraft/ui-tokens/theme-oled.css';
 
 /* ─────────────────────────────────────────────────────────────────
-   meCrafts Official Showcase Portal - Design System (ME-DESIGN v2.0)
+   meApp Official Showcase Portal - Design System (ME-DESIGN v2.0)
    Linear Dark Craft + Doppelrand Surface Physics + OKLab Gamut
    Thai-Latin Typography: "Plus Jakarta Sans", "IBM Plex Sans Thai", "Prompt"
    120fps Compositor-Only Motion (transform + opacity only)
@@ -4836,7 +4836,7 @@ code, pre, kbd, samp, .font-mono, [class*="version"], [class*="hash"], [class*="
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   meCraft Workstation Cockpit Enhancements & Dynamic Auth Header
+   meApp Workstation Cockpit Enhancements & Dynamic Auth Header
    Obsidian Luxury Dark · 120fps Compositor-Only
 ───────────────────────────────────────────────────────────────── */
 .portal-auth-btn {
@@ -5632,7 +5632,7 @@ code, pre, kbd, samp, .font-mono, [class*="version"], [class*="hash"], [class*="
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   meCraft Native Desktop Workstation - Direction 1 (Sidebar Cockpit) Styles
+   meApp Native Desktop Workstation - Direction 1 (Sidebar Cockpit) Styles
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .workstation-shell {
@@ -7460,7 +7460,7 @@ code, pre, kbd, samp, .font-mono, [class*="version"], [class*="hash"], [class*="
 
 
 /* ==========================================================================
-   meCraft IDE Workspace Styles (VS Code / Windsurf Style)
+   meApp IDE Workspace Styles (VS Code / Windsurf Style)
    ========================================================================== */
 
 .ws-view.ws-view-editor,

@@ -146,7 +146,7 @@ try {
     $shortcut = $shell.CreateShortcut($recoveryShortcut)
     $shortcut.TargetPath = $backup
     $shortcut.WorkingDirectory = [IO.Path]::GetDirectoryName($backup)
-    $shortcut.Description = 'Open the previous meCraft version after an interrupted update.'
+    $shortcut.Description = 'Open the previous meApp version after an interrupted update.'
     $shortcut.Save()
     if (-not [IO.File]::Exists($recoveryShortcut)) { throw 'Could not create recovery shortcut.' }
     $started = $true
