@@ -67,9 +67,9 @@ jobs:
           npm run desktop:build -- --ci --bundles nsis
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $version = (Get-Content -Raw 'package.json' | ConvertFrom-Json).version
-          $installer = Get-Item -LiteralPath "src-tauri/target/release/bundle/nsis/meApp_${version}_x64-setup.exe"
+          $installer = Get-Item -LiteralPath "src-tauri/target/release/bundle/nsis/meCraft_${version}_x64-setup.exe"
           $productVersion = $installer.VersionInfo.ProductVersion
-          if ($installer.VersionInfo.ProductName -cne 'meApp' -or
+          if ($installer.VersionInfo.ProductName -cne 'meCraft' -or
               $productVersion -notmatch ('^' + [regex]::Escape($version) + '(\.0)?$')) {
             throw 'The installer PE metadata does not match the Launcher.'
           }
@@ -170,4 +170,4 @@ jobs:
           npm run desktop:build -- --ci --bundles nsis
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $version = (Get-Content -Raw 'package.json' | ConvertFrom-Json).version
-          node scripts/test-windows-install.cjs "src-tauri/target/release/bundle/nsis/meApp_${version}_x64-setup.exe"
+          node scripts/test-windows-install.cjs "src-tauri/target/release/bundle/nsis/meCraft_${version}_x64-setup.exe"

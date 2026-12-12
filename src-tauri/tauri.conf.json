@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "meApp",
+  "productName": "meCraft",
   "version": "1.15.1",
   "identifier": "com.mecraft.launcher",
   "build": {
@@ -55,7 +55,7 @@
       "nsis": {
         "installerIcon": "icons/icon.ico",
         "installerHooks": "hooks.nsh",
-        "startMenuFolder": "meApp",
+        "startMenuFolder": "meCraft",
         "installMode": "currentUser",
         "languages": [
           "English",

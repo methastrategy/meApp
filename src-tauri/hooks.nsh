@@ -1,9 +1,9 @@
 !macro NSIS_HOOK_POSTINSTALL
-  Delete "$DESKTOP\meCraft.lnk"
-  CreateShortCut "$DESKTOP\meApp.lnk" "$INSTDIR\mecraft-launcher.exe" "" "$INSTDIR\mecraft-launcher.exe" 0
+  ; Create Desktop Shortcut for meCraft Hub
+  CreateShortCut "$DESKTOP\meCraft.lnk" "$INSTDIR\mecraft-launcher.exe" "" "$INSTDIR\mecraft-launcher.exe" 0
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
-  Delete "$DESKTOP\meApp.lnk"
+  ; Clean up Desktop Shortcut upon uninstall
   Delete "$DESKTOP\meCraft.lnk"
 !macroend
