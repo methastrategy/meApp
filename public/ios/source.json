@@ -8,5 +8,29 @@
   "website": "https://meapps.vercel.app",
   "sourceURL": "https://meapps.vercel.app/ios/source.json",
   "tintColor": "#c5a45e",
-  "apps": []
+  "apps": [
+    {
+      "name": "Terraria",
+      "bundleIdentifier": "com.505games.terraria",
+      "developerName": "Re-Logic / 505 Games",
+      "subtitle": "2D Sandbox Adventure & Crafting RPG (iOS IPA)",
+      "localizedDescription": "Dig, fight, explore, and build in Terraria for iOS. Ready for AltStore, SideStore, TrollStore, or Sideloadly installation once the download mirror URL is attached.",
+      "iconURL": "https://meapps.vercel.app/icons/icon-512.png",
+      "tintColor": "#22c55e",
+      "versions": [
+        {
+          "version": "1.4.4.9",
+          "date": "2026-12-13T16:55:09.485Z",
+          "size": 0,
+          "downloadURL": "https://www.dropbox.com/scl/fi/REPLACE_WITH_TERRARIA_IPA_LINK/terraria.ipa?dl=1",
+          "minOSVersion": "12.0",
+          "localizedDescription": "2D Sandbox Adventure & Crafting RPG (iOS IPA)"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ]
 }

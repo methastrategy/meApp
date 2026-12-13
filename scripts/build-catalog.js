@@ -163,11 +163,16 @@ export function validateCatalogRegistry(registry) {
         if (!VALID_ARCHES.has(ch.arch)) {
           errors.push(`${chPrefix}: direct download requires valid arch ('${ch.arch}')`);
         }
-        if (!Number.isSafeInteger(ch.sizeBytes) || ch.sizeBytes < 1 || ch.sizeBytes > MAX_PACKAGE_BYTES) {
-          errors.push(`${chPrefix}: direct download requires valid sizeBytes (${ch.sizeBytes})`);
+        const allowExternalOmit = ch.externalMirror === true && ch.launcherManaged !== true && ch.type !== 'ios-ota';
+        if (!allowExternalOmit || ch.sizeBytes !== undefined) {
+          if (!Number.isSafeInteger(ch.sizeBytes) || ch.sizeBytes < 1 || ch.sizeBytes > MAX_PACKAGE_BYTES) {
+            errors.push(`${chPrefix}: direct download requires valid sizeBytes (${ch.sizeBytes})`);
+          }
         }
-        if (typeof ch.sha256 !== 'string' || !SHA256_REGEX.test(ch.sha256)) {
-          errors.push(`${chPrefix}: direct download requires 64-char hex sha256`);
+        if (!allowExternalOmit || ch.sha256 !== undefined) {
+          if (typeof ch.sha256 !== 'string' || !SHA256_REGEX.test(ch.sha256)) {
+            errors.push(`${chPrefix}: direct download requires 64-char hex sha256`);
+          }
         }
       }
     }

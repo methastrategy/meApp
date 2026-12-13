@@ -46,6 +46,7 @@ export interface CatalogChannel {
   sizeBytes?: number;
   sha256?: string;
   launcherManaged?: boolean;
+  externalMirror?: boolean;
   signed?: boolean;
   bundleId?: string;
   manifestUrl?: string;
@@ -211,11 +212,16 @@ export function parseCatalogV2(input: unknown): CatalogV2 | null {
 
       if (DIRECT_DOWNLOAD_TYPES.has(ch.type)) {
         if (typeof ch.arch !== 'string' || !VALID_ARCHES.has(ch.arch)) return null;
-        if (typeof ch.sizeBytes !== 'number' || !Number.isSafeInteger(ch.sizeBytes) ||
-            ch.sizeBytes < 1 || ch.sizeBytes > MAX_PACKAGE_BYTES) {
-          return null;
+        const allowExternalOmit = ch.externalMirror === true && ch.launcherManaged !== true && ch.type !== 'ios-ota';
+        if (!allowExternalOmit || ch.sizeBytes !== undefined) {
+          if (typeof ch.sizeBytes !== 'number' || !Number.isSafeInteger(ch.sizeBytes) ||
+              ch.sizeBytes < 1 || ch.sizeBytes > MAX_PACKAGE_BYTES) {
+            return null;
+          }
         }
-        if (typeof ch.sha256 !== 'string' || !SHA256_REGEX.test(ch.sha256)) return null;
+        if (!allowExternalOmit || ch.sha256 !== undefined) {
+          if (typeof ch.sha256 !== 'string' || !SHA256_REGEX.test(ch.sha256)) return null;
+        }
       }
 
       channels.push(ch as unknown as CatalogChannel);

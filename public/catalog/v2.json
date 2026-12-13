@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T16:28:24.657Z",
+  "generatedAt": "2026-12-13T16:55:09.485Z",
   "products": [
     {
       "section": "studio",
@@ -1364,6 +1364,59 @@
         "JSON"
       ],
       "channels": []
+    },
+    {
+      "section": "library",
+      "id": "terraria",
+      "name": "Terraria",
+      "category": "game",
+      "categoryLabel": {
+        "en": "Game",
+        "th": "เกม"
+      },
+      "tagline": {
+        "en": "2D Sandbox Adventure & Crafting RPG (iOS IPA)",
+        "th": "เกมผจญภัย Sandbox 2D คราฟต์ของและสู้บอส (iOS IPA)"
+      },
+      "description": {
+        "en": "Dig, fight, explore, and build in Terraria for iOS. Ready for AltStore, SideStore, TrollStore, or Sideloadly installation once the download mirror URL is attached.",
+        "th": "เกม Terraria สำหรับ iOS พร้อมโครงสำหรับติดตั้งผ่าน AltStore, SideStore, TrollStore หรือ Sideloadly (แทนที่ลิงก์ Dropbox/R2 จริงและเปลี่ยนสถานะเป็น active เมื่อพร้อมแจก)"
+      },
+      "status": "preview",
+      "version": "1.4.4.9",
+      "publisher": "Re-Logic / 505 Games",
+      "bundleId": "com.505games.terraria",
+      "minOsVersion": "12.0",
+      "sideloadNotes": {
+        "en": "Install via AltStore / SideStore (1-Tap Source) or Sideloadly on PC/Mac. Replace the placeholder Dropbox URL when your .ipa link is ready.",
+        "th": "ติดตั้งผ่าน AltStore / SideStore หรือ Sideloadly บนคอม (นำลิงก์ Dropbox ?dl=1 หรือ Cloudflare R2 มาแทนที่ URL ตัวอย่างเมื่อพร้อม)"
+      },
+      "icon": "mobile",
+      "accentColor": "#22c55e",
+      "glowColor": "rgba(34,197,94,0.3)",
+      "keywords": [
+        "terraria",
+        "game",
+        "ipa",
+        "ios",
+        "sandbox",
+        "sideload"
+      ],
+      "supportedFormats": [
+        "IPA"
+      ],
+      "channels": [
+        {
+          "platform": "ios",
+          "type": "ios-ipa",
+          "stability": "preview",
+          "version": "1.4.4.9",
+          "arch": "arm64",
+          "url": "https://www.dropbox.com/scl/fi/REPLACE_WITH_TERRARIA_IPA_LINK/terraria.ipa?dl=1",
+          "externalMirror": true,
+          "bundleId": "com.505games.terraria"
+        }
+      ]
     }
   ]
 }

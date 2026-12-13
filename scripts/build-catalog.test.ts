@@ -8,6 +8,7 @@ import { buildIosFeeds, escapeXml, generateOtaPlist } from './build-ios-feeds.js
 import {
   detectChannelFromFile,
   inspectIpaBuffer,
+  normalizeDownloadUrl,
   parseXmlPlistKeys,
   slugifyId,
   upsertLibraryProduct,
@@ -256,5 +257,30 @@ describe('Package Ingest CLI Helpers', () => {
     const updated = upsertLibraryProduct(initial, winEntry);
     expect(updated.products).toHaveLength(1);
     expect(updated.products[0].channels).toHaveLength(4);
+  });
+
+  it('allows externalMirror channels without sha256/sizeBytes and normalizes Dropbox links', () => {
+    const mirrorProduct = makeSampleProduct({
+      id: 'terraria-test',
+      channels: [
+        {
+          platform: 'ios',
+          type: 'ios-ipa',
+          stability: 'preview',
+          version: '1.4.4.9',
+          arch: 'arm64',
+          url: 'https://www.dropbox.com/scl/fi/abc/terraria.ipa?dl=1',
+          externalMirror: true,
+        },
+      ],
+    });
+    expect(validateCatalogRegistry({ products: [mirrorProduct] })).toEqual([]);
+
+    const dbx = normalizeDownloadUrl('https://www.dropbox.com/scl/fi/abc/terraria.ipa?dl=0');
+    expect(dbx.url).toBe('https://www.dropbox.com/scl/fi/abc/terraria.ipa?dl=1');
+    expect(dbx.warning).toBeNull();
+
+    const discord = normalizeDownloadUrl('https://cdn.discordapp.com/attachments/1/2/terraria.ipa');
+    expect(discord.warning).toContain('expire');
   });
 });

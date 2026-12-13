@@ -120,9 +120,9 @@ export function buildIosFeeds(
     const versions = iosChannels.map(ch => ({
       version: ch.version,
       date: generatedAt,
-      size: ch.sizeBytes,
+      size: ch.sizeBytes ?? 0,
       downloadURL: ch.url,
-      sha256: ch.sha256,
+      ...(ch.sha256 ? { sha256: ch.sha256 } : {}),
       minOSVersion: product.minOsVersion || '14.0',
       localizedDescription: product.tagline?.en || product.description?.en || product.name,
     }));

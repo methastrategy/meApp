@@ -163,6 +163,8 @@ export function parseCliArgs(argv) {
       args.signed = true;
     } else if (token === '--dry-run') {
       args.dryRun = true;
+    } else if (token === '--link-only') {
+      args.linkOnly = true;
     } else if (token.startsWith('--')) {
       const key = token.slice(2);
       const next = argv[i + 1];
@@ -177,15 +179,30 @@ export function parseCliArgs(argv) {
   return args;
 }
 
+export function normalizeDownloadUrl(rawUrl) {
+  const parsed = new URL(rawUrl);
+  const host = parsed.hostname.toLowerCase();
+  let warning = null;
+  if (host === 'www.dropbox.com' || host === 'dropbox.com') {
+    parsed.searchParams.set('dl', '1');
+  } else if (host === 'cdn.discordapp.com' || host === 'media.discordapp.net') {
+    warning =
+      'Discord CDN URLs expire after ~24 hours. Upload to Cloudflare R2 or Dropbox (?dl=1) for permanent links.';
+  }
+  return { url: parsed.toString(), warning };
+}
+
 function printHelp() {
   console.log(`meApps Package Ingest CLI
 
 Usage:
   npm run ingest -- --file <path> --url <https-download-url> [options]
+  npm run ingest -- --link-only --url <https-download-url> --name <title> [options]
 
 Options:
-  --file <path>         Local .ipa, .apk, .exe, .msi, .dmg, .pkg, .AppImage, .deb, or .zip (required)
-  --url <https-url>     Public HTTPS download URL (R2 or mirror). Optional with --dry-run
+  --file <path>         Local .ipa, .apk, .exe, .msi, .dmg, .pkg, .AppImage, .deb, or .zip
+  --link-only           Register an external HTTPS download link (e.g. Dropbox) without a local file
+  --url <https-url>     Public HTTPS download URL (R2, Dropbox, or mirror). Dropbox ?dl=0 auto-converts to ?dl=1
   --id <slug>           Product ID (2-32 chars, lowercase alphanumeric + '-')
   --name <title>        Display name (auto-detected from .ipa XML Info.plist or filename)
   --version <ver>       Package version (default: 1.0.0 or Info.plist version)
@@ -208,35 +225,51 @@ async function runCli() {
     return;
   }
 
-  if (!args.file || typeof args.file !== 'string') {
+  const isLinkOnly = Boolean(args.linkOnly || (!args.file && args.url));
+  if (!isLinkOnly && (!args.file || typeof args.file !== 'string')) {
     printHelp();
     process.exitCode = 1;
     return;
   }
 
-  const filePath = path.resolve(args.file);
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`File not found: ${filePath}`);
-  }
-
-  const detected = detectChannelFromFile(filePath);
-  if (!detected) {
-    throw new Error(`Unsupported file extension: ${path.basename(filePath)}`);
-  }
-
-  const stat = fs.statSync(filePath);
-  const sha256 = await computeFileSha256(filePath);
+  let filePath = null;
+  let detected = null;
+  let stat = null;
+  let sha256 = null;
   let ipaMeta = {};
 
-  if (detected.platform === 'ios') {
-    const buf = fs.readFileSync(filePath);
-    ipaMeta = await inspectIpaBuffer(buf);
-    if (ipaMeta.isBinaryPlist) {
-      console.log('[ingest] Binary Info.plist detected inside .ipa; pass --name / --version / --id if filename differs.');
+  if (isLinkOnly) {
+    if (!args.url || typeof args.url !== 'string') {
+      throw new Error('Missing --url <https-download-url> for --link-only mode.');
+    }
+    const parsedUrl = new URL(args.url);
+    detected = detectChannelFromFile(parsedUrl.pathname);
+    if (!detected) {
+      throw new Error('Could not detect package type from URL extension (.ipa, .apk, .exe, .dmg, .AppImage, .deb, .zip).');
+    }
+  } else {
+    filePath = path.resolve(args.file);
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`File not found: ${filePath}`);
+    }
+    detected = detectChannelFromFile(filePath);
+    if (!detected) {
+      throw new Error(`Unsupported file extension: ${path.basename(filePath)}`);
+    }
+    stat = fs.statSync(filePath);
+    sha256 = await computeFileSha256(filePath);
+    if (detected.platform === 'ios') {
+      const buf = fs.readFileSync(filePath);
+      ipaMeta = await inspectIpaBuffer(buf);
+      if (ipaMeta.isBinaryPlist) {
+        console.log('[ingest] Binary Info.plist detected inside .ipa; pass --name / --version / --id if filename differs.');
+      }
     }
   }
 
-  const baseName = path.basename(filePath, path.extname(filePath));
+  const baseName = filePath
+    ? path.basename(filePath, path.extname(filePath))
+    : path.basename(new URL(args.url).pathname, path.extname(new URL(args.url).pathname));
   const name = args.name || ipaMeta.displayName || baseName;
   const id = slugifyId(args.id || name);
   const version = String(args.version || ipaMeta.version || '1.0.0');
@@ -245,14 +278,19 @@ async function runCli() {
   const arch = args.arch || detected.arch;
   const minOsVersion = args['min-os'] || ipaMeta.minOsVersion;
   const bucket = args['r2-bucket'] || 'meapps-cdn';
-  const r2Key = `${detected.platform}/${id}/${version}/${path.basename(filePath)}`;
-  const url =
+  const r2Key = `${detected.platform}/${id}/${version}/${filePath ? path.basename(filePath) : `${id}.${detected.format.toLowerCase()}`}`;
+  const rawUrl =
     args.url ||
     (args.dryRun ? `https://cdn.meapps.example/${r2Key}` : '');
 
-  if (!url) {
+  if (!rawUrl) {
     throw new Error('Missing --url <https-download-url> (or pass --dry-run to preview without writing).');
   }
+  const normalized = normalizeDownloadUrl(rawUrl);
+  if (normalized.warning) {
+    console.warn(`[ingest] Warning: ${normalized.warning}`);
+  }
+  const url = normalized.url;
 
   const channelType = args.signed && detected.type === 'ios-ipa' ? 'ios-ota' : detected.type;
   const channel = {
@@ -262,8 +300,7 @@ async function runCli() {
     version,
     arch,
     url,
-    sizeBytes: stat.size,
-    sha256,
+    ...(isLinkOnly ? { externalMirror: true } : { sizeBytes: stat.size, sha256 }),
     ...(args.signed ? { signed: true } : {}),
     ...(ipaMeta.bundleId ? { bundleId: ipaMeta.bundleId } : {}),
   };
@@ -305,10 +342,14 @@ async function runCli() {
     throw new Error(`Validation failed:\n  - ${errors.join('\n  - ')}`);
   }
 
-  console.log(`[ingest] File: ${path.basename(filePath)} (${stat.size} bytes)`);
-  console.log(`[ingest] SHA-256: ${sha256}`);
+  if (filePath) {
+    console.log(`[ingest] File: ${path.basename(filePath)} (${stat.size} bytes)`);
+    console.log(`[ingest] SHA-256: ${sha256}`);
+    console.log(`[ingest] R2 Upload Command:\n  npx wrangler r2 object put ${bucket}/${r2Key} --file "${filePath}"`);
+  } else {
+    console.log(`[ingest] Link-only mirror URL: ${url}`);
+  }
   if (ipaMeta.bundleId) console.log(`[ingest] Bundle ID: ${ipaMeta.bundleId}`);
-  console.log(`[ingest] R2 Upload Command:\n  npx wrangler r2 object put ${bucket}/${r2Key} --file "${filePath}"`);
 
   if (args.dryRun) {
     console.log('[ingest] Dry run — catalog/library.json not modified:\n' + JSON.stringify(product, null, 2));
