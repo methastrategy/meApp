@@ -1,0 +1,12 @@
+{
+  "name": "meApps iOS Library",
+  "identifier": "app.meapps.ios.source",
+  "subtitle": "Curated iOS IPA & Studio Library from meApps",
+  "description": "Verified iOS packages for AltStore, SideStore, TrollStore, and Feather.",
+  "iconURL": "https://meapps.vercel.app/icons/icon-512.png",
+  "headerURL": "https://meapps.vercel.app/branding/mecraft-suite-wide.webp",
+  "website": "https://meapps.vercel.app",
+  "sourceURL": "https://meapps.vercel.app/ios/source.json",
+  "tintColor": "#c5a45e",
+  "apps": []
+}

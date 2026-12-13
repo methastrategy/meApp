@@ -3,7 +3,7 @@
   "installCommand": "npm ci --workspaces=false --ignore-scripts",
   "buildCommand": "node scripts/build-web.js",
   "outputDirectory": "dist",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- packages/ public/ catalog/ scripts/build-web.js scripts/web-artifacts.js scripts/app-repo-map.mjs scripts/build-catalog.js scripts/generate-downloads-portal.js package.json package-lock.json vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- packages/ public/ catalog/ scripts/build-web.js scripts/web-artifacts.js scripts/app-repo-map.mjs scripts/build-catalog.js scripts/build-ios-feeds.js scripts/generate-downloads-portal.js package.json package-lock.json vercel.json",
   "cleanUrls": true,
   "redirects": [
     { "source": "/mepdf", "destination": "/mepdf/", "permanent": true },
@@ -63,6 +63,29 @@
       "source": "/manifest.webmanifest",
       "headers": [
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/ios/source.json",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+    {
+      "source": "/ios/manifests/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=300" }
       ]
     },

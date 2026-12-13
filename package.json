@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build-web.js",
     "build:catalog": "node scripts/build-catalog.js",
+    "ingest": "node scripts/ingest-package.mjs",
     "build:web": "node scripts/build-web.js",
     "build:web:artifacts": "node scripts/build-web.js",
     "typecheck": "npm run typecheck --workspaces --if-present",

@@ -1,16 +1,34 @@
 import type { MeDocPackage } from './medoc-package';
 
-export type CatalogPlatform = 'web' | 'windows' | 'ios' | 'android';
+export type CatalogPlatform = 'web' | 'windows' | 'macos' | 'linux' | 'ios' | 'android';
 export type CatalogChannelType =
   | 'web-app'
   | 'windows-msi'
   | 'windows-exe'
+  | 'macos-dmg'
+  | 'macos-pkg'
+  | 'linux-appimage'
+  | 'linux-deb'
   | 'app-store'
   | 'testflight'
+  | 'ios-ipa'
+  | 'ios-ota'
   | 'google-play'
-  | 'android-apk';
+  | 'android-apk'
+  | 'archive-zip';
 export type CatalogStatus = 'active' | 'preview' | 'in-dev';
-export type CatalogCategory = 'document' | 'photo' | 'vector' | 'video' | 'audio' | 'utility';
+export type CatalogSection = 'studio' | 'library';
+export type CatalogCategory =
+  | 'document'
+  | 'photo'
+  | 'vector'
+  | 'video'
+  | 'audio'
+  | 'utility'
+  | 'game'
+  | 'mobile-app'
+  | 'developer'
+  | 'tools';
 
 export interface LocalizedText {
   en: string;
@@ -28,10 +46,15 @@ export interface CatalogChannel {
   sizeBytes?: number;
   sha256?: string;
   launcherManaged?: boolean;
+  signed?: boolean;
+  bundleId?: string;
+  manifestUrl?: string;
+  mirrorUrls?: string[];
 }
 
 export interface CatalogProduct {
   id: string;
+  section?: CatalogSection;
   name: string;
   category: CatalogCategory;
   categoryLabel: LocalizedText;
@@ -39,6 +62,10 @@ export interface CatalogProduct {
   description: LocalizedText;
   status: CatalogStatus;
   version: string;
+  publisher?: string;
+  bundleId?: string;
+  minOsVersion?: string;
+  sideloadNotes?: LocalizedText;
   icon: string;
   image?: string;
   accentColor: string;
@@ -68,21 +95,51 @@ export interface CatalogFetchResult {
   error?: string;
 }
 
-const VALID_CATEGORIES = new Set<string>(['document', 'photo', 'vector', 'video', 'audio', 'utility']);
+const VALID_SECTIONS = new Set<string>(['studio', 'library']);
+const VALID_CATEGORIES = new Set<string>([
+  'document',
+  'photo',
+  'vector',
+  'video',
+  'audio',
+  'utility',
+  'game',
+  'mobile-app',
+  'developer',
+  'tools',
+]);
 const VALID_STATUSES = new Set<string>(['active', 'preview', 'in-dev']);
-const VALID_PLATFORMS = new Set<string>(['web', 'windows', 'ios', 'android']);
+const VALID_PLATFORMS = new Set<string>(['web', 'windows', 'macos', 'linux', 'ios', 'android']);
 const VALID_CHANNEL_TYPES = new Set<string>([
   'web-app',
   'windows-msi',
   'windows-exe',
+  'macos-dmg',
+  'macos-pkg',
+  'linux-appimage',
+  'linux-deb',
   'app-store',
   'testflight',
+  'ios-ipa',
+  'ios-ota',
   'google-play',
   'android-apk',
+  'archive-zip',
 ]);
-const DIRECT_DOWNLOAD_TYPES = new Set<string>(['windows-msi', 'windows-exe', 'android-apk']);
+const DIRECT_DOWNLOAD_TYPES = new Set<string>([
+  'windows-msi',
+  'windows-exe',
+  'macos-dmg',
+  'macos-pkg',
+  'linux-appimage',
+  'linux-deb',
+  'ios-ipa',
+  'ios-ota',
+  'android-apk',
+  'archive-zip',
+]);
 const VALID_ARCHES = new Set<string>(['x64', 'arm64', 'universal']);
-const MAX_PACKAGE_BYTES = 512 * 1024 * 1024;
+const MAX_PACKAGE_BYTES = 4 * 1024 * 1024 * 1024;
 const ID_REGEX = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const SHA256_REGEX = /^[a-f0-9]{64}$/i;
 
@@ -114,6 +171,7 @@ export function parseCatalogV2(input: unknown): CatalogV2 | null {
     seenIds.add(p.id);
 
     if (typeof p.name !== 'string' || !p.name.trim()) return null;
+    if (p.section !== undefined && (typeof p.section !== 'string' || !VALID_SECTIONS.has(p.section))) return null;
     if (typeof p.category !== 'string' || !VALID_CATEGORIES.has(p.category)) return null;
     if (typeof p.status !== 'string' || !VALID_STATUSES.has(p.status)) return null;
     if (!Array.isArray(p.channels)) return null;
@@ -139,6 +197,16 @@ export function parseCatalogV2(input: unknown): CatalogV2 | null {
       if (ch.stability !== 'stable' && ch.stability !== 'preview') return null;
       if (typeof ch.version !== 'string' || !ch.version.trim()) return null;
       if (!isValidHttpsUrl(ch.url)) return null;
+
+      if (ch.manifestUrl !== undefined && !isValidHttpsUrl(ch.manifestUrl)) return null;
+      if (ch.mirrorUrls !== undefined) {
+        if (!Array.isArray(ch.mirrorUrls) || ch.mirrorUrls.some(m => !isValidHttpsUrl(m))) return null;
+      }
+      if (ch.type === 'ios-ota') {
+        const effectiveBundleId = ch.bundleId ?? p.bundleId;
+        if (typeof effectiveBundleId !== 'string' || !effectiveBundleId.trim()) return null;
+        if (ch.signed !== true && !ch.manifestUrl) return null;
+      }
 
       if (DIRECT_DOWNLOAD_TYPES.has(ch.type)) {
         if (typeof ch.arch !== 'string' || !VALID_ARCHES.has(ch.arch)) return null;

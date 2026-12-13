@@ -2,28 +2,68 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { buildIosFeeds } from './build-ios-feeds.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const VALID_CATEGORIES = new Set(['document', 'photo', 'vector', 'video', 'audio', 'utility']);
+const VALID_SECTIONS = new Set(['studio', 'library']);
+const VALID_CATEGORIES = new Set([
+  'document',
+  'photo',
+  'vector',
+  'video',
+  'audio',
+  'utility',
+  'game',
+  'mobile-app',
+  'developer',
+  'tools',
+]);
 const VALID_STATUSES = new Set(['active', 'preview', 'in-dev']);
-const VALID_PLATFORMS = new Set(['web', 'windows', 'ios', 'android']);
+const VALID_PLATFORMS = new Set(['web', 'windows', 'macos', 'linux', 'ios', 'android']);
 const VALID_CHANNEL_TYPES = new Set([
   'web-app',
   'windows-msi',
   'windows-exe',
+  'macos-dmg',
+  'macos-pkg',
+  'linux-appimage',
+  'linux-deb',
   'app-store',
   'testflight',
+  'ios-ipa',
+  'ios-ota',
   'google-play',
   'android-apk',
+  'archive-zip',
 ]);
-const DIRECT_DOWNLOAD_TYPES = new Set(['windows-msi', 'windows-exe', 'android-apk']);
+const DIRECT_DOWNLOAD_TYPES = new Set([
+  'windows-msi',
+  'windows-exe',
+  'macos-dmg',
+  'macos-pkg',
+  'linux-appimage',
+  'linux-deb',
+  'ios-ipa',
+  'ios-ota',
+  'android-apk',
+  'archive-zip',
+]);
 const VALID_ARCHES = new Set(['x64', 'arm64', 'universal']);
 const VALID_STABILITIES = new Set(['stable', 'preview']);
-const MAX_PACKAGE_BYTES = 512 * 1024 * 1024;
+const MAX_PACKAGE_BYTES = 4 * 1024 * 1024 * 1024;
 const ID_REGEX = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const SHA256_REGEX = /^[a-f0-9]{64}$/i;
+
+function isHttpsUrl(value) {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
 
 export function validateCatalogRegistry(registry) {
   const errors = [];
@@ -50,6 +90,9 @@ export function validateCatalogRegistry(registry) {
 
     if (typeof p.name !== 'string' || !p.name.trim()) {
       errors.push(`${prefix}: missing name`);
+    }
+    if (p.section !== undefined && !VALID_SECTIONS.has(p.section)) {
+      errors.push(`${prefix}: invalid section '${p.section}'`);
     }
     if (!VALID_CATEGORIES.has(p.category)) {
       errors.push(`${prefix}: invalid category '${p.category}'`);
@@ -91,12 +134,29 @@ export function validateCatalogRegistry(registry) {
         errors.push(`${chPrefix}: missing version`);
       }
       try {
-        const parsedUrl = new URL(ch.url);
-        if (parsedUrl.protocol !== 'https:') {
+        if (!isHttpsUrl(ch.url)) {
           errors.push(`${chPrefix}: url must use https:// ('${ch.url}')`);
         }
       } catch {
         errors.push(`${chPrefix}: invalid url '${ch.url}'`);
+      }
+
+      if (ch.manifestUrl !== undefined && !isHttpsUrl(ch.manifestUrl)) {
+        errors.push(`${chPrefix}: manifestUrl must use https:// ('${ch.manifestUrl}')`);
+      }
+      if (ch.mirrorUrls !== undefined) {
+        if (!Array.isArray(ch.mirrorUrls) || ch.mirrorUrls.some(m => !isHttpsUrl(m))) {
+          errors.push(`${chPrefix}: mirrorUrls must be an array of https:// URLs`);
+        }
+      }
+      if (ch.type === 'ios-ota') {
+        const effectiveBundleId = ch.bundleId || p.bundleId;
+        if (typeof effectiveBundleId !== 'string' || !effectiveBundleId.trim()) {
+          errors.push(`${chPrefix}: ios-ota requires bundleId on channel or product`);
+        }
+        if (ch.signed !== true && !ch.manifestUrl) {
+          errors.push(`${chPrefix}: ios-ota requires signed: true or an explicit manifestUrl`);
+        }
       }
 
       if (DIRECT_DOWNLOAD_TYPES.has(ch.type)) {
@@ -118,9 +178,28 @@ export function validateCatalogRegistry(registry) {
 
 export function buildCatalogFiles({
   registryPath = path.join(rootDir, 'catalog', 'registry.json'),
+  libraryPath = path.join(rootDir, 'catalog', 'library.json'),
   outDir = path.join(rootDir, 'public', 'catalog'),
+  iosOutDir = path.join(rootDir, 'public', 'ios'),
 } = {}) {
-  const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  const studioRegistry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  const studioProducts = (studioRegistry.products ?? []).map(p => ({
+    section: 'studio',
+    ...p,
+  }));
+
+  let libraryProducts = [];
+  if (libraryPath && fs.existsSync(libraryPath)) {
+    const libraryRegistry = JSON.parse(fs.readFileSync(libraryPath, 'utf8'));
+    libraryProducts = (libraryRegistry.products ?? []).map(p => ({
+      section: 'library',
+      ...p,
+    }));
+  }
+
+  const registry = {
+    products: [...studioProducts, ...libraryProducts],
+  };
   const errors = validateCatalogRegistry(registry);
   if (errors.length > 0) {
     throw new Error(`Catalog validation failed:\n  - ${errors.join('\n  - ')}`);
@@ -164,7 +243,9 @@ export function buildCatalogFiles({
   fs.writeFileSync(path.join(outDir, 'v2.json'), JSON.stringify(v2, null, 2) + '\n', 'utf8');
   fs.writeFileSync(path.join(outDir, 'v1.json'), JSON.stringify(v1, null, 2) + '\n', 'utf8');
 
-  return { v2, v1 };
+  const iosFeeds = iosOutDir ? buildIosFeeds(v2, { outDir: iosOutDir }) : null;
+
+  return { v2, v1, iosFeeds };
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;

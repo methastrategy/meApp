@@ -71,7 +71,7 @@ import {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type AppStatus = 'active' | 'in-dev';
-export type AppCategory = 'document' | 'photo' | 'vector' | 'video' | 'audio' | 'utility';
+export type AppCategory = CatalogCategory;
 
 export interface ShowcaseApp {
   id: string;
@@ -8477,4 +8477,12 @@ export const APP_THAI_METADATA: Record<string, { tagline: string; description: s
 // Boot only in browser context (not in Node/Vitest test runner)
 if (typeof document !== 'undefined') {
   new MeCraftsPortal();
+  const isTauriRuntime = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+  if (!isTauriRuntime && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        /* Service worker registration is best-effort on web. */
+      });
+    });
+  }
 }

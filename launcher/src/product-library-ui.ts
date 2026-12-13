@@ -43,6 +43,10 @@ export function platformLabel(platform: CatalogPlatform, lang: 'en' | 'th'): str
       return lang === 'th' ? 'เว็บแอป' : 'Web App';
     case 'windows':
       return 'Windows';
+    case 'macos':
+      return 'macOS';
+    case 'linux':
+      return 'Linux';
     case 'ios':
       return 'iOS';
     case 'android':
@@ -57,14 +61,28 @@ export function channelTypeLabel(ch: CatalogChannel, lang: 'en' | 'th'): string 
     case 'windows-msi':
     case 'windows-exe':
       return 'Windows (.exe)';
+    case 'macos-dmg':
+      return 'macOS (.dmg)';
+    case 'macos-pkg':
+      return 'macOS (.pkg)';
+    case 'linux-appimage':
+      return 'Linux (.AppImage)';
+    case 'linux-deb':
+      return 'Linux (.deb)';
     case 'app-store':
       return 'App Store';
     case 'testflight':
       return 'TestFlight';
+    case 'ios-ipa':
+      return 'iOS (.ipa)';
+    case 'ios-ota':
+      return 'iOS OTA';
     case 'google-play':
       return 'Google Play';
     case 'android-apk':
       return 'Android APK';
+    case 'archive-zip':
+      return 'Archive (.zip)';
   }
 }
 
