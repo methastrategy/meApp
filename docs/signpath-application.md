@@ -6,13 +6,13 @@ Submit through the [SignPath Foundation free OSS application](https://signpath.o
 | --- | --- |
 | Project | meApp Launcher |
 | GitHub maintainer | [methastrategy](https://github.com/methastrategy) |
-| Public source | https://github.com/methastrategy/meCraft-Launcher |
+| Public source | https://github.com/methastrategy/meApp-Launcher |
 | Project website | https://mecrafts.vercel.app/ |
 | Download page | https://mecrafts.vercel.app/downloads/ |
 | License | [MIT for the Launcher source](../LICENSE). The repository also contains upstream dependencies governed by their own licenses. |
-| Existing Windows installer | [meApp Launcher 1.14.2](https://github.com/methastrategy/meCraft/releases/tag/1.14.2), distributed as a Windows x64 NSIS EXE from the former monorepo. |
+| Existing Windows installer | [meApp Launcher 1.14.2](https://github.com/methastrategy/meApp/releases/tag/1.14.2), distributed as a Windows x64 NSIS EXE from the former monorepo. |
 | Signing policy | [Code signing policy](./signpath.md) |
-| Build evidence | [Windows runner installation and upgrade test](https://github.com/methastrategy/meCraft-Launcher/actions/runs/47223505371) |
+| Build evidence | [Windows runner installation and upgrade test](https://github.com/methastrategy/meApp-Launcher/actions/runs/47223505371) |
 | Requested subscription | Free open-source subscription and Foundation-backed Windows Authenticode signing. |
 
 ## Project and signing request
