@@ -1,0 +1,35 @@
+{
+  "name": "@mecraft/launcher",
+  "private": true,
+  "version": "1.15.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build"
+  },
+  "dependencies": {
+    "@mecraft/core-bridge": "*",
+    "@mecraft/ui-tokens": "*",
+    "@supabase/supabase-js": "^2.118.0",
+    "@tauri-apps/api": "2.12.5",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@tauri-apps/plugin-fs": "^2.7.1",
+    "lucide": "^1.59.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.5",
+    "@types/node": "^26.6.5",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^5.0.5"
+  },
+  "workspaces": [
+    "packages/*",
+    "studios/*"
+  ]
+}

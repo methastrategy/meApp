@@ -1,6 +1,6 @@
 {
-  "name": "meApp — Shared Product Library",
-  "short_name": "meApp",
+  "name": "meApps — Shared Product Library",
+  "short_name": "meApps",
   "description": "Private-first creative and document studios for Web and Windows.",
   "start_url": "/",
   "scope": "/",

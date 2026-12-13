@@ -6,7 +6,7 @@ Generates:
 2. apps/mecraft-launcher/src-tauri/icons/installer-header.bmp (150 x 57 px, 24-bit RGB BMP)
    Featuring mini Golden M Monogram, luxury slate background, and crisp header title.
 3. github-social-preview.png & .webp (2752 x 1536 px)
-   Featuring the Cyber Sanctuary environment, glowing Golden M Monogram, and meApp branding.
+   Featuring the Cyber Sanctuary environment, glowing Golden M Monogram, and meApps branding.
 Distributes to all monorepo branding directories.
 """
 
@@ -77,7 +77,7 @@ def generate_installer_sidebar():
     f_item = get_font(FONT_BOLD, 9)
     f_tag = get_font(FONT_REGULAR, 8)
 
-    draw_centered_text(draw, 142, "meApp", f_title, (255, 255, 255), width)
+    draw_centered_text(draw, 142, "meApps", f_title, (255, 255, 255), width)
     draw_centered_text(draw, 164, "SUITE V3.2", f_sub, (6, 182, 212), width)
     
     draw_centered_text(draw, 186, "100% PRIVATE", f_item, (203, 213, 225), width)
@@ -113,7 +113,7 @@ def generate_installer_header():
     # Left text
     f_head = get_font(FONT_BOLD, 12)
     f_desc = get_font(FONT_REGULAR, 8)
-    draw.text((12, 12), "meApp Suite", font=f_head, fill=(255, 255, 255))
+    draw.text((12, 12), "meApps Suite", font=f_head, fill=(255, 255, 255))
     draw.text((12, 30), "Private Creative Lab", font=f_desc, fill=(148, 163, 184))
 
     # Right mini emblem
@@ -184,12 +184,12 @@ def generate_social_preview():
     f_badge = get_font(FONT_BOLD, 26)
 
     # Title with subtle shadow
-    bbox_hero = f_hero.getbbox("meApp")
+    bbox_hero = f_hero.getbbox("meApps")
     hero_w = bbox_hero[2] - bbox_hero[0]
     hx = (width - hero_w) // 2
     hy = 910
-    t_draw.text((hx + 3, hy + 3), "meApp", font=f_hero, fill=(0, 0, 0, 200))
-    t_draw.text((hx, hy), "meApp", font=f_hero, fill=(255, 255, 255, 255))
+    t_draw.text((hx + 3, hy + 3), "meApps", font=f_hero, fill=(0, 0, 0, 200))
+    t_draw.text((hx, hy), "meApps", font=f_hero, fill=(255, 255, 255, 255))
 
     # Subhead
     sub_text = "Private-First Creative & Document Workstation Suite"

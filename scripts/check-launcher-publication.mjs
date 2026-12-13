@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const endpoint = 'https://mecrafts.vercel.app/updates/launcher/preview.json';
-const permittedHosts = new Set(['mecrafts.vercel.app', 'github.com', 'release-assets.githubusercontent.com']);
+const endpoint = 'https://meapps.vercel.app/updates/launcher/preview.json';
+const permittedHosts = new Set(['meapps.vercel.app', 'github.com', 'release-assets.githubusercontent.com']);
 const maximumInstallerSize = 512 * 1024 * 1024;
 
 function permittedUrl(value) {
@@ -59,7 +59,7 @@ export async function checkPublication(manifestBytes, signatureBytes, fetcher = 
 async function main() {
   const manifestPath = process.argv[2];
   if (!manifestPath) throw new Error('Usage: node scripts/check-launcher-publication.mjs <signed-preview.json> [launcher-repo]');
-  const repo = resolve(process.argv[3] ?? fileURLToPath(new URL('../../meApp-Launcher/', import.meta.url)));
+  const repo = resolve(process.argv[3] ?? fileURLToPath(new URL('../launcher/', import.meta.url)));
   const path = resolve(manifestPath);
   execFileSync('cargo', ['test', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--lib', 'launcher_update::tests::checks_signed_manifest_and_rejects_tampering', '--', '--ignored'], {
     cwd: repo, env: { ...process.env, MECRAFT_TEST_MANIFEST: path }, stdio: 'inherit',

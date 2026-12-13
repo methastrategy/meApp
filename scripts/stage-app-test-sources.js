@@ -8,10 +8,11 @@ import { parseWebArtifactsLock } from './web-artifacts.js';
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const directory = join(root, '.cache', 'standalone-test-apps');
-const entries = parseWebArtifactsLock(JSON.parse(await readFile(join(root, 'catalog', 'web-artifacts.lock.json'), 'utf8')));
+const entries = parseWebArtifactsLock(JSON.parse(await readFile(join(root, 'catalog', 'web-artifacts.lock.json'), 'utf8')))
+  .filter(({ id }) => id !== 'launcher');
 
 async function stage(entry) {
-  const app = entry.id === 'launcher' ? 'mecraft-launcher' : entry.id;
+  const app = entry.id;
   const checkout = join(directory, app);
   await mkdir(checkout, { recursive: true });
   const run = (...args) => execute('git', ['-C', checkout, ...args]);

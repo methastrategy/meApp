@@ -17,6 +17,7 @@ export default defineConfig({
       '**/node_modules/**',
       '**/dist/**',
       '.cache/**',
+      'launcher/**',
       'mecraft/**',
       'mepdf/**',
       'mephoto/**',

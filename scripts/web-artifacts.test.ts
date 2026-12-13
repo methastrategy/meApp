@@ -24,6 +24,9 @@ const artifacts = sources.map(({ id, repo }) => ({
 test('requires a pinned artifact from the expected repository for every app', () => {
   const parse = (entries: typeof artifacts) => parseWebArtifactsLock({ schemaVersion: 1, artifacts: entries });
   expect(parse(artifacts)).toHaveLength(15);
+  const launcher = { ...artifacts[0], repo: 'methastrategy/meApps', tag: 'launcher-web-v1' };
+  expect(parse([launcher, ...artifacts.slice(1)])[0]).toEqual(launcher);
+  expect(() => parse([{ ...launcher, tag: 'web-v1' }, ...artifacts.slice(1)])).toThrow();
   expect(() => parse(artifacts.slice(1))).toThrow();
   expect(() => parse([artifacts[1], ...artifacts.slice(1)])).toThrow();
   expect(() => parse([{ ...artifacts[0], repo: 'elsewhere/meCraft-Launcher' }, ...artifacts.slice(1)])).toThrow();
