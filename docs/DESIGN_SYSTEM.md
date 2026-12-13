@@ -1,4 +1,4 @@
-# 🎨 meCraft Design System Specification (v1.0)
+# 🎨 meApp Design System Specification (v1.0)
 
 > **Design Engine:** ME-DESIGN Engine (`/medesign`)  
 > **Aesthetic Profile:** Linear / Raycast Precision Utilitarian Cockpit (Direction A)  
@@ -31,7 +31,7 @@
 
 ## 3. Component Architecture Across Apps
 
-- **meCraft Launcher:** Hub and Command Palette, Drag-and-drop auto-routing zone, Dual-Action App Cards.
+- **meApp Launcher:** Hub and Command Palette, Drag-and-drop auto-routing zone, Dual-Action App Cards.
 - **meIDE Studio:** Luxury OLED Dark code editor, gutter linenumbers, real-time math split preview, integrated CLI terminal.
 - **mePDF Studio:** 3-pane Studio Cockpit (Left Filmstrip, Center Canvas with high-DPI Pan/Zoom, Right 6-Tab Inspector).
 - **mePhoto Studio:** Fullscreen CamScanner-grade canvas with 4-point draggable quad homography pins and live recipe adjustments.

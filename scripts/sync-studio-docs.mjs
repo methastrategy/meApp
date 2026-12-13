@@ -71,7 +71,7 @@ function buildStudioReadme(item, product, pkg, assets) {
   const statusNotice =
     status === 'active'
       ? winChannel
-        ? `> **Active Production Studio:** Available on Web ([${webUrl}](${webUrl})) and Windows (\`${path.basename(winChannel.url)}\` via [meCraft Releases](https://github.com/methastrategy/meCraft/releases)).`
+        ? `> **Active Production Studio:** Available on Web ([${webUrl}](${webUrl})) and Windows (\`${path.basename(winChannel.url)}\` via [meApp Releases](https://github.com/methastrategy/meApp/releases)).`
         : `> **Active Web Studio:** Available directly on Web ([${webUrl}](${webUrl})) with 100% client-side in-device execution.`
       : `> [!NOTE]\n> **Preview Shell:** Currently a UI/UX workbench built on \`@mecraft/studio-shell\` and \`@mecraft/ui-tokens\`. Standalone Windows installers are not yet published for this preview studio.`;
 
@@ -89,7 +89,7 @@ function buildStudioReadme(item, product, pkg, assets) {
     `  <p>`,
     `    ${statusBadge}`,
     `    <a href="${webUrl}"><img src="https://img.shields.io/badge/Web%20Studio-Open%20App-6366f1?style=for-the-badge&logo=vercel&logoColor=white" alt="Web Studio" /></a>`,
-    `    <a href="https://github.com/methastrategy/meCraft"><img src="https://img.shields.io/badge/Monorepo-methastrategy%2FmeCraft-0f172a?style=for-the-badge&logo=github" alt="Monorepo" /></a>`,
+    `    <a href="https://github.com/methastrategy/meApp"><img src="https://img.shields.io/badge/Portal-methastrategy%2FmeCraft-0f172a?style=for-the-badge&logo=github" alt="Portal" /></a>`,
     `    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge" alt="MIT License" /></a>`,
     `  </p>`,
     `</div>`,
@@ -115,24 +115,24 @@ ${specRows}` : ''}
 
 - **Supported Formats:** ${formats}
 - **Privacy Standard:** 100% In-Device RAM Execution — zero cloud uploads, zero telemetry.
-- **Repository Mirror:** [\`${repoSlug}\`](https://github.com/${repoSlug}) (synced from [\`methastrategy/meCraft\`](https://github.com/methastrategy/meCraft/tree/main/${item.appDir}))
+- **Source repository:** [${repoSlug}](https://github.com/${repoSlug}).
 
 ---
 
 ## 🛠️ Build & Development
 
-This studio shares workspace packages (\`@mecraft/core-bridge\`, \`@mecraft/ui-tokens\`, \`@mecraft/studio-shell\`) from the main **meCraft** monorepo. To install dependencies and run locally, clone the monorepo:
+This repository includes the shared workspace packages. Install dependencies from the repository root:
 
 \`\`\`bash
-git clone https://github.com/methastrategy/meCraft.git
-cd meCraft
+git clone https://github.com/${repoSlug}.git
+cd ${item.localHubFolder}
 npm install
 
 # Run Web Dev Server
-npm run dev --workspace=${pkg.name}
+npm run dev
 
 # Typecheck
-npm run typecheck --workspace=${pkg.name}
+npm run typecheck
 \`\`\`
 
 ---

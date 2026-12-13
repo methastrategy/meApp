@@ -46,7 +46,7 @@ describe('meCraft Creative Suite — 10 Scaffolded Studios Integration', () => {
       expect(studio.meta.id).toBe(studio.expectedId);
       expect(studio.meta.version).toBe('1.0.0');
       expect(studio.meta.category).toBe(studio.expectedCategory);
-      expect(studio.meta.status).toBe(studio.expectedId === 'medocs' ? 'production' : 'preview');
+      expect(studio.meta.status).toBe('production');
       expect(studio.meta.privacyInvariant).toContain('100% In-Device RAM Privacy');
       expect(studio.meta.supportedExtensions.length).toBeGreaterThan(0);
     }

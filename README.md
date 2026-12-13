@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/branding/github-social-preview.png" alt="meCraft Master Suite — Autonomous Creative & Document Workstation" width="100%" style="border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.6);" />
+  <img src="assets/branding/github-social-preview.png" alt="meApp Master Suite — Autonomous Creative & Document Workstation" width="100%" style="border-radius: 12px; box-shadow: 0 16px 36px rgba(0,0,0,0.6);" />
 </p>
 
-# 🚀 meCraft — The Private-First Suite Hub & 18 Creative Studios for Windows
+# 🚀 meApp — The Private-First Suite Hub & 18 Creative Studios for Windows
 
 > **Executive Suite Hub & App Store + Standalone meIDE Studio (AI IDE) + 18 Creative Studios.**  
 > Built with **Tauri v2 (Rust), Vite, TypeScript, Web Workers, Canvas API, and WebAssembly**.
 
 [![Official Web Portal](https://img.shields.io/badge/Web%20Portal-mecrafts.vercel.app-6366f1?style=for-the-badge&logo=vercel&logoColor=white)](https://mecrafts.vercel.app)
-[![CI/CD](https://github.com/methastrategy/meCraft/actions/workflows/build-and-release.yml/badge.svg)](https://github.com/methastrategy/meCraft/actions/workflows/build-and-release.yml)
-[![GitHub Release](https://img.shields.io/badge/Release-v1.0.0-emerald?style=for-the-badge&logo=github)](https://github.com/methastrategy/meCraft/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/methastrategy/meCraft?style=for-the-badge&logo=github)](https://github.com/methastrategy/meCraft/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/methastrategy/meCraft?style=for-the-badge&logo=github)](https://github.com/methastrategy/meCraft/network)
+[![CI/CD](https://github.com/methastrategy/meApp/actions/workflows/pull-request.yml/badge.svg)](https://github.com/methastrategy/meApp/actions/workflows/pull-request.yml)
+[![GitHub Release](https://img.shields.io/badge/Release-v1.0.0-emerald?style=for-the-badge&logo=github)](https://github.com/methastrategy/meApp/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/methastrategy/meApp?style=for-the-badge&logo=github)](https://github.com/methastrategy/meApp/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/methastrategy/meApp?style=for-the-badge&logo=github)](https://github.com/methastrategy/meApp/network)
 [![Tauri v2](https://img.shields.io/badge/Desktop-Tauri%20v2%20(Rust)-ea580c?style=for-the-badge&logo=tauri)](https://tauri.app/)
 [![Client-Side Privacy](https://img.shields.io/badge/Privacy-100%25%20On--Device-blue?style=for-the-badge&logo=shield)](SECURITY.md)
 [![Tests Passing](https://img.shields.io/badge/Tests-502%2B%20Passing-brightgreen?style=for-the-badge&logo=vitest)](https://vitest.dev/)
@@ -20,8 +20,8 @@
 ---
 
 ### 🌐 Quick Access
-- 🏰 **Official meCraft Suite Hub (App Store & Downloader):** [https://mecrafts.vercel.app](https://mecrafts.vercel.app)  
-  *(Direct Vercel deployment from `meCraft` monorepo)*
+- 🏰 **Official meApp Suite Hub (App Store & Downloader):** [https://mecrafts.vercel.app](https://mecrafts.vercel.app)
+   The portal assembles web releases from the standalone Launcher and Studio repositories.
 - 💻 **meIDE AI IDE Studio (Standalone Web IDE):** [https://mecrafts.vercel.app/meide/](https://mecrafts.vercel.app/meide/)
 - 📄 **mePDF Web Studio:** [https://mecrafts.vercel.app/mepdf/](https://mecrafts.vercel.app/mepdf/)
 - 🪄 **mePhoto Web Studio:** [https://mecrafts.vercel.app/mephoto/](https://mecrafts.vercel.app/mephoto/)
@@ -29,7 +29,7 @@
 - 📝 **[meDocs Office Studio](https://mecrafts.vercel.app/medocs/)** (Standalone Repo: [`methastrategy/meDocs`](https://github.com/methastrategy/meDocs)) — Sarabun & Thai Gov Templates
 - 📊 **meSheet Studio (=BAHTTEXT & Formulas):** [https://mecrafts.vercel.app/mesheet/](https://mecrafts.vercel.app/mesheet/)
 - 📽️ **meDeck Studio (Thai Typography Slides):** [https://mecrafts.vercel.app/medeck/](https://mecrafts.vercel.app/medeck/)
-- 💾 **meCraft สำหรับ Windows:** [หน้า Downloads](https://mecrafts.vercel.app/downloads/) แสดงปุ่ม `mecraft.exe` สำหรับตัวโปรแกรม Windows ไฟล์เดียว เมื่อมีรุ่นที่เผยแพร่จริง โปรแกรมย่อยที่พร้อมใช้งานจัดการผ่าน Library ใน meCraft
+- 💾 **meApp สำหรับ Windows:** [หน้า Downloads](https://mecrafts.vercel.app/downloads/) แสดงปุ่ม `mecraft.exe` สำหรับตัวโปรแกรม Windows ไฟล์เดียว เมื่อมีรุ่นที่เผยแพร่จริง โปรแกรมย่อยที่พร้อมใช้งานจัดการผ่าน Library ใน meApp
 
 ---
 
@@ -49,7 +49,7 @@
 ---
 
 ## 📚 Documentation Index
-- 🏗️ **[meCraft Blueprint](docs/meCrafts-architecture.md)** — Architecture, website structure, release plan, and studio register
+- 🏗️ **[meApp Blueprint](docs/meApp-architecture.md)** — Architecture, website structure, release plan, and studio register
 - 🎨 **[Design System Specification](docs/DESIGN_SYSTEM.md)** — Neue Klasse Luxury Dark Studio, OKLCH Tokens, Thai-Latin Typography
 - 🤝 **[Contributing Guidelines](CONTRIBUTING.md)** — Local Setup, Quality Gates, and Branch Conventions
 - 📝 **[Changelog](CHANGELOG.md)** — Semantic Versioning Release Notes
@@ -58,9 +58,9 @@
 
 ---
 
-## 🌟 The meCraft Ecosystem
+## 🌟 The meApp Ecosystem
 
-**meCraft** is a private-by-design desktop & web software suite that eliminates cloud dependency. All operations—from heavy multi-gigabyte PDF restructuring to sub-pixel document deskewing and OCR text layer injection—execute **100% inside your local CPU/GPU sandbox**. No servers, no subscriptions, no tracking, and zero byte leakage.
+**meApp** is a private-by-design desktop & web software suite that eliminates cloud dependency. All operations—from heavy multi-gigabyte PDF restructuring to sub-pixel document deskewing and OCR text layer injection—execute **100% inside your local CPU/GPU sandbox**. No servers, no subscriptions, no tracking, and zero byte leakage.
 
 ```mermaid
 flowchart TD
@@ -73,8 +73,8 @@ flowchart TD
         PhotoCore["@mecraft/photo-core\n(4-Point Homography, Otsu Binarizer, Filter Pipeline)"]
     end
 
-    subgraph App_Suite["meCraft Application Suite"]
-        Launcher["🚀 meCraft Launcher Hub\n(Desktop Window Manager & Web Portal)"]
+    subgraph App_Suite["meApp Application Suite"]
+        Launcher["🚀 meApp Launcher Hub\n(Desktop Window Manager & Web Portal)"]
         PDF["📄 mePDF Studio\n(Lossless Compression, AES-256, OCR, Merge/Split)"]
         Photo["🪄 mePhoto Studio\n(CamScanner-Grade Magic Color, Non-Destructive Deskew)"]
         Drop["🍩 meDrop Radial Converter\n(Zero-Window Radial Drag & Drop File Converter HUD)"]
@@ -116,12 +116,12 @@ flowchart TD
 6. **📦 Zero-Defect Monorepo Quality Gate:**
    Run the tests and typecheck in the repository that owns the change. The portal CI also verifies the pinned web artifacts.
 
-## 🗂️ GitHub Repository Topology (Hybrid + Mirror Sync)
+## 🗂️ GitHub Repository Topology (Portal, Launcher and standalone studios)
 
-| Local Folder (`meCraft-HUB/`) | Monorepo Source | Dedicated GitHub Repo | Sync Mode |
+| Local folder | Responsibility | Dedicated GitHub Repo | Sync Mode |
 |:---|:---|:---|:---|
-| `meCraft/` | Portal, catalog, shared packages | [`methastrategy/meCraft`](https://github.com/methastrategy/meCraft) | Production web host |
-| `meCraft-Launcher/` | Windows Launcher and the portal shell | [`methastrategy/meCraft-Launcher`](https://github.com/methastrategy/meCraft-Launcher) | Standalone repository |
+| `meApp/` | Portal, catalog, shared packages | [`methastrategy/meApp`](https://github.com/methastrategy/meApp) | Production web host |
+| `meApp-Launcher/` | Windows Launcher and the portal shell | [`methastrategy/meApp-Launcher`](https://github.com/methastrategy/meApp-Launcher) | Standalone repository |
 | `meDocs/` | App source and builds | [`methastrategy/meDocs`](https://github.com/methastrategy/meDocs) | Standalone repository |
 | `meIde/` | App source and builds | [`methastrategy/meIde`](https://github.com/methastrategy/meIde) | Standalone repository |
 | `mePdf/` | App source and builds | [`methastrategy/mePdf`](https://github.com/methastrategy/mePdf) | Standalone repository |
@@ -143,7 +143,7 @@ flowchart TD
 
 | Emblem | Application | Guardian Deity & Lore | Description | Technology Stack | Status |
 |:---:|:---|:---|:---|:---|:---:|
-| <img src="public/branding/mecraft-suite.png" width="36" /> | **🚀 meCraft Hub** | **ทศกัณฐ์ (Thotsakan)**<br>Demon King with 10 Heads & 20 Arms | Central Command Hub, window manager, and single-click offline orchestration. | Tauri v2, Rust, Vite, TypeScript | **Stable** (`v1.0.0`) |
+| <img src="public/branding/mecraft-suite.png" width="36" /> | **🚀 meApp Hub** | **ทศกัณฐ์ (Thotsakan)**<br>Demon King with 10 Heads & 20 Arms | Central Command Hub, window manager, and single-click offline orchestration. | Tauri v2, Rust, Vite, TypeScript | **Stable** (`v1.0.0`) |
 | <img src="public/branding/mepdf.png" width="36" /> | **📄 mePDF Studio** | **ท้าวเวสสุวรรณ (Thao Vessuwan)**<br>Guardian of Treasures & Diamond Mace | Complete client-side PDF engineering: Merge, Split, Lossless/Scanned Compression, AES-256, OCR. | PDF.js, pdf-lib, Web Workers | **Stable** (`v1.0.0`) |
 | <img src="public/branding/mephoto.png" width="36" /> | **🪄 mePhoto Studio** | **พญานาค (Phraya Naga)**<br>Emerald Serpent with Radiant Gem | CamScanner-grade document lab: 4-point homography deskew, Otsu binarization, Magic Color. | Canvas API, `@mecraft/photo-core` | **Stable** (`v1.0.0`) |
 | <img src="public/branding/medrop.png" width="36" /> | **🍩 meDrop Radial HUD** | **ม้านิลมังกร (Ma Nil Mangkon)**<br>Swift Dragon-Horse & Radial Wheel | Zero-Window Radial Drag & Drop File Converter HUD. Instant local RAM conversion on Ctrl+Drag. | Tauri v2, Rust Hook, SVG Donut | **Stable** (`v1.0.0`) |
@@ -165,9 +165,9 @@ flowchart TD
 
 ---
 
-## 🥊 Competitive Advantage: Why meCraft?
+## 🥊 Competitive Advantage: Why meApp?
 
-| Capability | Adobe Acrobat Pro | CamScanner | Smallpdf / iLovePDF | **meCraft Suite** |
+| Capability | Adobe Acrobat Pro | CamScanner | Smallpdf / iLovePDF | **meApp Suite** |
 |:---|:---:|:---:|:---:|:---:|
 | **Data Privacy** | ⚠️ Cloud Upload | ⚠️ Server Processed | ⚠️ Uploads to Remote Cloud | 🛡️ **100% Local / Zero Upload** |
 | **Cost Model** | \$19.99–\$29.99/mo | \$5.99–\$9.99/mo | \$12/mo | 💎 **100% Free & Open Source (MIT)** |
@@ -179,44 +179,20 @@ flowchart TD
 
 ---
 
-## 💻 Building & Packaging
+## Building the portal
 
-### Quick Start
-```bash
-# Clone the repository
-git clone https://github.com/methastrategy/meCraft.git
-cd meCraft
+Run these commands from the portal repository root:
 
-# Install all workspace dependencies
-npm install
-
-# Run automated test suites (486+ passing tests across 40 test files)
+~~~sh
+npm ci
 npm test
-
-# Typecheck across all 19 workspaces (0 errors)
 npm run typecheck
-
-```
-
-### Local Development
-```bash
-# Web development servers
-npm run dev:launcher   # Launcher Hub (http://localhost:5175)
-npm run dev:pdf        # mePDF Studio (http://localhost:5173)
-npm run dev:photo      # mePhoto Studio (http://localhost:5174)
-```
-
-### Production Build & Packaging
-```bash
-# Assemble multi-app web distribution into dist/
+npm run check:docs
 npm run build:web
+~~~
 
-# Generate installer luxury dark bitmaps
-npm run generate:bitmaps
-```
-
----
+The portal build assembles the pinned Launcher and Studio web releases in dist/. For local development, clone the Launcher or Studio repository listed above and follow its README. See [the release guide](docs/standalone-release.md) for updating the artifact lock and validating a preview.
 
 ## 📄 License
 
-meCraft Suite is open-source software licensed under the **[MIT License](LICENSE)**.
+meApp Suite is open-source software licensed under the **[MIT License](LICENSE)**.

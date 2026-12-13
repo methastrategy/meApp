@@ -22,8 +22,8 @@ const html = String.raw`<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10151f">
-  <meta name="description" content="ดาวน์โหลดตัวติดตั้ง meCraft สำหรับ Windows 10/11 64-bit ตัวติดตั้งไฟล์เดียว (.exe Setup)">
-  <title>ดาวน์โหลดตัวติดตั้ง meCraft สำหรับ Windows (.exe Setup)</title>
+  <meta name="description" content="ดาวน์โหลดตัวติดตั้ง meApp สำหรับ Windows 10/11 64-bit ตัวติดตั้งไฟล์เดียว (.exe Setup)">
+  <title>ดาวน์โหลดตัวติดตั้ง meApp สำหรับ Windows (.exe Setup)</title>
   <style>
     :root { color-scheme: dark; font-family: Inter, "IBM Plex Sans Thai", "Segoe UI", sans-serif; background: #10151f; color: #f2f5fb; }
     * { box-sizing: border-box; }
@@ -63,14 +63,14 @@ const html = String.raw`<!doctype html>
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="/"><b>✦</b> meCraft</a><a class="back" href="/">กลับหน้าแรก</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="/"><b>✦</b> meApp</a><a class="back" href="/">กลับหน้าแรก</a></div></header>
   <main class="wrap">
     <span class="eyebrow">Windows Installer</span>
-    <h1>ดาวน์โหลดตัวติดตั้ง meCraft สำหรับ Windows</h1>
-    <p class="intro">ตัวติดตั้ง Windows 64 บิต ไฟล์เดียว (.exe Setup) สำหรับ meCraft Suite เมื่อติดตั้งแล้ว คุณจะสามารถเข้าถึงและใช้งานทุกสตูดิโอได้อย่างสมบูรณ์แบบบนเครื่องของคุณ</p>
+    <h1>ดาวน์โหลดตัวติดตั้ง meApp สำหรับ Windows</h1>
+    <p class="intro">ตัวติดตั้ง Windows 64 บิต ไฟล์เดียว (.exe Setup) สำหรับ meApp Suite เมื่อติดตั้งแล้ว คุณจะสามารถเข้าถึงและใช้งานทุกสตูดิโอได้อย่างสมบูรณ์แบบบนเครื่องของคุณ</p>
     <section class="product" aria-labelledby="product-title">
       <div class="product-info">
-        <h2 id="product-title">meCraft สำหรับ Windows (.exe Setup)</h2>
+        <h2 id="product-title">meApp สำหรับ Windows (.exe Setup)</h2>
         <p>รองรับ Windows 10/11 แบบ 64 บิต ติดตั้งครั้งเดียวเพื่อเข้าถึงทุกสตูดิโอและเครื่องมือประมวลผลไฟล์บนเครื่อง</p>
         <span class="filename" id="release-filename">${filename}</span>
         <div class="status" id="release-status">พร้อมดาวน์โหลด · ${version}</div>
@@ -90,7 +90,7 @@ const html = String.raw`<!doctype html>
     <section class="steps" aria-label="ขั้นตอนการติดตั้ง">
       <div class="step"><strong>1. ดาวน์โหลด</strong><p>ใช้ปุ่มดาวน์โหลดเพื่อรับไฟล์ตัวติดตั้ง ${filename} รุ่นทางการที่ผ่านการตรวจ SHA-256</p></div>
       <div class="step"><strong>2. ติดตั้ง</strong><p>เปิดไฟล์เพื่อเริ่มการติดตั้งลงเครื่อง (เลือกติดตั้งสำหรับผู้ใช้ปัจจุบันได้โดยไม่ต้องใช้สิทธิ์แอดมิน)</p></div>
-      <div class="step"><strong>3. เปิดใช้งาน</strong><p>เปิด meCraft จาก Start Menu หรือ Desktop Shortcut เพื่อเริ่มสร้างสรรค์งานแบบออฟไลน์ 100%</p></div>
+      <div class="step"><strong>3. เปิดใช้งาน</strong><p>เปิด meApp จาก Start Menu หรือ Desktop Shortcut เพื่อเริ่มสร้างสรรค์งานแบบออฟไลน์ 100%</p></div>
     </section>
 
     <!-- Modal คำแนะนำ Windows SmartScreen -->
@@ -113,7 +113,7 @@ const html = String.raw`<!doctype html>
       </div>
     </div>
   </main>
-  <footer><div class="wrap"><span>meCraft · Official Windows Installer</span><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div></footer>
+  <footer><div class="wrap"><span>meApp · Official Windows Installer</span><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div></footer>
   <script>
     const status = document.getElementById('release-status');
     const button = document.getElementById('download-exe');

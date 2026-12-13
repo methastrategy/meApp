@@ -5,13 +5,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Thank you for helping improve meCraft!** Please fill in as much as you can.
+        **Thank you for helping improve meApp!** Please fill in as much as you can.
   - type: dropdown
     id: app
     attributes:
       label: Which app is affected?
       options:
-        - meCraft Launcher
+        - meApp Launcher
         - mePDF Studio
         - mePhoto Studio
         - All Apps
