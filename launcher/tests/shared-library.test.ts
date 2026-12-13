@@ -13,6 +13,7 @@ import {
   detectClientPlatform,
   fetchCatalogV2,
   filterCatalogProducts,
+  getIosInstallLinks,
   getMeDocPackageFromCatalogV2,
   getRecommendedChannel,
   parseCatalogV2,
@@ -23,7 +24,10 @@ import {
 import {
   renderCatalogProductCard,
   renderHomeScreenGuideModal,
+  renderIosInstallSheetModal,
+  renderMobileBottomNav,
   renderProductDetailView,
+  renderSharedFilterControls,
 } from '../src/product-library-ui';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -339,5 +343,95 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     expect(wsDetailBtn).not.toBeNull();
     wsDetailBtn.click();
     expect(desktopDom.doc.getElementById('detail-product-title')?.textContent).toBe('meDocs');
+  });
+
+  it('supports Phase 2 Dual-Mode filtering, macOS/Linux detection, iOS Install Sheet & Mobile Nav', () => {
+    expect(detectClientPlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5)')).toBe('macos');
+    expect(detectClientPlatform('Mozilla/5.0 (X11; Linux x86_64)')).toBe('linux');
+
+    const iosProduct: CatalogProduct = {
+      id: 'retro-arcade',
+      section: 'library',
+      name: 'Retro Arcade',
+      category: 'game',
+      categoryLabel: { en: 'Game', th: 'เกม' },
+      tagline: { en: 'Arcade', th: 'เกมอาเขต' },
+      description: { en: 'iOS game', th: 'เกม iOS' },
+      status: 'active',
+      version: '1.2.0',
+      publisher: 'Community',
+      bundleId: 'com.example.retro',
+      icon: 'mobile',
+      accentColor: '#c5a45e',
+      glowColor: 'rgba(197,164,94,0.3)',
+      keywords: ['retro'],
+      channels: [
+        {
+          platform: 'ios',
+          type: 'ios-ota',
+          stability: 'stable',
+          version: '1.2.0',
+          arch: 'arm64',
+          url: 'https://cdn.example.com/retro.ipa',
+          sizeBytes: 50_000_000,
+          sha256: 'b'.repeat(64),
+          signed: true,
+          bundleId: 'com.example.retro',
+        },
+      ],
+    };
+
+    const studioProduct: CatalogProduct = {
+      ...iosProduct,
+      id: 'medocs',
+      section: 'studio',
+      name: 'meDocs',
+      category: 'document',
+    };
+
+    expect(filterCatalogProducts([studioProduct, iosProduct], { section: 'library' }).map(p => p.id)).toEqual(['retro-arcade']);
+    expect(filterCatalogProducts([studioProduct, iosProduct], { section: 'studio' }).map(p => p.id)).toEqual(['medocs']);
+
+    const signedLinks = getIosInstallLinks(iosProduct, iosProduct.channels[0]);
+    expect(signedLinks.otaUrl).toContain('itms-services://?action=download-manifest&url=');
+    expect(signedLinks.altStoreSourceUrl).toContain('altstore://source?url=');
+    expect(signedLinks.sideStoreSourceUrl).toContain('sidestore://source?url=');
+
+    const unsignedLinks = getIosInstallLinks(iosProduct, { ...iosProduct.channels[0], type: 'ios-ipa', signed: false });
+    expect(unsignedLinks.otaUrl).toBeNull();
+
+    const controlsHtml = renderSharedFilterControls({
+      lang: 'th',
+      isDesktop: false,
+      query: '',
+      section: 'library',
+      studioCount: 20,
+      libraryCount: 1,
+      detectedPlatform: 'macos',
+      showPwaInstallBanner: true,
+      category: 'all',
+      platform: 'all',
+      status: 'all',
+    });
+    expect(controlsHtml).toContain('data-lib-section="studio"');
+    expect(controlsHtml).toContain('data-lib-section="library"');
+    expect(controlsHtml).toContain('data-lib-platform="macos"');
+    expect(controlsHtml).toContain('data-lib-platform="linux"');
+    expect(controlsHtml).toContain('data-pwa-install-banner="true"');
+
+    const sheetHtml = renderIosInstallSheetModal(iosProduct, 'th');
+    expect(sheetHtml).toContain('itms-services://');
+    expect(sheetHtml).toContain('altstore://source?url=');
+    expect(sheetHtml).toContain('sidestore://source?url=');
+    expect(sheetHtml).toContain('Sideloadly');
+
+    const navHtml = renderMobileBottomNav({
+      lang: 'th',
+      activeSection: 'library',
+      activePlatform: 'all',
+      hasDetailOpen: false,
+    });
+    expect(navHtml).toContain('mobile-bottom-nav');
+    expect(navHtml).toContain('data-mobile-ios-filter="true"');
   });
 });

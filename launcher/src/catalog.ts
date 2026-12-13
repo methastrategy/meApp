@@ -84,6 +84,7 @@ export interface CatalogV2 {
 
 export interface CatalogFilter {
   query?: string;
+  section?: CatalogSection | 'all';
   category?: CatalogCategory | 'all';
   platform?: CatalogPlatform | 'all';
   status?: CatalogStatus | 'all';
@@ -275,11 +276,13 @@ export async function fetchCatalogV2(feedUrl: string, cache?: RequestCache): Pro
 
 export function filterCatalogProducts(products: CatalogProduct[], filter: CatalogFilter): CatalogProduct[] {
   const q = (filter.query ?? '').trim().toLowerCase();
+  const section = filter.section ?? 'all';
   const category = filter.category ?? 'all';
   const platform = filter.platform ?? 'all';
   const status = filter.status ?? 'all';
 
   return products.filter(product => {
+    if (section !== 'all' && (product.section ?? 'studio') !== section) return false;
     if (category !== 'all' && product.category !== category) return false;
     if (status !== 'all' && product.status !== status) return false;
     if (platform !== 'all' && !product.channels.some(ch => ch.platform === platform)) return false;
@@ -292,6 +295,8 @@ export function filterCatalogProducts(products: CatalogProduct[], filter: Catalo
       product.tagline.th.toLowerCase().includes(q) ||
       product.description.en.toLowerCase().includes(q) ||
       product.description.th.toLowerCase().includes(q) ||
+      (product.publisher ?? '').toLowerCase().includes(q) ||
+      (product.bundleId ?? '').toLowerCase().includes(q) ||
       product.keywords.some(k => k.toLowerCase().includes(q))
     );
   });
@@ -302,7 +307,36 @@ export function detectClientPlatform(userAgent = typeof navigator !== 'undefined
   if (/iphone|ipad|ipod/.test(ua)) return 'ios';
   if (/android/.test(ua)) return 'android';
   if (/windows|win32|win64/.test(ua)) return 'windows';
+  if (/macintosh|mac os x/.test(ua)) return 'macos';
+  if (/linux/.test(ua)) return 'linux';
   return 'web';
+}
+
+export interface IosInstallLinks {
+  otaUrl: string | null;
+  directIpaUrl: string;
+  altStoreSourceUrl: string;
+  sideStoreSourceUrl: string;
+  sourceFeedUrl: string;
+}
+
+export function getIosInstallLinks(
+  product: CatalogProduct,
+  channel: CatalogChannel,
+  baseUrl = 'https://meapps.vercel.app',
+): IosInstallLinks {
+  const cleanBase = baseUrl.replace(/\/+$/, '');
+  const sourceFeedUrl = `${cleanBase}/ios/source.json`;
+  const encodedSource = encodeURIComponent(sourceFeedUrl);
+  const hasOta = channel.type === 'ios-ota' || channel.signed === true;
+  const manifestUrl = channel.manifestUrl || `${cleanBase}/ios/manifests/${product.id}.plist`;
+  return {
+    otaUrl: hasOta ? `itms-services://?action=download-manifest&url=${encodeURIComponent(manifestUrl)}` : null,
+    directIpaUrl: channel.url,
+    altStoreSourceUrl: `altstore://source?url=${encodedSource}`,
+    sideStoreSourceUrl: `sidestore://source?url=${encodedSource}`,
+    sourceFeedUrl,
+  };
 }
 
 export function getRecommendedChannel(

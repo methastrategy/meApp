@@ -118,7 +118,7 @@ Currently `launcher/src-tauri/` targets Windows (`MachineGuid`, `update_worker.p
 
 | Phase | Scope | Status |
 | :--- | :--- | :---: |
-| **Phase 1: Core Architecture & Feeds** | Master Blueprint, `catalog/library.json`, extended `build-catalog.js` & `catalog.ts`, `build-ios-feeds.js` (`source.json` + `.plist`), `ingest-package.mjs` CLI, PWA Service Worker (`/sw.js`), Vercel headers, unit tests. | **In Progress** |
-| **Phase 2: Dual-Mode Storefront UI** | Separate **Studios** vs **App & Game Library** tabs, OS auto-detection (Windows/macOS/Linux/iOS/Android), iOS 3-tier Install & Sideload modal, Mobile bottom nav & Add-to-Home-Screen prompt. | Planned |
-| **Phase 3: Cross-Platform Launcher** | Rust `#[cfg(target_os)]` refactors in `launcher/src-tauri/` + GitHub Actions 3-OS release pipeline. | Planned |
-| **Phase 4: R2 Storage & Batch Ingest** | Live Cloudflare R2 bucket setup, custom CDN domain, and batch ingestion of `.ipa` / desktop library packages. | Planned |
+| **Phase 1: Core Architecture & Feeds** | Master Blueprint, `catalog/library.json`, extended `build-catalog.js` & `catalog.ts`, `build-ios-feeds.js` (`source.json` + `.plist`), `ingest-package.mjs` CLI, PWA Service Worker (`/sw.js`), Vercel headers, unit tests. | **Done** |
+| **Phase 2: Dual-Mode Storefront UI** | Separate **Studios** vs **App & Game Library** tabs, OS auto-detection (Windows/macOS/Linux/iOS/Android), iOS 3-tier Install & Sideload modal, Mobile bottom nav & Add-to-Home-Screen prompt. | **Done** |
+| **Phase 3: Cross-Platform Launcher** | Rust `#[cfg(target_os)]` refactors in `launcher/src-tauri/` + GitHub Actions 3-OS release pipeline (`.github/workflows/launcher-desktop.yml`). | **Done** |
+| **Phase 4: R2 Storage & Batch Ingest** | Live Cloudflare R2 bucket setup, custom CDN domain, and batch ingestion of `.ipa` / desktop library packages. | **Ready / Next** |

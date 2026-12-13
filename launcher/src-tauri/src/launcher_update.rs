@@ -16,6 +16,51 @@ const UPDATE_CHANNEL: &str = "preview";
 const UPDATE_CHANNEL: &str = "stable";
 static UPDATE_OPERATION: Mutex<()> = Mutex::const_new(());
 
+fn current_updater_target() -> &'static str {
+    #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+    { "windows-x86_64" }
+    #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+    { "windows-aarch64" }
+    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+    { "darwin-aarch64" }
+    #[cfg(all(target_os = "macos", target_arch = "x86_64"))]
+    { "darwin-x86_64" }
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    { "linux-x86_64" }
+    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+    { "linux-aarch64" }
+    #[cfg(not(any(
+        all(target_os = "windows", target_arch = "x86_64"),
+        all(target_os = "windows", target_arch = "aarch64"),
+        all(target_os = "macos", target_arch = "aarch64"),
+        all(target_os = "macos", target_arch = "x86_64"),
+        all(target_os = "linux", target_arch = "x86_64"),
+        all(target_os = "linux", target_arch = "aarch64"),
+    )))]
+    { "windows-x86_64" }
+}
+
+fn is_allowed_installer_path(path: &str) -> bool {
+    let lower = path.to_ascii_lowercase();
+    #[cfg(windows)]
+    {
+        lower.ends_with(".exe") || lower.ends_with(".msi")
+    }
+    #[cfg(target_os = "macos")]
+    {
+        lower.ends_with(".dmg") || lower.ends_with(".pkg") || lower.ends_with(".app.tar.gz")
+    }
+    #[cfg(target_os = "linux")]
+    {
+        lower.ends_with(".appimage") || lower.ends_with(".deb") || lower.ends_with(".tar.gz")
+    }
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+    {
+        let _ = lower;
+        false
+    }
+}
+
 #[cfg(windows)]
 fn open_update_lock(path: &std::path::Path) -> Result<std::fs::File, String> {
     use std::os::windows::fs::OpenOptionsExt;
@@ -222,13 +267,36 @@ fn start_update_worker(
 
 #[cfg(not(windows))]
 fn start_update_worker(
-    _app: &tauri::AppHandle,
-    _bytes: &[u8],
+    app: &tauri::AppHandle,
+    bytes: &[u8],
     _sha256: &str,
-    _version: &str,
+    version: &str,
     _is_exe: bool,
 ) -> Result<(), String> {
-    Err("Launcher updates are only supported on Windows".into())
+    let ext = if cfg!(target_os = "macos") { "dmg" } else { "AppImage" };
+    let base_dir = app
+        .path()
+        .download_dir()
+        .unwrap_or_else(|_| std::env::temp_dir());
+    let dest = base_dir.join(format!("meApps_{version}.{ext}"));
+    std::fs::write(&dest, bytes).map_err(|error| error.to_string())?;
+    #[cfg(unix)]
+    if ext == "AppImage" {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(&dest, std::fs::Permissions::from_mode(0o755));
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(&dest)
+            .spawn()
+            .map_err(|error| error.to_string())?;
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let _ = std::process::Command::new("xdg-open").arg(&base_dir).spawn();
+    }
+    Ok(())
 }
 
 #[tauri::command]
@@ -504,7 +572,7 @@ pub(crate) async fn update_launcher(
     let _ = on_event.send(LauncherUpdateEvent::Checking);
     let updater = app
         .updater_builder()
-        .target("windows-x86_64")
+        .target(current_updater_target())
         .timeout(Duration::from_secs(10))
         .build()
         .map_err(|error| error.to_string())?;
@@ -567,8 +635,7 @@ pub(crate) async fn update_launcher(
     let (expected_size, expected_hash, expected_publisher) =
         metadata(&update.raw_json, &update.target)?;
     let is_exe = update.download_url.path().to_ascii_lowercase().ends_with(".exe");
-    let is_msi = update.download_url.path().to_ascii_lowercase().ends_with(".msi");
-    if !validate_url(&update.download_url) || (!is_exe && !is_msi) {
+    if !validate_url(&update.download_url) || !is_allowed_installer_path(update.download_url.path()) {
         return Err("Update download URL is not permitted".into());
     }
     let response = client
@@ -586,12 +653,12 @@ pub(crate) async fn update_launcher(
     })
     .await?;
     update.verify(&bytes).map_err(|error| error.to_string())?;
-    #[cfg(not(feature = "private-msi-preview"))]
+    #[cfg(all(windows, not(feature = "private-msi-preview")))]
     if expected_publisher != "0".repeat(40) {
         verify_authenticode(&bytes, &expected_publisher, is_exe).await?;
     }
-    #[cfg(feature = "private-msi-preview")]
-    let _ = expected_publisher; // Private build only; updater signatures and SHA-256 remain mandatory.
+    #[cfg(not(all(windows, not(feature = "private-msi-preview"))))]
+    let _ = expected_publisher; // Non-Windows or private build; updater signatures and SHA-256 remain mandatory.
     start_update_worker(&app, &bytes, &expected_hash, &update.version, is_exe)?;
     let _ = on_event.send(LauncherUpdateEvent::Installing);
     std::thread::spawn(move || {
@@ -610,6 +677,28 @@ mod tests {
         assert!(validate_channel(&serde_json::json!({"channel": UPDATE_CHANNEL})).is_ok());
         assert!(validate_channel(&serde_json::json!({"channel": if UPDATE_CHANNEL == "stable" { "preview" } else { "stable" }})).is_err());
         assert!(validate_channel(&serde_json::json!({})).is_err());
+    }
+
+    #[test]
+    fn resolves_current_updater_target_and_installer_extensions() {
+        let target = current_updater_target();
+        assert!(!target.is_empty());
+        #[cfg(windows)]
+        {
+            assert!(is_allowed_installer_path("/releases/meApps_1.15.1_x64-setup.exe"));
+            assert!(is_allowed_installer_path("/releases/meApps_1.15.1_x64.msi"));
+            assert!(!is_allowed_installer_path("/releases/meApps.dmg"));
+        }
+        #[cfg(target_os = "macos")]
+        {
+            assert!(is_allowed_installer_path("/releases/meApps.dmg"));
+            assert!(!is_allowed_installer_path("/releases/meApps.exe"));
+        }
+        #[cfg(target_os = "linux")]
+        {
+            assert!(is_allowed_installer_path("/releases/meApps.AppImage"));
+            assert!(is_allowed_installer_path("/releases/meApps.deb"));
+        }
     }
 
     #[cfg(feature = "private-msi-preview")]

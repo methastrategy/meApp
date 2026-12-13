@@ -47,6 +47,7 @@ import catalogSeed from '../catalog/registry.json';
 import {
   DEFAULT_DESKTOP_CATALOG_V2_URL,
   DEFAULT_WEB_CATALOG_V2_URL,
+  detectClientPlatform,
   fetchCatalogV2,
   filterCatalogProducts,
   getMeDocPackageFromCatalogV2,
@@ -55,11 +56,14 @@ import {
   type CatalogCategory,
   type CatalogPlatform,
   type CatalogProduct,
+  type CatalogSection,
   type CatalogStatus,
 } from './catalog';
 import {
   renderCatalogProductCard,
   renderHomeScreenGuideModal,
+  renderIosInstallSheetModal,
+  renderMobileBottomNav,
   renderProductDetailView,
   renderSharedFilterControls,
 } from './product-library-ui';
@@ -1910,6 +1914,7 @@ class MeCraftsPortal {
   private catalogProducts: CatalogProduct[] = parseCatalogV2({ schemaVersion: 2, products: catalogSeed.products })?.products ?? [];
   private catalogFromCache = false;
   private catalogError: string | null = null;
+  private activeSectionFilter: CatalogSection | 'all' = 'all';
   private activePlatformFilter: CatalogPlatform | 'all' = 'all';
   private activeStatusFilter: CatalogStatus | 'all' = 'all';
   private installedOnlyFilter = false;
@@ -1917,6 +1922,10 @@ class MeCraftsPortal {
   private selectedProductId: string | null = null;
   private savedPortalScrollY = 0;
   private isHomeScreenGuideOpen = false;
+  private iosSheetProductId: string | null = null;
+  private iosSourceCopied = false;
+  private deferredPwaPrompt: { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> } | null = null;
+  private pwaBannerDismissed = false;
   private shareLinkCopied = false;
   public forceDesktopMode: boolean | null = null;
   private selectedDetailApp: ShowcaseApp | null = null;
@@ -2071,10 +2080,21 @@ console.log(initializeStudio(pdfStudio));`,
     if (typeof document !== 'undefined') {
       document.title = 'meApps';
     }
-    if (!this.bridge.isTauri() && typeof window !== 'undefined' && window.location?.search) {
-      const modeParam = new URLSearchParams(window.location.search).get('mode');
-      if (modeParam === 'web') this.forceDesktopMode = false;
-      else if (modeParam === 'desktop') this.forceDesktopMode = true;
+    if (!this.bridge.isTauri() && typeof window !== 'undefined') {
+      if (window.location?.search) {
+        const modeParam = new URLSearchParams(window.location.search).get('mode');
+        if (modeParam === 'web') this.forceDesktopMode = false;
+        else if (modeParam === 'desktop') this.forceDesktopMode = true;
+      }
+      window.addEventListener?.('beforeinstallprompt', (event: Event) => {
+        event.preventDefault?.();
+        this.deferredPwaPrompt = event as unknown as {
+          prompt: () => Promise<void>;
+          userChoice: Promise<{ outcome: string }>;
+        };
+        this.render();
+        this.attachListeners();
+      });
     }
     this.cleanUrlHash();
 
@@ -2920,6 +2940,19 @@ console.log(initializeStudio(pdfStudio));`,
           ${this.renderUpdateModal()}
           ${this.renderStudioDetailModal()}
           ${renderHomeScreenGuideModal(this.isHomeScreenGuideOpen, this.lang)}
+          ${renderIosInstallSheetModal(
+            this.iosSheetProductId
+              ? (this.studioProducts.find(p => p.id === this.iosSheetProductId) ?? null)
+              : null,
+            this.lang,
+            this.iosSourceCopied,
+          )}
+          ${renderMobileBottomNav({
+            lang: this.lang,
+            activeSection: this.activeSectionFilter,
+            activePlatform: this.activePlatformFilter,
+            hasDetailOpen: Boolean(this.selectedProductId),
+          })}
         `;
       }
   }
@@ -3639,6 +3672,7 @@ console.log(initializeStudio(pdfStudio));`,
   private renderSharedCatalogCards(isDesktop: boolean): string {
     let items = filterCatalogProducts(this.studioProducts, {
       query: this.searchQuery,
+      section: this.activeSectionFilter,
       category: this.activeFilter,
       platform: this.activePlatformFilter,
       status: this.activeStatusFilter,
@@ -3647,6 +3681,20 @@ console.log(initializeStudio(pdfStudio));`,
       items = items.filter(p => (p.id === 'medocs' || p.id === 'medoc') && this.meDocStatus?.installed);
     }
     if (items.length === 0) {
+      if (this.activeSectionFilter === 'library' && this.studioProducts.every(p => (p.section ?? 'studio') !== 'library')) {
+        const th = this.lang === 'th';
+        return `
+          <div class="library-empty-state" role="status">
+            <h3>📦 ${th ? 'คลัง App & Game Library พร้อมรับแพ็กเกจใหม่แล้ว' : 'App & Game Library Ready for Packages'}</h3>
+            <p>${th ? 'เพิ่มไฟล์ .ipa, .apk, .exe, .dmg หรือ .AppImage เข้าคลังได้ทันทีด้วยคำสั่ง CLI ด้านล่าง จากนั้นระบบจะสร้างหน้ารายละเอียดและ AltStore Feed ให้อัตโนมัติ' : 'Ingest .ipa, .apk, .exe, .dmg, or .AppImage files via the CLI below to populate the library and iOS AltStore feed automatically.'}</p>
+            <code>npm run ingest -- --file ./path/to/app.ipa --url https://cdn.example.com/app.ipa</code>
+            <div class="library-empty-actions">
+              <button type="button" class="shared-btn-secondary" data-lib-section="studio">${th ? 'ดู meApps Studios' : 'Browse meApps Studios'}</button>
+              <button type="button" class="shared-btn-secondary" data-copy-ios-source="true">${this.iosSourceCopied ? (th ? '✓ คัดลอก iOS Source แล้ว' : '✓ Copied iOS Source') : (th ? '📋 คัดลอก AltStore Source URL' : '📋 Copy AltStore Source URL')}</button>
+            </div>
+          </div>
+        `;
+      }
       return `<p role="status" class="ws-view-subtitle">${this.lang === 'th' ? 'ไม่พบผลิตภัณฑ์ที่ตรงกับตัวกรอง' : 'No products match the selected filters.'}</p>`;
     }
     return items.map(product => renderCatalogProductCard(product, {
@@ -5980,6 +6028,14 @@ console.log(initializeStudio(pdfStudio));`,
             lang: this.lang,
             isDesktop: false,
             query: this.searchQuery,
+            section: this.activeSectionFilter,
+            studioCount: this.studioProducts.filter(p => (p.section ?? 'studio') === 'studio').length,
+            libraryCount: this.studioProducts.filter(p => p.section === 'library').length,
+            detectedPlatform: detectClientPlatform(),
+            showPwaInstallBanner: !this.pwaBannerDismissed && !(
+              (typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
+              (typeof navigator !== 'undefined' && (navigator as unknown as { standalone?: boolean }).standalone === true)
+            ),
             category: this.activeFilter,
             platform: this.activePlatformFilter,
             status: this.activeStatusFilter,
@@ -6677,6 +6733,94 @@ console.log(initializeStudio(pdfStudio));`,
     document.getElementById('ws-auth-back')?.addEventListener('click', () => void closeDesktopAuth());
 
     // ── Shared Product Library Controls (Web & Desktop) ──
+    document.querySelectorAll<HTMLButtonElement>('[data-lib-section]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.activeSectionFilter = (btn.dataset.libSection as CatalogSection | 'all') || 'all';
+        if (btn.dataset.mobileNav === 'true' && this.selectedProductId !== null) {
+          this.closeProductDetailToHome('#shared-product-library');
+          return;
+        }
+        this.render();
+        this.attachListeners();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-ios-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.activePlatformFilter = 'ios';
+        if (this.selectedProductId !== null) {
+          this.closeProductDetailToHome('#shared-product-library');
+          return;
+        }
+        this.render();
+        this.attachListeners();
+        document.getElementById('shared-product-library')?.scrollIntoView?.({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-open-ios-sheet]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.iosSheetProductId = btn.dataset.openIosSheet || null;
+        this.iosSourceCopied = false;
+        this.render();
+        this.attachListeners();
+      });
+    });
+
+    document.getElementById('btn-close-ios-sheet')?.addEventListener('click', () => {
+      this.iosSheetProductId = null;
+      this.render();
+      this.attachListeners();
+    });
+
+    document.getElementById('ios-sheet-backdrop')?.addEventListener('click', () => {
+      this.iosSheetProductId = null;
+      this.render();
+      this.attachListeners();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-ios-source]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard?.writeText('https://meapps.vercel.app/ios/source.json');
+          this.iosSourceCopied = true;
+          this.render();
+          this.attachListeners();
+        } catch {
+          /* Clipboard optional. */
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-dismiss-pwa-banner]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.pwaBannerDismissed = true;
+        this.render();
+        this.attachListeners();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-trigger-pwa-install]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (this.deferredPwaPrompt) {
+          try {
+            await this.deferredPwaPrompt.prompt();
+            await this.deferredPwaPrompt.userChoice;
+          } catch {
+            /* Ignore prompt cancellation. */
+          }
+          this.deferredPwaPrompt = null;
+          this.pwaBannerDismissed = true;
+          this.render();
+          this.attachListeners();
+          return;
+        }
+        this.isHomeScreenGuideOpen = true;
+        this.render();
+        this.attachListeners();
+      });
+    });
+
     document.querySelectorAll<HTMLButtonElement>('[data-lib-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.activeFilter = (btn.dataset.libCat as CatalogCategory | 'all') || 'all';

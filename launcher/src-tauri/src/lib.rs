@@ -270,6 +270,15 @@ async fn download_and_install_app(
 
     unpack_result?;
 
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let exe = get_target_exe_path(&app_id);
+        if exe.exists() {
+            let _ = fs::set_permissions(&exe, fs::Permissions::from_mode(0o755));
+        }
+    }
+
     // Record installed version if identifiable from URL
     if let Some(idx) = release_url.find("/download/v") {
         let rest = &release_url[idx + 11..];
@@ -576,6 +585,19 @@ Connection: close\r\n\r\n{}",
 }
 
 #[tauri::command]
+fn get_host_platform() -> String {
+    if cfg!(target_os = "windows") {
+        "windows".into()
+    } else if cfg!(target_os = "macos") {
+        "macos".into()
+    } else if cfg!(target_os = "linux") {
+        "linux".into()
+    } else {
+        std::env::consts::OS.into()
+    }
+}
+
+#[tauri::command]
 fn open_browser_url(url: String) -> Result<(), String> {
     let parsed = reqwest::Url::parse(&url).map_err(|_| "Invalid browser URL")?;
     if !matches!(parsed.scheme(), "http" | "https") || parsed.host_str().is_none() {
@@ -626,6 +648,7 @@ pub fn run() {
             uninstall_app,
             set_window_stage,
             start_auth_handshake,
+            get_host_platform,
             open_browser_url,
             account_storage::save_account_entitlements,
             account_storage::load_account_entitlements,

@@ -9744,3 +9744,238 @@ code, pre, kbd, samp, .font-mono, [class*="version"], [class*="hash"], [class*="
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Phase 2: Dual-Mode Storefront, iOS Install Sheet & Mobile PWA Nav ── */
+.dual-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dual-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.7;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.dual-mode-tab.active {
+  background: rgba(197, 164, 94, 0.16);
+  border-color: #c5a45e;
+  color: #f8fafc;
+}
+
+.dual-mode-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.os-detect-bar,
+.pwa-install-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 164, 94, 0.25);
+  background: rgba(15, 23, 42, 0.72);
+  margin-bottom: 10px;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.pwa-install-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pwa-install-copy span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.pwa-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.channel-badge-ios-sign {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.channel-badge-ios-sign.is-signed {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.detail-channel-mirrors {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.detail-channel-mirrors a {
+  color: #c5a45e;
+  text-decoration: underline;
+}
+
+.ios-sheet-card {
+  max-width: 640px;
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+
+.ios-sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.ios-tier-box.is-ota {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.ios-tier-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.ios-tier-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(197, 164, 94, 0.18);
+  color: #fcd34d;
+}
+
+.ios-tier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ios-source-copy-row {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(9, 10, 15, 0.8);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.library-empty-state {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px dashed rgba(197, 164, 94, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.library-empty-state code {
+  display: inline-block;
+  margin: 10px 0 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(9, 10, 15, 0.85);
+  color: #e2e8f0;
+  font-size: 12px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.library-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .workstation-main {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px 8px max(8px, env(safe-area-inset-bottom, 0px));
+    background: rgba(9, 10, 15, 0.94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+
+  .mobile-nav-btn.active {
+    color: #c5a45e;
+    background: rgba(197, 164, 94, 0.12);
+  }
+}

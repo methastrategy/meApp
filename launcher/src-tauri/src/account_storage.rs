@@ -35,18 +35,59 @@ fn current_timestamp_ms() -> u64 {
         .unwrap_or(0)
 }
 
-fn derive_machine_key() -> [u8; 32] {
-    let mut hasher = Sha256::new();
-    hasher.update(SALT);
-
-    #[cfg(windows)]
+fn read_os_machine_id() -> String {
+    #[cfg(target_os = "windows")]
     {
-        let guid = windows_registry::LOCAL_MACHINE
+        return windows_registry::LOCAL_MACHINE
             .open(r"SOFTWARE\Microsoft\Cryptography")
             .and_then(|key| key.get_string("MachineGuid"))
             .unwrap_or_else(|_| "mecraft-default-win-guid".into());
-        hasher.update(guid.as_bytes());
     }
+    #[cfg(target_os = "macos")]
+    {
+        if let Ok(out) = std::process::Command::new("ioreg")
+            .args(["-rd1", "-c", "IOPlatformExpertDevice"])
+            .output()
+        {
+            let stdout = String::from_utf8_lossy(&out.stdout);
+            for line in stdout.lines() {
+                if line.contains("IOPlatformUUID") {
+                    if let Some(uuid) = line.split('"').nth(3) {
+                        if !uuid.trim().is_empty() {
+                            return uuid.trim().to_string();
+                        }
+                    }
+                }
+            }
+        }
+        return "mecraft-default-macos-guid".into();
+    }
+    #[cfg(target_os = "linux")]
+    {
+        if let Ok(id) = std::fs::read_to_string("/etc/machine-id") {
+            let trimmed = id.trim();
+            if !trimmed.is_empty() {
+                return trimmed.to_string();
+            }
+        }
+        if let Ok(id) = std::fs::read_to_string("/var/lib/dbus/machine-id") {
+            let trimmed = id.trim();
+            if !trimmed.is_empty() {
+                return trimmed.to_string();
+            }
+        }
+        return "mecraft-default-linux-guid".into();
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    {
+        "mecraft-default-generic-guid".into()
+    }
+}
+
+fn derive_machine_key() -> [u8; 32] {
+    let mut hasher = Sha256::new();
+    hasher.update(SALT);
+    hasher.update(read_os_machine_id().as_bytes());
 
     if let Ok(user) = std::env::var("USERNAME").or_else(|_| std::env::var("USER")) {
         hasher.update(user.as_bytes());
@@ -627,5 +668,12 @@ mod tests {
             .expect("row exists");
 
         assert!(!loaded.is_offline_valid, "expired grace period must mark offline cache invalid");
+    }
+
+    #[test]
+    fn test_cross_platform_machine_id_and_key_determinism() {
+        let machine_id = read_os_machine_id();
+        assert!(!machine_id.trim().is_empty());
+        assert_eq!(derive_machine_key(), derive_machine_key());
     }
 }

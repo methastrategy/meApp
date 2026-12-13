@@ -1,11 +1,13 @@
 import { formatBytes } from '@mecraft/core-bridge';
 import {
   detectClientPlatform,
+  getIosInstallLinks,
   getRecommendedChannel,
   type CatalogCategory,
   type CatalogChannel,
   type CatalogPlatform,
   type CatalogProduct,
+  type CatalogSection,
   type CatalogStatus,
 } from './catalog';
 
@@ -13,6 +15,11 @@ export interface LibraryViewOptions {
   lang: 'en' | 'th';
   isDesktop: boolean;
   query: string;
+  section?: CatalogSection | 'all';
+  studioCount?: number;
+  libraryCount?: number;
+  detectedPlatform?: CatalogPlatform;
+  showPwaInstallBanner?: boolean;
   category: CatalogCategory | 'all';
   platform: CatalogPlatform | 'all';
   status: CatalogStatus | 'all';
@@ -21,6 +28,19 @@ export interface LibraryViewOptions {
   catalogFromCache?: boolean;
   catalogError?: string | null;
 }
+
+const DIRECT_CHANNEL_TYPES = new Set<string>([
+  'windows-msi',
+  'windows-exe',
+  'macos-dmg',
+  'macos-pkg',
+  'linux-appimage',
+  'linux-deb',
+  'ios-ipa',
+  'ios-ota',
+  'android-apk',
+  'archive-zip',
+]);
 
 function esc(value: string): string {
   return value
@@ -88,6 +108,11 @@ export function channelTypeLabel(ch: CatalogChannel, lang: 'en' | 'th'): string 
 
 export function renderSharedFilterControls(opts: LibraryViewOptions): string {
   const th = opts.lang === 'th';
+  const activeSection = opts.section ?? 'all';
+  const studioCount = opts.studioCount ?? 0;
+  const libraryCount = opts.libraryCount ?? 0;
+  const totalCount = studioCount + libraryCount;
+
   const categories: Array<{ key: CatalogCategory | 'all'; label: string }> = [
     { key: 'all', label: th ? 'ทุกหมวด' : 'All Categories' },
     { key: 'document', label: th ? 'เอกสาร' : 'Document' },
@@ -96,12 +121,18 @@ export function renderSharedFilterControls(opts: LibraryViewOptions): string {
     { key: 'vector', label: th ? 'เวกเตอร์และ CAD' : 'Vector & CAD' },
     { key: 'video', label: th ? 'วิดีโอและโมชัน' : 'Video & Motion' },
     { key: 'audio', label: th ? '3D และเสียง' : '3D & Audio' },
+    { key: 'game', label: th ? 'เกม' : 'Games' },
+    { key: 'mobile-app', label: th ? 'แอปมือถือ' : 'Mobile Apps' },
+    { key: 'tools', label: th ? 'เครื่องมือเสริม' : 'Tools' },
+    { key: 'developer', label: th ? 'นักพัฒนา' : 'Developer' },
   ];
 
   const platforms: Array<{ key: CatalogPlatform | 'all'; label: string }> = [
     { key: 'all', label: th ? 'ทุกแพลตฟอร์ม' : 'All Platforms' },
     { key: 'web', label: th ? 'เว็บ' : 'Web' },
     { key: 'windows', label: 'Windows' },
+    { key: 'macos', label: 'macOS' },
+    { key: 'linux', label: 'Linux' },
     { key: 'ios', label: 'iOS' },
     { key: 'android', label: 'Android' },
   ];
@@ -113,8 +144,68 @@ export function renderSharedFilterControls(opts: LibraryViewOptions): string {
     { key: 'in-dev', label: statusLabel('in-dev', opts.lang) },
   ];
 
+  const detected = !opts.isDesktop ? opts.detectedPlatform : undefined;
+
   return `
     <div class="shared-library-controls" data-shared-controls="true">
+      <div class="dual-mode-tabs" role="tablist" aria-label="${th ? 'เลือกโซนคลังซอฟต์แวร์' : 'Select catalog zone'}">
+        <button
+          type="button"
+          role="tab"
+          class="dual-mode-tab ${activeSection === 'all' ? 'active' : ''}"
+          data-lib-section="all"
+          aria-selected="${activeSection === 'all'}"
+        >
+          <span>${th ? 'ทั้งหมด' : 'All'}</span>
+          ${totalCount > 0 ? `<span class="dual-mode-count">${totalCount}</span>` : ''}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="dual-mode-tab ${activeSection === 'studio' ? 'active' : ''}"
+          data-lib-section="studio"
+          aria-selected="${activeSection === 'studio'}"
+        >
+          <span>⚡ meApps Studios</span>
+          ${studioCount > 0 ? `<span class="dual-mode-count">${studioCount}</span>` : ''}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="dual-mode-tab ${activeSection === 'library' ? 'active' : ''}"
+          data-lib-section="library"
+          aria-selected="${activeSection === 'library'}"
+        >
+          <span>📦 ${th ? 'App & Game Library' : 'App & Game Library'}</span>
+          <span class="dual-mode-count">${libraryCount}</span>
+        </button>
+      </div>
+
+      ${(!opts.isDesktop && opts.showPwaInstallBanner) ? `
+        <div class="pwa-install-strip" data-pwa-install-banner="true" role="region" aria-label="${th ? 'ติดตั้งเว็บแอป' : 'Install Web App'}">
+          <div class="pwa-install-copy">
+            <strong>📲 ${th ? 'ติดตั้ง meApps ลงบนหน้าจอโฮม' : 'Install meApps on Your Home Screen'}</strong>
+            <span>${th ? 'เปิดใช้งานแบบเต็มจอและเข้าถึงคลังดาวน์โหลดได้รวดเร็ว' : 'Full-screen Web App experience with instant catalog access.'}</span>
+          </div>
+          <div class="pwa-install-actions">
+            <button type="button" class="shared-btn-primary" data-trigger-pwa-install="true">${th ? 'ติดตั้งเว็บแอป' : 'Install Web App'}</button>
+            <button type="button" class="shared-btn-secondary" data-dismiss-pwa-banner="true" aria-label="${th ? 'ซ่อน' : 'Dismiss'}">✕</button>
+          </div>
+        </div>
+      ` : ''}
+
+      ${detected && detected !== 'web' ? `
+        <div class="os-detect-bar" role="status">
+          <span>🧭 ${th ? 'ตรวจพบอุปกรณ์:' : 'Detected device:'} <strong>${esc(platformLabel(detected, opts.lang))}</strong></span>
+          <button
+            type="button"
+            class="shared-pill ${opts.platform === detected ? 'active' : ''}"
+            data-lib-platform="${detected}"
+            aria-pressed="${opts.platform === detected}"
+          >${th ? `กรองเฉพาะ ${platformLabel(detected, opts.lang)}` : `Filter for ${platformLabel(detected, opts.lang)}`}</button>
+        </div>
+      ` : ''}
+
       <div class="shared-filter-row">
         <div class="shared-filter-group" role="group" aria-label="${th ? 'กรองตามหมวดหมู่' : 'Filter by category'}">
           ${categories.map(c => `
@@ -206,7 +297,7 @@ export function renderCatalogProductCard(
       </div>
       <div class="shared-card-body">
         <div class="shared-card-meta">
-          <span class="shared-cat-label">${esc(product.categoryLabel[opts.lang])}</span>
+          <span class="shared-cat-label">${esc(product.categoryLabel[opts.lang])}${product.section === 'library' && product.publisher ? ` · ${esc(product.publisher)}` : ''}</span>
           <span class="shared-version-label">v${esc(product.version)}</span>
         </div>
         ${opts.isDesktop ? `
@@ -301,9 +392,11 @@ export function renderProductDetailView(
   const shortcuts = opts.showcaseMeta?.shortcuts ?? [];
 
   const renderChannelCard = (ch: CatalogChannel, isRecommended: boolean) => {
-    const isDirect = ch.type === 'windows-msi' || ch.type === 'windows-exe' || ch.type === 'android-apk';
+    const isDirect = DIRECT_CHANNEL_TYPES.has(ch.type);
+    const isIosPackage = ch.type === 'ios-ipa' || ch.type === 'ios-ota';
     const isWeb = ch.type === 'web-app';
     const downloadHref = product.id === 'mecraft' ? '/downloads/' : ch.url;
+    const iosLinks = isIosPackage ? getIosInstallLinks(product, ch) : null;
 
     return `
       <div class="detail-channel-card ${isRecommended ? 'is-recommended' : ''}">
@@ -313,17 +406,25 @@ export function renderProductDetailView(
             <span class="channel-badge-platform">${esc(platformLabel(ch.platform, opts.lang))}</span>
             <span class="channel-badge-type">${esc(channelTypeLabel(ch, opts.lang))}</span>
             ${ch.stability === 'preview' ? `<span class="channel-badge-preview">${th ? 'รุ่นทดลอง' : 'Preview'}</span>` : ''}
+            ${isIosPackage ? `<span class="channel-badge-ios-sign ${iosLinks?.otaUrl ? 'is-signed' : ''}">${iosLinks?.otaUrl ? (th ? 'Signed · OTA พร้อมลง' : 'Signed · OTA Ready') : (th ? 'Unsigned · Sideload' : 'Unsigned · Sideload')}</span>` : ''}
             ${isWeb ? `<span class="shared-pwa-chip">${th ? 'เพิ่มไปยังหน้าจอโฮม' : 'Add to Home Screen'}</span>` : ''}
           </div>
           <div class="detail-channel-meta">
             <span>${th ? 'รุ่น' : 'Version'} ${esc(ch.version)}</span>
             ${ch.arch ? `<span>· ${esc(ch.arch)}</span>` : ''}
             ${ch.sizeBytes ? `<span>· ${esc(formatBytes(ch.sizeBytes))}</span>` : ''}
+            ${product.minOsVersion ? `<span>· Min OS ${esc(product.minOsVersion)}</span>` : ''}
           </div>
           ${isDirect && ch.sha256 ? `
             <div class="detail-channel-hash">
               <span>SHA-256:</span>
               <code>${esc(ch.sha256)}</code>
+            </div>
+          ` : ''}
+          ${ch.mirrorUrls && ch.mirrorUrls.length > 0 ? `
+            <div class="detail-channel-mirrors">
+              <span>${th ? 'ลิงก์สำรอง:' : 'Mirrors:'}</span>
+              ${ch.mirrorUrls.map((m, idx) => `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer">${th ? `สำรอง ${idx + 1}` : `Mirror ${idx + 1}`}</a>`).join(' · ')}
             </div>
           ` : ''}
         </div>
@@ -340,6 +441,14 @@ export function renderProductDetailView(
                 <a href="${esc(ch.url)}" class="shared-btn-primary">🚀 ${th ? `เปิด ${esc(product.name)} บนเว็บ` : `Open ${esc(product.name)} on Web`}</a>
               ` : ''}
               <button type="button" class="shared-btn-secondary" data-open-homescreen-guide="true">${th ? 'เพิ่มไปยังหน้าจอโฮม' : 'Add to Home Screen'}</button>
+            `}
+          ` : isIosPackage && iosLinks ? `
+            ${iosLinks.otaUrl ? `
+              <a href="${esc(iosLinks.otaUrl)}" class="shared-btn-primary">📲 ${th ? 'ติดตั้งตรงบน iOS (OTA)' : 'Direct iOS Install (OTA)'}</a>
+              <button type="button" class="shared-btn-secondary" data-open-ios-sheet="${esc(product.id)}">${th ? 'วิธีติดตั้ง / Sideload' : 'Install & Sideload Guide'}</button>
+            ` : `
+              <button type="button" class="shared-btn-primary" data-open-ios-sheet="${esc(product.id)}">📲 ${th ? 'ติดตั้ง .ipa บน iOS' : 'Install .ipa on iOS'}</button>
+              <a href="${esc(iosLinks.directIpaUrl)}" class="shared-btn-secondary" target="_blank" rel="noopener noreferrer">⬇ ${th ? 'ดาวน์โหลด .ipa' : 'Download .ipa'}</a>
             `}
           ` : opts.isDesktop && (product.id === 'medocs' || product.id === 'medoc') && ch.launcherManaged ? `
             <button type="button" class="shared-btn-primary" data-medoc-action="${opts.meDocAction ?? 'install'}" ${opts.meDocBusy ? 'disabled' : ''}>
@@ -411,6 +520,7 @@ export function renderProductDetailView(
           ` : ''}
           <p class="shared-detail-tagline">${esc(product.tagline[opts.lang])}</p>
           <p class="shared-detail-desc">${esc(product.description[opts.lang])}</p>
+          ${product.sideloadNotes?.[opts.lang] ? `<p class="shared-privacy-note">ℹ️ ${esc(product.sideloadNotes[opts.lang])}</p>` : ''}
           <p class="shared-privacy-note">🔒 ${th ? 'ประมวลผลในเครื่อง 100% · เปิดดูและใช้งานหลักได้โดยไม่ต้องล็อกอิน' : '100% local privacy · No sign-in required to browse or use core tools.'}</p>
           ${opts.isDesktop && opts.localStatus ? `
             <div class="shared-local-box">
@@ -513,5 +623,112 @@ export function renderHomeScreenGuideModal(isOpen: boolean, lang: 'en' | 'th'): 
         </div>
       </div>
     </div>
+  `;
+}
+
+export function renderIosInstallSheetModal(
+  product: CatalogProduct | null,
+  lang: 'en' | 'th',
+  iosSourceCopied = false,
+): string {
+  if (!product) return '';
+  const th = lang === 'th';
+  const iosChannel =
+    product.channels.find(c => c.platform === 'ios' && (c.type === 'ios-ota' || c.type === 'ios-ipa') && c.stability === 'stable') ||
+    product.channels.find(c => c.platform === 'ios' && (c.type === 'ios-ota' || c.type === 'ios-ipa'));
+  if (!iosChannel) return '';
+
+  const links = getIosInstallLinks(product, iosChannel);
+  const bundleId = iosChannel.bundleId || product.bundleId || `app.meapps.library.${product.id}`;
+
+  return `
+    <div class="homescreen-modal-overlay ios-sheet-overlay" id="ios-install-sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="ios-sheet-title">
+      <div class="homescreen-modal-backdrop" id="ios-sheet-backdrop"></div>
+      <div class="homescreen-modal-card ios-sheet-card">
+        <div class="homescreen-modal-header">
+          <h2 id="ios-sheet-title">📲 ${th ? `ติดตั้ง ${esc(product.name)} บน iOS` : `Install ${esc(product.name)} on iOS`}</h2>
+          <button type="button" id="btn-close-ios-sheet" aria-label="${th ? 'ปิด' : 'Close'}">✕</button>
+        </div>
+        <div class="homescreen-modal-body">
+          <div class="ios-sheet-meta">
+            <span><strong>Bundle ID:</strong> <code>${esc(bundleId)}</code></span>
+            <span><strong>${th ? 'รุ่น:' : 'Version:'}</strong> v${esc(iosChannel.version)}</span>
+            ${iosChannel.sizeBytes ? `<span><strong>${th ? 'ขนาด:' : 'Size:'}</strong> ${esc(formatBytes(iosChannel.sizeBytes))}</span>` : ''}
+          </div>
+
+          ${links.otaUrl ? `
+            <div class="homescreen-step-box ios-tier-box is-ota">
+              <div class="ios-tier-head">
+                <span class="ios-tier-badge">Tier 1 · Signed OTA</span>
+                <h3>${th ? 'ติดตั้งตรงผ่าน Safari (ไม่ต้องใช้คอม)' : 'Direct Safari OTA Install (No PC Required)'}</h3>
+              </div>
+              <p>${th ? 'ไฟล์นี้ลงนามพร้อมติดตั้งแบบ OTA แล้ว กดปุ่มด้านล่างใน Safari แล้วกด "ติดตั้ง" จากนั้นไปที่ การตั้งค่า → ทั่วไป → VPN และการจัดการอุปกรณ์ เพื่อเชื่อถือโปรไฟล์' : 'This package is signed for OTA installation. Tap below in Safari, confirm Install, then trust the profile in Settings → General → VPN & Device Management.'}</p>
+              <a href="${esc(links.otaUrl)}" class="shared-btn-primary">📲 ${th ? 'กดเพื่อติดตั้งบน iPhone / iPad ทันที' : 'Install Now on iPhone / iPad'}</a>
+            </div>
+          ` : ''}
+
+          <div class="homescreen-step-box ios-tier-box">
+            <div class="ios-tier-head">
+              <span class="ios-tier-badge">${links.otaUrl ? 'Tier 2' : 'Tier 1'} · 1-Tap Sideload Repo</span>
+              <h3>AltStore / SideStore / Feather</h3>
+            </div>
+            <p>${th ? 'เพิ่มคลัง meApps iOS Source เพียงครั้งเดียวเพื่อกดติดตั้งและอัปเดต .ipa บน iOS ได้ทันที:' : 'Add the meApps iOS Source once to install and update .ipa apps directly on iOS:'}</p>
+            <div class="ios-tier-actions">
+              <a href="${esc(links.altStoreSourceUrl)}" class="shared-btn-primary">➕ ${th ? 'เปิดใน AltStore' : 'Open in AltStore'}</a>
+              <a href="${esc(links.sideStoreSourceUrl)}" class="shared-btn-secondary">➕ ${th ? 'เปิดใน SideStore' : 'Open in SideStore'}</a>
+              <button type="button" class="shared-btn-secondary" data-copy-ios-source="true">
+                ${iosSourceCopied ? (th ? '✓ คัดลอก URL แล้ว' : '✓ Source URL Copied') : (th ? '📋 คัดลอก Source URL' : '📋 Copy Source URL')}
+              </button>
+            </div>
+            <div class="ios-source-copy-row"><code>${esc(links.sourceFeedUrl)}</code></div>
+          </div>
+
+          <div class="homescreen-step-box ios-tier-box">
+            <div class="ios-tier-head">
+              <span class="ios-tier-badge">${links.otaUrl ? 'Tier 3' : 'Tier 2'} · Direct IPA & Sideloadly</span>
+              <h3>${th ? 'ดาวน์โหลดไฟล์ .ipa + วิธีลงผ่านคอม / TrollStore' : 'Direct .ipa Download + Sideloadly / TrollStore Guide'}</h3>
+            </div>
+            <ol>
+              <li>${th ? 'ดาวน์โหลดไฟล์ .ipa ด้านล่างลงเครื่อง' : 'Download the .ipa package below.'}</li>
+              <li>${th ? 'บน PC/Mac: เปิด Sideloadly → เสียบสาย iPhone → ลากไฟล์ .ipa ใส่และกด Start (ใส่ Apple ID ฟรี)' : 'On PC/Mac: Open Sideloadly → connect iPhone → drag the .ipa and click Start.'}</li>
+              <li>${th ? 'บน iPhone (TrollStore / ESign / Feather): แชร์ไฟล์ .ipa เข้าแอปเพื่อติดตั้งทันที' : 'On iPhone (TrollStore / ESign / Feather): Share the .ipa directly into your installer.'}</li>
+            </ol>
+            <div class="ios-tier-actions">
+              <a href="${esc(links.directIpaUrl)}" class="shared-btn-secondary" target="_blank" rel="noopener noreferrer">⬇ ${th ? 'ดาวน์โหลด .ipa ตรง' : 'Download .ipa'}</a>
+            </div>
+            ${iosChannel.sha256 ? `<div class="detail-channel-hash"><span>SHA-256:</span><code>${esc(iosChannel.sha256)}</code></div>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderMobileBottomNav(opts: {
+  lang: 'en' | 'th';
+  activeSection: CatalogSection | 'all';
+  activePlatform: CatalogPlatform | 'all';
+  hasDetailOpen: boolean;
+}): string {
+  const th = opts.lang === 'th';
+  return `
+    <nav class="mobile-bottom-nav" aria-label="${th ? 'เมนูนำทางมือถือ' : 'Mobile navigation'}">
+      <button type="button" class="mobile-nav-btn ${!opts.hasDetailOpen && opts.activeSection === 'studio' ? 'active' : ''}" data-lib-section="studio" data-mobile-nav="true">
+        <span aria-hidden="true">⚡</span>
+        <span>Studios</span>
+      </button>
+      <button type="button" class="mobile-nav-btn ${!opts.hasDetailOpen && opts.activeSection === 'library' ? 'active' : ''}" data-lib-section="library" data-mobile-nav="true">
+        <span aria-hidden="true">📦</span>
+        <span>${th ? 'คลังแอป' : 'Library'}</span>
+      </button>
+      <button type="button" class="mobile-nav-btn ${!opts.hasDetailOpen && opts.activePlatform === 'ios' ? 'active' : ''}" data-mobile-ios-filter="true">
+        <span aria-hidden="true">🍎</span>
+        <span>iOS IPA</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-open-homescreen-guide="true">
+        <span aria-hidden="true">📲</span>
+        <span>${th ? 'ลงจอโฮม' : 'Add App'}</span>
+      </button>
+    </nav>
   `;
 }
