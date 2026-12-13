@@ -25,6 +25,19 @@ describe('published Launcher artifact verification', () => {
     await expect(checkPublication(manifest, signature, server())).resolves.toBeUndefined();
   });
 
+  it('checks the stable manifest and the versioned meApps installer', async () => {
+    const stable = 'https://meapps.vercel.app/updates/launcher/stable.json';
+    const url = 'https://github.com/methastrategy/meApps/releases/download/launcher-v1.15.1/meApps_1.15.1_x64-setup.exe';
+    const data = JSON.parse(manifest.toString());
+    data.platforms['windows-x86_64'].url = url;
+    const candidate = Buffer.from(JSON.stringify(data));
+    await expect(checkPublication(candidate, signature, server({
+      [stable]: new Response(candidate),
+      [`${stable}.sig`]: new Response(signature),
+      [url]: new Response(installer),
+    }), 'stable')).resolves.toBeUndefined();
+  });
+
   it('rejects a mismatched published manifest or installer', async () => {
     await expect(checkPublication(manifest, signature, server({ [endpoint]: new Response('different') }))).rejects.toThrow('does not match');
     await expect(checkPublication(manifest, signature, server({ [`${endpoint}.sig`]: new Response('different') }))).rejects.toThrow('does not match');
@@ -37,7 +50,7 @@ describe('published Launcher artifact verification', () => {
       size: installer.length,
       sha256: createHash('sha256').update(installer).digest('hex'),
     } } }));
-    await expect(checkPublication(old, signature, server())).rejects.toThrow('mecraft.exe');
+    await expect(checkPublication(old, signature, server())).rejects.toThrow('versioned meApps installer');
   });
 
   it('allows a GitHub release redirect to its approved asset host', async () => {

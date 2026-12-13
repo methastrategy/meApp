@@ -19,16 +19,17 @@ if (-not $env:TAURI_SIGNING_PRIVATE_KEY -or -not $env:TAURI_SIGNING_PRIVATE_KEY_
 }
 
 $version = (Get-Content -Raw -LiteralPath (Join-Path $repo 'package.json') | ConvertFrom-Json).version
-if ($version -notmatch '^\d+\.\d+\.\d+$' -or $source.VersionInfo.ProductName -cne 'meCraft' -or
+if ($version -notmatch '^\d+\.\d+\.\d+$' -or $source.VersionInfo.ProductName -cne 'meApps' -or
     $source.VersionInfo.ProductVersion -notmatch ('^' + [regex]::Escape($version) + '(\.0)?$')) {
     throw 'The signed installer version or product does not match this Launcher build.'
 }
 
 $bundle = Join-Path $repo 'src-tauri/target/release/bundle/nsis'
 $output = Join-Path $repo 'launcher-preview-artifacts'
-$installer = Join-Path $bundle "meCraft_${version}_x64-setup.exe"
-$manifest = Join-Path $output 'preview.json'
-$downloadUrl = "https://github.com/methastrategy/meCraft-Launcher/releases/download/preview-launcher-$version/mecraft.exe"
+$installerName = "meApps_${version}_x64-setup.exe"
+$installer = Join-Path $bundle $installerName
+$manifest = Join-Path $output 'stable.json'
+$downloadUrl = "https://github.com/methastrategy/meApps/releases/download/launcher-v$version/$installerName"
 $previousManifest = $env:MECRAFT_TEST_MANIFEST
 $previousInstaller = $env:MECRAFT_TEST_INSTALLER
 
@@ -47,8 +48,8 @@ try {
     $env:MECRAFT_TEST_INSTALLER = $installer
     cargo test --locked --manifest-path src-tauri/Cargo.toml --lib launcher_update::tests::downloads_and_verifies_signed_release_over_http -- --ignored
     if ($LASTEXITCODE -ne 0) { throw 'The Launcher rejected the signed installer or preview manifest.' }
-    Copy-Item -LiteralPath $installer -Destination (Join-Path $output 'mecraft.exe')
-    Copy-Item -LiteralPath "$installer.sig" -Destination (Join-Path $output 'mecraft.exe.sig')
+    Copy-Item -LiteralPath $installer -Destination (Join-Path $output $installerName)
+    Copy-Item -LiteralPath "$installer.sig" -Destination (Join-Path $output "$installerName.sig")
 } finally {
     $env:MECRAFT_TEST_MANIFEST = $previousManifest
     $env:MECRAFT_TEST_INSTALLER = $previousInstaller

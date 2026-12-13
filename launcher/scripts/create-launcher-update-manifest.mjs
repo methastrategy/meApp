@@ -17,7 +17,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version) || version !== tauriConfig.version) {
   throw new Error('Launcher package and Tauri versions must match and use a stable semantic version');
 }
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const expectedInstaller = resolve(repo, 'src-tauri/target/release/bundle/nsis', `meCraft_${version}_x64-setup.exe`);
+const expectedInstaller = resolve(repo, 'src-tauri/target/release/bundle/nsis', `${tauriConfig.productName}_${version}_x64-setup.exe`);
 if (resolve(installer) !== expectedInstaller || resolve(signatureFile) !== `${expectedInstaller}.sig`) {
   throw new Error('Supply the matching installer and signature from the launcher build');
 }
@@ -25,8 +25,8 @@ const url = new URL(downloadUrl);
 if (url.protocol !== 'https:' || url.username || url.password || !['github.com', 'meapps.vercel.app'].includes(url.hostname)) {
   throw new Error('Installer URL must use an approved HTTPS host');
 }
-if (basename(url.pathname).toLowerCase() !== 'mecraft.exe') {
-  throw new Error('Public Launcher update URL must use mecraft.exe');
+if (!['mecraft.exe', basename(expectedInstaller).toLowerCase()].includes(basename(url.pathname).toLowerCase())) {
+  throw new Error('Public Launcher update URL must match the signed installer filename');
 }
 const publisher = process.env.MECRAFT_SIGNING_THUMBPRINT?.toUpperCase();
 if (!publisher || !/^[0-9A-F]{40}$/.test(publisher)) {
@@ -57,7 +57,7 @@ const sha256 = createHash('sha256').update(await readFile(installer)).digest('he
 const manifest = {
   version,
   channel,
-  notes: `meCraft ${version.replace(/^(\d+\.\d+)\.0$/, '$1')}`,
+  notes: `${tauriConfig.productName} ${version.replace(/^(\d+\.\d+)\.0$/, '$1')}`,
   pub_date: new Date().toISOString(),
   platforms: {
     'windows-x86_64': { url: downloadUrl, signature, size, sha256, publisher_thumbprint: publisher },
@@ -94,4 +94,4 @@ try {
   await Promise.all([unlink(output).catch(() => {}), unlink(`${output}.sig`).catch(() => {})]);
   throw new Error('Could not sign and verify the update manifest', { cause: error });
 }
-console.log(`Created update manifest for meCraft ${version} (${size} bytes, SHA-256 ${sha256})`);
+console.log(`Created update manifest for ${tauriConfig.productName} ${version} (${size} bytes, SHA-256 ${sha256})`);

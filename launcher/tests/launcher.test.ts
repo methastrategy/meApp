@@ -804,7 +804,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       const newerVersion = `${Number(launcherPackage.version.split('.')[0]) + 1}.0`;
       installer.version = newerVersion;
       installer.releaseTag = newerVersion;
-      installer.url = `https://github.com/methastrategy/meCraft/releases/download/${newerVersion}/meCraft_${newerVersion}_x64-setup.exe`;
+      installer.url = `https://github.com/methastrategy/meApps/releases/download/launcher-v${newerVersion}/meApps_${newerVersion}_x64-setup.exe`;
       let respond!: (response: Response) => void;
       const fetchCatalog = vi.spyOn(globalThis, 'fetch').mockImplementation(() =>
         new Promise<Response>(resolve => { respond = resolve; }),

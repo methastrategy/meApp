@@ -150,7 +150,10 @@ jobs:
         run: ./scripts/finalize-signed-preview.ps1 -SignedInstaller 'signpath-output/mecraft.exe'
 
       - name: Verify clean installation and upgrades on the Windows runner
-        run: node scripts/test-windows-install.cjs launcher-preview-artifacts/mecraft.exe
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw 'package.json' | ConvertFrom-Json).version
+          node scripts/test-windows-install.cjs "launcher-preview-artifacts/meApps_${version}_x64-setup.exe"
 
       - name: Upload the verified preview
         uses: actions/upload-artifact@v4

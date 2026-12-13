@@ -21,7 +21,7 @@ export async function checkLauncherDownload(currentVersion: string): Promise<Lau
     (!channel.arch || channel.arch === 'x64' || channel.arch === 'universal') &&
     (channel.type === 'windows-exe' || channel.type === 'windows-msi') &&
     /^\d+\.\d+(\.\d+)?$/.test(channel.version) &&
-    /^https:\/\/github\.com\/methastrategy\/meCraft\/releases\/download\/[\w.-]+\/[\w.-]+\.(exe|msi)$/i.test(channel.url),
+    /^https:\/\/github\.com\/methastrategy\/(?:meCraft|meApps)\/releases\/download\/[\w.-]+\/[\w.-]+\.(exe|msi)$/i.test(channel.url),
   );
   if (!installer) throw new Error('No stable Windows Launcher installer is listed');
 

@@ -123,7 +123,7 @@
         const win = (prod?.channels || []).find(c => c.platform === 'windows');
         if (win && win.url) {
           const url = new URL(win.url);
-          if (url.hostname === 'github.com' && /^\/methastrategy\/meCraft\/releases\/download\/[^/]+\/[^/]+\.(exe|msi)$/.test(url.pathname)) {
+          if (url.hostname === 'github.com' && /^\/methastrategy\/(?:meCraft|meApps)\/releases\/download\/[^/]+\/[^/]+\.(exe|msi)$/i.test(url.pathname)) {
             button.href = url.href;
             button.textContent = 'ดาวน์โหลดตัวติดตั้ง Windows 64 บิต';
             const fName = url.pathname.split('/').pop() || 'meCraft-setup.exe';
