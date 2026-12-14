@@ -248,6 +248,11 @@ export function buildCatalogFiles({
   fs.writeFileSync(path.join(outDir, 'v2.json'), JSON.stringify(v2, null, 2) + '\n', 'utf8');
   fs.writeFileSync(path.join(outDir, 'v1.json'), JSON.stringify(v1, null, 2) + '\n', 'utf8');
 
+  const launcherLibraryPath = path.join(rootDir, 'launcher', 'catalog', 'library.json');
+  if (libraryPath && fs.existsSync(libraryPath) && fs.existsSync(path.dirname(launcherLibraryPath))) {
+    fs.copyFileSync(libraryPath, launcherLibraryPath);
+  }
+
   const iosFeeds = iosOutDir ? buildIosFeeds(v2, { outDir: iosOutDir }) : null;
 
   return { v2, v1, iosFeeds };

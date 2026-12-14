@@ -343,6 +343,18 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     expect(wsDetailBtn).not.toBeNull();
     wsDetailBtn.click();
     expect(desktopDom.doc.getElementById('detail-product-title')?.textContent).toBe('meDocs');
+    (desktopDom.doc.querySelector('[data-close-product-detail]') as HTMLButtonElement).click();
+
+    // Clear search and verify Desktop App & Game Library tab shows iOS games with iOS/QR action
+    const wsSearchReset = desktopDom.doc.getElementById('ws-studios-search-input') as HTMLInputElement;
+    wsSearchReset.value = '';
+    wsSearchReset.dispatchEvent({ type: 'input' } as unknown as Event);
+    tab('library').click();
+    expect(cardIds()).toContain('sample-ios-game');
+    const iosSheetBtn = desktopDom.doc.getElementById('ws-shared-catalog-grid')!.querySelector('[data-open-ios-sheet="sample-ios-game"]') as HTMLButtonElement;
+    expect(iosSheetBtn).not.toBeNull();
+    iosSheetBtn.click();
+    expect(desktopDom.doc.getElementById('ios-install-sheet-overlay')).not.toBeNull();
   });
 
   it('supports Phase 2 Dual-Mode filtering, macOS/Linux detection, iOS Install Sheet & Mobile Nav', () => {

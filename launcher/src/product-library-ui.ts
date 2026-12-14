@@ -332,8 +332,21 @@ export function renderCatalogProductCard(
         ` : ''}
       </div>
       ${opts.isDesktop ? `
-        <div class="shared-card-actions ${!isCoreApp ? 'is-showcase-only' : ''}">
-          ${!isCoreApp ? `
+        <div class="shared-card-actions ${!isCoreApp && product.section !== 'library' ? 'is-showcase-only' : ''}">
+          ${product.section === 'library' ? `
+            <button type="button" class="shared-btn-secondary" data-open-product-detail="${esc(product.id)}">
+              ${th ? 'รายละเอียด' : 'Details'}
+            </button>
+            ${product.channels.some(c => c.type === 'ios-ipa' || c.type === 'ios-ota') ? `
+              <button type="button" class="shared-btn-primary" data-open-ios-sheet="${esc(product.id)}">
+                📲 ${th ? 'iOS / QR' : 'iOS / QR'}
+              </button>
+            ` : product.channels[0]?.url ? `
+              <a href="${esc(product.channels[0].url)}" class="shared-btn-primary" target="_blank" rel="noopener noreferrer">
+                ${th ? 'ดาวน์โหลด' : 'Download'}
+              </a>
+            ` : ''}
+          ` : !isCoreApp ? `
             <span class="shared-showcase-pill">
               ${shouldBlur ? (th ? '🔒 กำลังพัฒนา' : '🔒 In Development') : (th ? '📷 ภาพตัวอย่างโปรแกรม' : '📷 Studio Preview')}
             </span>

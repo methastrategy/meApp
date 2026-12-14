@@ -44,6 +44,7 @@ import {
   type LauncherDownloadCheck,
 } from './launcher-updater';
 import catalogSeed from '../catalog/registry.json';
+import librarySeed from '../catalog/library.json';
 import {
   DEFAULT_DESKTOP_CATALOG_V2_URL,
   DEFAULT_WEB_CATALOG_V2_URL,
@@ -154,15 +155,15 @@ export interface PortalTranslations {
 const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
   en: {
     brandTitle: 'meApps',
-    brandSubtitle: 'Official Creative Suite',
-    headerCta: 'Download Windows Installer',
-    heroTitle: 'Private-First Creative Studios for Windows',
-    heroSubtitle: 'Purpose-Built Creative Studios & Desktop Tools with 100% Client-Side Local Execution, Real File Processing, and Complete In-Device Privacy — All Free, Forever.',
+    brandSubtitle: 'Multi-Platform Studios & App Hub',
+    headerCta: 'Downloads & Apps',
+    heroTitle: 'Private-First Studios & Multi-Platform App Hub',
+    heroSubtitle: 'Local-first Creative Studios & Multi-Platform App & Game Library across Windows, macOS, Linux, Web PWA, iOS & Android — 100% private, zero tracking.',
     heroBadge1: '100% In-Device Privacy',
     heroBadge2: 'Zero Telemetry',
     heroBadge3: 'Open-Source',
-    heroBadge4: 'Native Windows Performance',
-    heroCta1: 'Download Windows 64-bit Installer',
+    heroBadge4: 'PC · Mac · Linux · Web & Mobile',
+    heroCta1: 'Download meApps (All Platforms)',
     searchPlaceholder: 'Search programs, features, file types…',
     filterAll: 'All',
     filterDocument: 'Document (4)',
@@ -181,9 +182,9 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
     col1Title: 'Traditional Cloud Subscriptions',
     col2Title: 'meApps Private-First',
     specsTitle: 'Technical Specifications',
-    specsSubtitle: 'Built for Windows. Engineered for speed.',
-    footerTagline: 'Private-First Creative Studios for Windows',
-    footerCopyright: '© 2024 MeStrategy. Open-Source under MIT License.',
+    specsSubtitle: 'Built for Desktop, Web PWA & Mobile. Engineered for speed.',
+    footerTagline: 'Private-First Studios & Multi-Platform App Hub',
+    footerCopyright: '© 2026 MeStrategy. Open-Source under MIT License.',
     signInBtn: 'Sign In',
     signUpBtn: 'Create Account',
     authModalTitle: 'meApps Studio Account',
@@ -201,15 +202,15 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
   },
   th: {
     brandTitle: 'meApps',
-    brandSubtitle: 'ชุดโปรแกรมสร้างสรรค์ทางการ',
-    headerCta: 'ดาวน์โหลด meApps (.exe)',
-    heroTitle: 'ชุดสตูดิโอสร้างสรรค์ที่เน้นความเป็นส่วนตัวสำหรับ Windows',
-    heroSubtitle: 'ชุดสตูดิโอสร้างสรรค์และเครื่องมือเฉพาะทางระดับเวิลด์คลาส ประมวลผลบนเครื่อง 100% ทำงานกับไฟล์จริง และรักษาความเป็นส่วนตัวสูงสุด — ทำงานออฟไลน์สมบูรณ์แบบ ฟรีตลอดชีพ',
+    brandSubtitle: 'ศูนย์รวมสตูดิโอและคลังแอปข้ามแพลตฟอร์ม',
+    headerCta: 'ดาวน์โหลด meApps',
+    heroTitle: 'ศูนย์รวมสตูดิโอสร้างสรรค์และคลังดาวน์โหลดแอปข้ามแพลตฟอร์ม',
+    heroSubtitle: 'สตูดิโอสร้างสรรค์ประมวลผลบนเครื่อง 100% พร้อมคลังดาวน์โหลดแอปและเกมสำหรับ Windows, macOS, Linux, Web PWA, iOS (.ipa) และ Android — ฟรีและเป็นส่วนตัวสูงสุด',
     heroBadge1: 'ความเป็นส่วนตัว 100%',
     heroBadge2: 'ไม่มีการเก็บข้อมูล',
     heroBadge3: 'Open-Source',
-    heroBadge4: 'ประสิทธิภาพ Windows จริง',
-    heroCta1: 'ดาวน์โหลดตัวติดตั้ง Windows 64 บิต',
+    heroBadge4: 'รองรับ PC · Mac · Linux · มือถือ',
+    heroCta1: 'ดาวน์โหลด meApps (ทุกแพลตฟอร์ม)',
     searchPlaceholder: 'ค้นหาโปรแกรม ฟีเจอร์ ประเภทไฟล์…',
     filterAll: 'ทั้งหมด',
     filterDocument: 'เอกสาร (4)',
@@ -228,9 +229,9 @@ const PORTAL_I18N: Record<'en' | 'th', PortalTranslations> = {
     col1Title: 'Cloud Subscription แบบดั้งเดิม',
     col2Title: 'meApps Private-First',
     specsTitle: 'ข้อกำหนดทางเทคนิค',
-    specsSubtitle: 'สร้างสำหรับ Windows วิศวกรรมเพื่อความเร็ว',
-    footerTagline: 'ชุดโปรแกรมสร้างสรรค์ที่ให้ความเป็นส่วนตัวก่อน สำหรับ Windows',
-    footerCopyright: '© 2024 MeStrategy. Open-Source ภายใต้สัญญาอนุญาต MIT',
+    specsSubtitle: 'ออกแบบเพื่อคอมพิวเตอร์ เว็บแอป PWA และมือถือ วิศวกรรมเพื่อความเร็ว',
+    footerTagline: 'ศูนย์รวมสตูดิโอและคลังแอปที่เน้นความเป็นส่วนตัวทุกแพลตฟอร์ม',
+    footerCopyright: '© 2026 MeStrategy. Open-Source ภายใต้สัญญาอนุญาต MIT',
     signInBtn: 'เข้าสู่ระบบ',
     signUpBtn: 'สมัครสมาชิก',
     authModalTitle: 'บัญชี meApps Studio',
@@ -1911,14 +1912,20 @@ class MeCraftsPortal {
   private meDocProgress: number | null = null;
   private meDocMessage = '';
   private meDocError = false;
-  private catalogProducts: CatalogProduct[] = parseCatalogV2({ schemaVersion: 2, products: catalogSeed.products })?.products ?? [];
+  private catalogProducts: CatalogProduct[] = parseCatalogV2({
+    schemaVersion: 2,
+    products: [
+      ...catalogSeed.products.map(p => ({ ...p, section: 'studio' })),
+      ...(librarySeed.products ?? []).map(p => ({ ...p, section: 'library' })),
+    ],
+  })?.products ?? [];
   private catalogFromCache = false;
   private catalogError: string | null = null;
   private activeSectionFilter: CatalogSection | 'all' = 'all';
   private activePlatformFilter: CatalogPlatform | 'all' = 'all';
   private activeStatusFilter: CatalogStatus | 'all' = 'all';
   private installedOnlyFilter = false;
-  public libraryTab: 'all' | 'installed' | 'available' | 'upcoming' = 'all';
+  public libraryTab: 'all' | 'installed' | 'available' | 'upcoming' | 'library' = 'all';
   private selectedProductId: string | null = null;
   private savedPortalScrollY = 0;
   private isHomeScreenGuideOpen = false;
@@ -2692,7 +2699,7 @@ console.log(initializeStudio(pdfStudio));`,
             if (this.desktopOAuthState !== state) return;
             this.desktopOAuthState = null;
             this.authLoading = false;
-            this.authError = errMsg || (this.lang === 'th' ? 'เข้าสู่ระบบไม่สำเร็จ ลองใหม่จาก meApps' : 'Sign-in could not be completed. Try again from meCraft.');
+            this.authError = errMsg || (this.lang === 'th' ? 'เข้าสู่ระบบไม่สำเร็จ ลองใหม่จาก meApps' : 'Sign-in could not be completed. Try again from meApps.');
             this.render();
             this.attachListeners();
           };
@@ -2903,6 +2910,13 @@ console.log(initializeStudio(pdfStudio));`,
         ${this.renderUserProfileModal()}
         ${this.renderUpdateModal()}
         ${this.renderStudioDetailModal()}
+        ${renderIosInstallSheetModal(
+          this.iosSheetProductId
+            ? (this.studioProducts.find(p => p.id === this.iosSheetProductId) ?? null)
+            : null,
+          this.lang,
+          this.iosSourceCopied,
+        )}
       `;
       } else {
         const selectedProduct = this.selectedProductId
@@ -3280,7 +3294,7 @@ console.log(initializeStudio(pdfStudio));`,
 
           <!-- Breadcrumbs Bar -->
           <div class="ide-breadcrumbs">
-            <span>mecraft</span>
+            <span>meapps</span>
             <span class="ide-bc-sep">/</span>
             <span>workspace</span>
             <span class="ide-bc-sep">/</span>
@@ -3330,7 +3344,7 @@ console.log(initializeStudio(pdfStudio));`,
               <div class="ide-panel-body" id="ide-terminal-body">
                 ${this.ideTerminalHistory.map(line => `<div class="ide-term-line">${escapeHtml(line)}</div>`).join('')}
                 <div class="ide-term-prompt-line">
-                  <span class="ide-term-prompt">mecraft:~$</span>
+                  <span class="ide-term-prompt">meapps:~$</span>
                   <input type="text" id="ide-terminal-input" class="ide-term-input" placeholder="${isTh ? 'พิมพ์คำสั่ง เช่น help, studios, run mepdf, clear...' : 'Type command (e.g. help, studios, run mepdf, clear)...'}" autocomplete="off" />
                 </div>
               </div>
@@ -3509,6 +3523,15 @@ console.log(initializeStudio(pdfStudio));`,
             >
               <span>🔒 ${isTh ? 'กำลังพัฒนา' : 'Upcoming'} (${this.getDesktopLibraryProducts('upcoming').length})</span>
             </button>
+            <button
+              type="button"
+              class="ws-lib-tab-btn ${this.libraryTab === 'library' ? 'active' : ''}"
+              data-lib-tab="library"
+              role="tab"
+              aria-selected="${this.libraryTab === 'library'}"
+            >
+              <span>📦 ${isTh ? 'คลังแอปและเกม' : 'App & Game Library'} (${this.getDesktopLibraryProducts('library').length})</span>
+            </button>
           </div>
 
           <div class="ws-search-box">
@@ -3547,10 +3570,14 @@ console.log(initializeStudio(pdfStudio));`,
           : [];
       case 'available':
         return studios.filter(product =>
-          product.status === 'active' && ['medocs', 'medoc', 'meide'].includes(product.id),
+          (product.section ?? 'studio') !== 'library' &&
+          product.status === 'active' &&
+          ['medocs', 'medoc', 'meide'].includes(product.id),
         );
       case 'upcoming':
-        return studios.filter(product => product.status !== 'active');
+        return studios.filter(product => (product.section ?? 'studio') !== 'library' && product.status !== 'active');
+      case 'library':
+        return studios.filter(product => product.section === 'library');
       default:
         return studios;
     }
@@ -5882,7 +5909,8 @@ console.log(initializeStudio(pdfStudio));`,
   }
 
   private get studioCountLabel(): string {
-    return `${this.studioProducts.length} ${this.lang === 'th' ? 'สตูดิโอ' : 'Studios'}`;
+    const count = this.studioProducts.filter(p => (p.section ?? 'studio') === 'studio').length;
+    return `${count} ${this.lang === 'th' ? 'สตูดิโอ' : 'Studios'}`;
   }
 
   private get exploreStudiosLabel(): string {
@@ -5904,7 +5932,7 @@ console.log(initializeStudio(pdfStudio));`,
         <div class="hero-glow hero-glow-cyan"></div>
       </div>
       <div class="portal-hero-inner">
-        <div class="hero-pill">${this.studioCountLabel} · Windows</div>
+        <div class="hero-pill">${this.studioCountLabel} · ${this.lang === 'th' ? 'ข้ามแพลตฟอร์ม' : 'Multi-Platform'}</div>
         <h1 class="hero-title" id="hero-title">${this.t.heroTitle}</h1>
         <p class="hero-subtitle">${this.t.heroSubtitle}</p>
         <div class="hero-badges" role="list" aria-label="Key features">
@@ -6735,8 +6763,10 @@ console.log(initializeStudio(pdfStudio));`,
     // ── Shared Product Library Controls (Web & Desktop) ──
     document.querySelectorAll<HTMLButtonElement>('[data-lib-section]').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.activeSectionFilter = (btn.dataset.libSection as CatalogSection | 'all') || 'all';
-        if (btn.dataset.mobileNav === 'true' && this.selectedProductId !== null) {
+        const nextSection = btn.dataset?.libSection ?? btn.getAttribute('data-lib-section');
+        const isMobileNav = (btn.dataset?.mobileNav ?? btn.getAttribute('data-mobile-nav')) === 'true';
+        this.activeSectionFilter = (nextSection as CatalogSection | 'all') || 'all';
+        if (isMobileNav && this.selectedProductId !== null) {
           this.closeProductDetailToHome('#shared-product-library');
           return;
         }
@@ -6760,7 +6790,7 @@ console.log(initializeStudio(pdfStudio));`,
 
     document.querySelectorAll<HTMLButtonElement>('[data-open-ios-sheet]').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.iosSheetProductId = btn.dataset.openIosSheet || null;
+        this.iosSheetProductId = btn.dataset?.openIosSheet ?? btn.getAttribute('data-open-ios-sheet') ?? null;
         this.iosSourceCopied = false;
         this.render();
         this.attachListeners();
@@ -8408,7 +8438,7 @@ console.log(initializeStudio(pdfStudio));`,
 
     // 3. Hero Section
     const countTag = document.querySelector('.hero-pill');
-    if (countTag) countTag.textContent = `${this.studioCountLabel} · Windows`;
+    if (countTag) countTag.textContent = `${this.studioCountLabel} · ${this.lang === 'th' ? 'ข้ามแพลตฟอร์ม' : 'Multi-Platform'}`;
 
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle) heroTitle.textContent = this.t.heroTitle;
