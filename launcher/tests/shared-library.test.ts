@@ -291,7 +291,7 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     const resetSearch = doc.getElementById('apps-search') as HTMLInputElement;
     resetSearch.value = '';
     resetSearch.dispatchEvent({ type: 'input' } as unknown as Event);
-    const photoPill = Array.from(doc.querySelectorAll('.filter-pill')).find((el: any) => el.getAttribute('data-filter') === 'photo') as HTMLButtonElement;
+    const photoPill = Array.from(doc.querySelectorAll('[data-lib-cat]')).find((el: any) => el.getAttribute('data-lib-cat') === 'photo') as HTMLButtonElement;
     photoPill.click();
     const photoCards = Array.from(doc.getElementById('web-shared-catalog-grid')!.querySelectorAll('.shared-product-card')) as Element[];
     expect(photoCards.length).toBeGreaterThan(0);

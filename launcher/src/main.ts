@@ -4599,22 +4599,6 @@ console.log(initializeStudio(pdfStudio));`,
         </div>
         ` : ''}
 
-        <!-- Trust Badges -->
-        <div class="auth-trust-badges" style="margin-top: 16px;">
-          <div class="trust-badge-pill">
-            <span class="trust-badge-icon">🔒</span>
-            <span>${isTh ? 'ประมวลผลใน RAM เครื่อง 100% (ไม่มีการอัปโหลดไฟล์)' : '100% In-Device RAM (Zero Cloud Storage)'}</span>
-          </div>
-          <div class="trust-badge-pill">
-            <span class="trust-badge-icon">🛡️</span>
-            <span>${isTh ? 'ความปลอดภัยระดับองค์กร Enterprise Supabase' : 'Enterprise Supabase Auth Security'}</span>
-          </div>
-          <div class="trust-badge-pill">
-            <span class="trust-badge-icon">⚡</span>
-            <span>${isTh ? 'รองรับ Offline Grace 30 วัน ใช้งานได้แม้ไม่มีเน็ต' : '30-Day Offline Grace Mode Supported'}</span>
-          </div>
-        </div>
-
         ${this.renderAuthPrivacyNotice()}
       </form>
     `;
@@ -5881,17 +5865,8 @@ console.log(initializeStudio(pdfStudio));`,
   }
 
   private renderFilterBar(): string {
-    const filters: Array<{ key: AppCategory | 'all'; label: string }> = [
-      { key: 'all', label: this.t.filterAll },
-      { key: 'document', label: this.t.filterDocument },
-      { key: 'photo', label: this.t.filterPhoto },
-      { key: 'utility', label: this.t.filterUtility },
-      { key: 'vector', label: this.t.filterVector },
-      { key: 'video', label: this.t.filterVideo },
-      { key: 'audio', label: this.t.filterAudio },
-    ];
     return `
-    <section class="portal-filter-bar" aria-label="Search and filter applications">
+    <section class="portal-filter-bar" aria-label="Search applications">
       <div class="portal-filter-inner">
         <div class="filter-search-wrap">
           <svg class="filter-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -5905,16 +5880,6 @@ console.log(initializeStudio(pdfStudio));`,
             autocomplete="off"
             spellcheck="false"
           />
-        </div>
-        <div class="filter-pills" role="tablist" aria-label="Category filters">
-          ${filters.map(f => `
-            <button
-              class="filter-pill ${this.activeFilter === f.key ? 'active' : ''}"
-              data-filter="${f.key}"
-              role="tab"
-              aria-selected="${this.activeFilter === f.key}"
-            >${f.label}</button>
-          `).join('')}
         </div>
       </div>
     </section>`;
@@ -5930,30 +5895,12 @@ console.log(initializeStudio(pdfStudio));`,
     return `
     <section class="portal-apps-section" id="apps-grid" aria-labelledby="apps-title">
       <div class="portal-section-inner">
-        <!-- 1. Flagship 3-Studio Interactive Spotlight Stream (meDocs, meIDE, Coming Soon) -->
-        <div class="spotlight-section-header" id="flagship-spotlight">
-          <div class="spotlight-section-heading">
-            <span class="section-eyebrow">${isTh ? 'โปรแกรมเรือธงพร้อมใช้งาน · พรีวิวหน้าต่างทำงานจริง' : 'FLAGSHIP WORKSTATIONS · INTERACTIVE COCKPIT PREVIEW'}</span>
-            <h2 class="spotlight-section-title">${isTh ? 'สตูดิโอหลักที่เปิดใช้งานวันนี้ และแผนพัฒนารุ่นถัดไป' : 'Active Production Workstations & Upcoming Lab'}</h2>
-            <p class="spotlight-section-subtitle">${isTh ? 'เริ่มใช้งาน meDocs และ meIDE หรือสำรวจสตูดิโอที่เปิดให้ใช้และรุ่นทดลองในคลังด้านล่าง' : 'Start with meDocs and meIDE, or explore released and preview studios in the library below.'}</p>
-          </div>
-          <div class="studio-nav-wrapper">
-            <nav class="studio-nav-bar" role="tablist" aria-label="Featured Studios Quick Switcher">
-              ${spotlightItems.map(app => this.renderStudioNavPill(app, app.id === activeSpotlight.id)).join('')}
-            </nav>
-          </div>
-        </div>
-
-        <div class="studios-spotlight-stream" id="studios-spotlight-stream">
-          ${spotlightItems.map(app => this.renderStudioSpotlight(app)).join('')}
-        </div>
-
-        <!-- 2. Shared Product Library -->
+        <!-- 1. Unified Multi-Platform Product & App/Game Library -->
         <div class="showcase-header showcase-library-header">
           <div class="showcase-header-left">
-            <div class="section-eyebrow" aria-hidden="true">${this.studioProducts.length} SHARED PRODUCTS · WEB &amp; WINDOWS</div>
-            <h2 class="section-title" id="apps-title">${isTh ? 'คลังผลิตภัณฑ์ meApps &amp; meApps' : 'meApps &amp; meApps Shared Product Library'}</h2>
-            <p class="section-subtitle">${isTh ? 'ค้นหา กรองตามหมวด แพลตฟอร์ม และสถานะ สำรวจโปรแกรม แชร์ลิงก์ /apps/<id>/ หรือดาวน์โหลดรุ่น Windows ได้โดยไม่ต้องล็อกอิน' : 'Search and filter by category, platform, and status. Explore studios, share /apps/<id>/ links, or download for Windows without signing in.'}</p>
+            <div class="section-eyebrow" aria-hidden="true">${this.studioProducts.length} PRODUCTS · MULTI-PLATFORM</div>
+            <h2 class="section-title" id="apps-title">${isTh ? 'คลังสตูดิโอและแอป meApps' : 'meApps Studios &amp; App Library'}</h2>
+            <p class="section-subtitle">${isTh ? 'ค้นหาและกรองได้ทั้ง meApps Studios และ App &amp; Game Library รองรับ Windows, macOS, Linux, Web PWA, iOS (.ipa) และ Android โดยไม่ต้องล็อกอิน' : 'Explore meApps Studios and the App &amp; Game Library across Windows, macOS, Linux, Web PWA, iOS (.ipa), and Android — no sign-in required.'}</p>
           </div>
           <div class="showcase-header-pill" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="shared-btn-secondary" data-open-homescreen-guide="true">
@@ -5984,6 +5931,24 @@ console.log(initializeStudio(pdfStudio));`,
           <div class="shared-products-grid" id="web-shared-catalog-grid">
             ${this.renderSharedCatalogCards(false)}
           </div>
+        </div>
+
+        <!-- 2. Flagship 3-Studio Interactive Spotlight Stream (meDocs, meIDE, Coming Soon) -->
+        <div class="spotlight-section-header" id="flagship-spotlight" style="margin-top: 56px;">
+          <div class="spotlight-section-heading">
+            <span class="section-eyebrow">${isTh ? 'โปรแกรมเรือธงพร้อมใช้งาน · พรีวิวหน้าต่างทำงานจริง' : 'FLAGSHIP WORKSTATIONS · INTERACTIVE COCKPIT PREVIEW'}</span>
+            <h2 class="spotlight-section-title">${isTh ? 'สตูดิโอหลักที่เปิดใช้งานวันนี้ และแผนพัฒนารุ่นถัดไป' : 'Active Production Workstations & Upcoming Lab'}</h2>
+            <p class="spotlight-section-subtitle">${isTh ? 'พรีวิวหน้าต่างทำงานจริงของ meDocs และ meIDE รวมถึงสตูดิโอรุ่นถัดไป' : 'Interactive workstation previews for meDocs, meIDE, and upcoming labs.'}</p>
+          </div>
+          <div class="studio-nav-wrapper">
+            <nav class="studio-nav-bar" role="tablist" aria-label="Featured Studios Quick Switcher">
+              ${spotlightItems.map(app => this.renderStudioNavPill(app, app.id === activeSpotlight.id)).join('')}
+            </nav>
+          </div>
+        </div>
+
+        <div class="studios-spotlight-stream" id="studios-spotlight-stream">
+          ${spotlightItems.map(app => this.renderStudioSpotlight(app)).join('')}
         </div>
 
         <!-- 3. All Studios Ecosystem Overview Grid -->
@@ -6484,7 +6449,7 @@ console.log(initializeStudio(pdfStudio));`,
 
   private renderSpecs(): string {
     const specs = [
-      { icon: '🖥', label: { en: 'Platform', th: 'แพลตฟอร์ม' }, value: 'Windows 10 / 11 — 64-bit' },
+      { icon: '🖥', label: { en: 'Platform', th: 'แพลตฟอร์ม' }, value: 'Windows · macOS · Linux · Web PWA · iOS & Android' },
       { icon: '⚙️', label: { en: 'Runtime', th: 'Runtime' }, value: 'Tauri v2 (Rust) + WebView2' },
       { icon: '🎮', label: { en: 'GPU', th: 'GPU' }, value: 'Hardware-Accelerated Rendering' },
       { icon: '📦', label: { en: 'Installer Size', th: 'ขนาดตัวติดตั้ง' }, value: '14.8 MB (NSIS Installer)' },
@@ -6764,7 +6729,8 @@ console.log(initializeStudio(pdfStudio));`,
 
     document.querySelectorAll<HTMLButtonElement>('[data-lib-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.activeFilter = (btn.dataset.libCat as CatalogCategory | 'all') || 'all';
+        const val = btn.dataset?.libCat ?? btn.getAttribute('data-lib-cat');
+        this.activeFilter = (val as CatalogCategory | 'all') || 'all';
         this.render();
         this.attachListeners();
       });
@@ -6772,7 +6738,8 @@ console.log(initializeStudio(pdfStudio));`,
 
     document.querySelectorAll<HTMLButtonElement>('[data-lib-platform]').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.activePlatformFilter = (btn.dataset.libPlatform as CatalogPlatform | 'all') || 'all';
+        const val = btn.dataset?.libPlatform ?? btn.getAttribute('data-lib-platform');
+        this.activePlatformFilter = (val as CatalogPlatform | 'all') || 'all';
         this.render();
         this.attachListeners();
       });
@@ -6780,7 +6747,8 @@ console.log(initializeStudio(pdfStudio));`,
 
     document.querySelectorAll<HTMLButtonElement>('[data-lib-status]').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.activeStatusFilter = (btn.dataset.libStatus as CatalogStatus | 'all') || 'all';
+        const val = btn.dataset?.libStatus ?? btn.getAttribute('data-lib-status');
+        this.activeStatusFilter = (val as CatalogStatus | 'all') || 'all';
         this.render();
         this.attachListeners();
       });

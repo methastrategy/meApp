@@ -1006,9 +1006,8 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       // 5. Verify no Demo Bypass button exists
       expect(doc.getElementById('modal-btn-auth-demo')).toBeNull();
 
-      // 6. Trust Badges exist
-      const trustPills = doc.querySelectorAll('.trust-badge-pill');
-      expect(trustPills.length).toBeGreaterThanOrEqual(2);
+      // 6. Trust Badges removed for clean fixed-height modal
+      expect(doc.querySelectorAll('.trust-badge-pill').length).toBe(0);
     });
 
     it('Step 2: Desktop Google Login establishes authenticated session cleanly', async () => {
