@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildCatalogFiles, validateCatalogRegistry } from '../scripts/build-catalog.js';
 import { setupMockDom } from '../packages/studio-shell/tests/mock-dom';
 import { MeCraftsPortal } from '../src/main';
+import { formatLauncherVersion } from '../src/launcher-updater';
 import { parseMeDocCatalog } from '../src/medoc-package';
 import {
   CATALOG_V2_CACHE_KEY,
@@ -312,7 +313,12 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     const cards = () => Array.from(desktopDom.doc.getElementById('ws-shared-catalog-grid')!.querySelectorAll('.shared-product-card')) as Element[];
     const tab = (id: string) => desktopDom.doc.querySelector(`[data-lib-tab="${id}"]`) as HTMLButtonElement;
     const cardIds = () => cards().map(card => card.getAttribute('data-product-id'));
-    expect(desktopDom.doc.querySelector('.ws-titlebar-text')?.textContent).toBe(`meApps (${launcherPackage.version.split('.').slice(0, 2).join('.')})`);
+    expect(desktopDom.doc.querySelector('.ws-titlebar-text')?.textContent).toBe(`meApps (${formatLauncherVersion(launcherPackage.version)})`);
+    expect(desktopDom.doc.querySelector('.ws-sidebar-version')?.textContent).toContain(`v${formatLauncherVersion(launcherPackage.version)}`);
+    const legacyHiddenGrid = desktopDom.doc.getElementById('ws-library-grid');
+    expect(legacyHiddenGrid?.hasAttribute('hidden')).toBe(true);
+    expect(legacyHiddenGrid?.classList.contains('ws-legacy-compat-hidden')).toBe(true);
+    expect(legacyHiddenGrid?.getAttribute('style')).toBeNull();
     expect(desktopDom.doc.body.innerHTML).not.toContain('OFFICIAL SUITE');
     expect(desktopDom.doc.body.innerHTML).toMatch(/id="ws-file-input"[^>]*\bhidden/);
     expect(cardIds()).not.toContain('mecraft');

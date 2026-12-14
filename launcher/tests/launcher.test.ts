@@ -49,8 +49,10 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
 
   it('shows the short Launcher release version while comparing full semantic versions', () => {
     expect(formatLauncherVersion('1.14.0')).toBe('1.14');
+    expect(formatLauncherVersion('1.15.1')).toBe('1.15.1');
     expect(formatLauncherVersion('1.0.13')).toBe('1.0.13');
     expect(compareSemver('1.14.0', '1.0.13')).toBeGreaterThan(0);
+    expect(compareSemver('1.15.1', '1.15.0')).toBeGreaterThan(0);
   });
 
   it('loads default apps catalog with proper branding and categories', () => {

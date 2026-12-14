@@ -3044,21 +3044,22 @@ console.log(initializeStudio(pdfStudio));`,
   }
 
   private renderTitlebar(): string {
+    const displayVersion = formatLauncherVersion(launcherVersion) || launcherVersion;
     return `
     <header class="ws-titlebar" data-tauri-drag-region>
       <div class="ws-titlebar-left" data-tauri-drag-region>
         <img src="./branding/mecraft-suite.png" class="ws-titlebar-icon" alt="" onerror="this.style.display='none'" />
-        <span class="ws-titlebar-text" data-tauri-drag-region>meApps (${launcherVersion.split('.').slice(0, 2).join('.')})</span>
+        <span class="ws-titlebar-text" data-tauri-drag-region>meApps (${escapeHtml(displayVersion)})</span>
       </div>
       <div class="ws-titlebar-controls">
         <button type="button" class="ws-win-btn" id="ws-win-min" aria-label="Minimize" title="Minimize">
-          <svg width="10" height="10" viewBox="0 0 10 10"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.2"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.2"/></svg>
         </button>
         <button type="button" class="ws-win-btn" id="ws-win-max" aria-label="Maximize" title="Maximize">
-          <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
         </button>
         <button type="button" class="ws-win-btn ws-win-close" id="ws-win-close" aria-label="Close" title="Close">
-          <svg width="10" height="10" viewBox="0 0 10 10"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5" stroke="currentColor" stroke-width="1.2"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5" stroke="currentColor" stroke-width="1.2"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5" stroke="currentColor" stroke-width="1.2"/></svg>
         </button>
       </div>
     </header>`;
@@ -3066,9 +3067,18 @@ console.log(initializeStudio(pdfStudio));`,
 
   private renderSidebar(): string {
     const isTh = this.lang === 'th';
+    const displayVersion = formatLauncherVersion(launcherVersion) || launcherVersion;
     const navItems = [
-      { id: 'studios', label: isTh ? 'คลังโปรแกรม' : 'Library' },
-      { id: 'vault', label: isTh ? 'การตั้งค่า' : 'Settings' },
+      {
+        id: 'studios',
+        label: isTh ? 'คลังโปรแกรม' : 'Library',
+        icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      },
+      {
+        id: 'vault',
+        label: isTh ? 'การตั้งค่า' : 'Settings',
+        icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      },
     ];
 
     return `
@@ -3082,12 +3092,12 @@ console.log(initializeStudio(pdfStudio));`,
               <span class="ws-user-email">${escapeHtml(this.currentSession.user.fullName || this.currentSession.user.email)}</span>
             </button>
             <button type="button" class="ws-signout-btn" id="ws-btn-signout" title="${this.t.signOutBtn}" aria-label="Sign Out">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             </button>
           </div>
         ` : `
           <button type="button" class="ws-signin-btn" id="ws-btn-auth">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
               <circle cx="12" cy="7" r="4"/>
             </svg>
@@ -3098,6 +3108,7 @@ console.log(initializeStudio(pdfStudio));`,
 
       <!-- Middle Zone: Primary Navigation -->
       <nav class="ws-sidebar-nav" aria-label="${isTh ? 'เมนูหลัก' : 'Main navigation'}">
+        <span class="ws-nav-section-label">${isTh ? 'พื้นที่ทำงาน' : 'WORKSPACE'}</span>
         ${navItems.map(item => `
           <button
             type="button"
@@ -3106,6 +3117,7 @@ console.log(initializeStudio(pdfStudio));`,
             ${this.desktopView === item.id ? 'aria-current="page"' : ''}
             aria-label="${item.label}"
           >
+            <span class="ws-nav-icon" aria-hidden="true">${item.icon}</span>
             <span class="ws-nav-title">${item.label}</span>
           </button>
         `).join('')}
@@ -3115,14 +3127,21 @@ console.log(initializeStudio(pdfStudio));`,
       <div class="ws-sidebar-footer">
         ${this.updateInfo?.hasUpdate ? `
           <button type="button" class="ws-update-banner" id="ws-btn-update" aria-label="Update Available">
-            <span class="ws-pulse-dot"></span>
-            <span>🚀 ${isTh ? `อัปเดต v${escapeHtml(formatLauncherVersion(this.updateInfo.latestVersion))}` : `Update v${escapeHtml(formatLauncherVersion(this.updateInfo.latestVersion))}`}</span>
+            <span class="ws-pulse-dot" aria-hidden="true"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+            <span>${isTh ? `อัปเดต v${escapeHtml(formatLauncherVersion(this.updateInfo.latestVersion))}` : `Update v${escapeHtml(formatLauncherVersion(this.updateInfo.latestVersion))}`}</span>
           </button>
         ` : ''}
 
         <button type="button" class="ws-lang-btn" id="ws-btn-lang" aria-label="Toggle language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span>${this.lang === 'en' ? 'ภาษาไทย' : 'English'}</span>
         </button>
+
+        <div class="ws-sidebar-version" aria-label="${isTh ? 'เวอร์ชันปัจจุบัน' : 'Current version'}">
+          <span>meApps</span>
+          <code>v${escapeHtml(displayVersion)}</code>
+        </div>
       </div>
     </aside>`;
   }
@@ -3465,31 +3484,44 @@ console.log(initializeStudio(pdfStudio));`,
 
   private renderStudiosCatalogView(): string {
     const isTh = this.lang === 'th';
+    const allCount = this.studioProducts.length;
+    const installedCount = this.getDesktopLibraryProducts('installed').length;
+    const availableCount = this.getDesktopLibraryProducts('available').length;
+    const upcomingCount = this.getDesktopLibraryProducts('upcoming').length;
+    const libraryCount = this.getDesktopLibraryProducts('library').length;
 
     return `
     <div class="ws-view ws-view-studios">
       <header class="ws-view-header">
-        <h1 class="ws-view-title">${isTh ? 'คลังโปรแกรม' : 'Library'}</h1>
-        <p class="ws-view-subtitle">${isTh ? 'จัดการโปรแกรมบนเครื่องและสำรวจสตูดิโอสร้างสรรค์ในเครือ meApps' : 'Manage your installed apps and explore creative studios.'}</p>
-        <p class="ws-view-subtitle" id="ws-launcher-update-status" role="status">${escapeHtml(this.launcherUpdateMessage())}</p>
+        <div class="ws-view-header-copy">
+          <h1 class="ws-view-title">${isTh ? 'คลังโปรแกรม' : 'Library'}</h1>
+          <p class="ws-view-subtitle">${isTh ? 'จัดการโปรแกรมบนเครื่องและสำรวจสตูดิโอสร้างสรรค์ในเครือ meApps' : 'Manage your installed apps and explore creative studios.'}</p>
+        </div>
+        <p class="ws-view-subtitle ws-update-status-pill" id="ws-launcher-update-status" role="status">${escapeHtml(this.launcherUpdateMessage())}</p>
       </header>
-      ${this.renderMeDocLibraryCard()}
-      <div class="ws-action-strip">
-        <div class="ws-universal-drop-hub ws-drop-compact" id="ws-universal-dropzone">
-          <div class="ws-drop-info">
-            <div>
-              <h4>${isTh ? 'เปิดไฟล์จากเครื่อง' : 'Open a local file'}</h4>
-              <p>${isTh ? 'เลือกไฟล์หรือลากไฟล์มาวางที่นี่เพื่อเริ่มทำงาน' : 'Choose a file or drop it here to start.'}</p>
+
+      <div class="ws-command-row">
+        ${this.renderMeDocLibraryCard()}
+        <div class="ws-action-strip">
+          <div class="ws-universal-drop-hub ws-drop-compact" id="ws-universal-dropzone">
+            <div class="ws-drop-info">
+              <span class="ws-drop-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <div>
+                <h4>${isTh ? 'เปิดไฟล์จากเครื่อง' : 'Open a local file'}</h4>
+                <p>${isTh ? 'เลือกไฟล์หรือลากไฟล์มาวางที่นี่เพื่อเริ่มทำงาน' : 'Choose a file or drop it here to start.'}</p>
+              </div>
             </div>
+            <button type="button" class="ws-btn-subtle" id="ws-btn-browse">
+              <span>${isTh ? 'เลือกไฟล์…' : 'Browse…'}</span>
+            </button>
+            <input type="file" id="ws-file-input" hidden="" multiple />
           </div>
-          <button type="button" class="ws-btn-subtle" id="ws-btn-browse">
-            <span>${isTh ? 'เลือกไฟล์…' : 'Browse…'}</span>
-          </button>
-          <input type="file" id="ws-file-input" hidden="" multiple />
         </div>
       </div>
 
-      <section class="ws-library-section" aria-labelledby="ws-library-title">
+      <section class="ws-library-section" aria-label="${isTh ? 'รายการโปรแกรมในคลัง' : 'Library catalog'}">
         <div class="ws-library-nav-bar">
           <div class="ws-library-tabs" role="tablist" aria-label="${isTh ? 'ตัวกรองคลังโปรแกรม' : 'Library Filters'}">
             <button
@@ -3499,7 +3531,7 @@ console.log(initializeStudio(pdfStudio));`,
               role="tab"
               aria-selected="${this.libraryTab === 'all'}"
             >
-              <span>${isTh ? 'ทั้งหมด' : 'All'} (${this.studioProducts.length})</span>
+              <span>${isTh ? 'ทั้งหมด' : 'All'} <span class="ws-tab-count">(${allCount})</span></span>
             </button>
             <button
               type="button"
@@ -3508,7 +3540,8 @@ console.log(initializeStudio(pdfStudio));`,
               role="tab"
               aria-selected="${this.libraryTab === 'installed'}"
             >
-              <span>✓ ${isTh ? 'ติดตั้งแล้ว' : 'Installed'} (${this.getDesktopLibraryProducts('installed').length})</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>${isTh ? 'ติดตั้งแล้ว' : 'Installed'} <span class="ws-tab-count">(${installedCount})</span></span>
             </button>
             <button
               type="button"
@@ -3517,7 +3550,8 @@ console.log(initializeStudio(pdfStudio));`,
               role="tab"
               aria-selected="${this.libraryTab === 'available'}"
             >
-              <span>⚡ ${isTh ? 'พร้อมใช้งาน' : 'Available'} (${this.getDesktopLibraryProducts('available').length})</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>${isTh ? 'พร้อมใช้งาน' : 'Available'} <span class="ws-tab-count">(${availableCount})</span></span>
             </button>
             <button
               type="button"
@@ -3526,7 +3560,8 @@ console.log(initializeStudio(pdfStudio));`,
               role="tab"
               aria-selected="${this.libraryTab === 'upcoming'}"
             >
-              <span>🔒 ${isTh ? 'กำลังพัฒนา' : 'Upcoming'} (${this.getDesktopLibraryProducts('upcoming').length})</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>${isTh ? 'กำลังพัฒนา' : 'Upcoming'} <span class="ws-tab-count">(${upcomingCount})</span></span>
             </button>
             <button
               type="button"
@@ -3535,12 +3570,13 @@ console.log(initializeStudio(pdfStudio));`,
               role="tab"
               aria-selected="${this.libraryTab === 'library'}"
             >
-              <span>📦 ${isTh ? 'คลังแอปและเกม' : 'App & Game Library'} (${this.getDesktopLibraryProducts('library').length})</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>${isTh ? 'คลังแอปและเกม' : 'App & Game Library'} <span class="ws-tab-count">(${libraryCount})</span></span>
             </button>
           </div>
 
           <div class="ws-search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input
               type="search"
               id="ws-studios-search-input"
@@ -3557,8 +3593,8 @@ console.log(initializeStudio(pdfStudio));`,
         </div>
       </section>
 
-      <!-- Invisible DOM element preserved for unit test suite compatibility -->
-      <div class="ws-studios-full-grid" id="ws-library-grid" style="display:none;" aria-hidden="true">${this.renderUpcomingStudios()}</div>
+      <!-- Hidden DOM element preserved for unit test suite compatibility (hidden via CSS class + hidden attr to remain CSP-safe) -->
+      <div class="ws-studios-full-grid ws-legacy-compat-hidden" id="ws-library-grid" hidden aria-hidden="true">${this.renderUpcomingStudios()}</div>
     </div>`;
   }
 
@@ -3952,33 +3988,36 @@ console.log(initializeStudio(pdfStudio));`,
       <div class="auth-gate-card auth-modal-card update-modal-card">
         <button type="button" class="auth-modal-close" id="btn-close-update-modal" aria-label="Close dialog">✕</button>
         <div class="auth-brand">
-          <div class="update-icon-emblem" aria-hidden="true" style="width: 58px; height: 58px; font-size: 26px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #3b82f6, #10b981); border-radius: 50%; color: #fff; box-shadow: 0 0 24px rgba(59, 130, 246, 0.4);">
-            🚀
+          <div class="update-icon-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
           </div>
           <h2 class="auth-title" id="modal-update-title">${this.lang === 'th' ? 'ตรวจพบการอัปเดตใหม่ (Software Update)' : 'Software Update Available'}</h2>
           <p class="auth-subtitle">${this.lang === 'th' ? 'meApps Workstation มีเวอร์ชันใหม่พร้อมใช้งาน' : 'A newer version of meApps Workstation is available.'}</p>
         </div>
 
         <!-- Version Comparison Card -->
-        <div class="update-version-card" style="display: flex; align-items: center; justify-content: space-around; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 14px 18px; margin: 18px 0;">
-          <div class="version-badge-col" style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-            <span class="version-label" style="font-size: 11px; color: #94a3b8;">${this.lang === 'th' ? 'เวอร์ชันที่ใช้อยู่' : 'Installed Version'}</span>
-            <span class="version-val current" style="font-size: 16px; font-weight: 700; color: #cbd5e1; font-family: 'JetBrains Mono', monospace;">v${escapeHtml(formatLauncherVersion(currentVersion))}</span>
+        <div class="update-version-card">
+          <div class="version-badge-col">
+            <span class="version-label">${this.lang === 'th' ? 'เวอร์ชันที่ใช้อยู่' : 'Installed Version'}</span>
+            <span class="version-val current">v${escapeHtml(formatLauncherVersion(currentVersion))}</span>
           </div>
-          <div class="version-arrow" style="font-size: 18px; color: #60a5fa;" aria-hidden="true">➔</div>
-          <div class="version-badge-col" style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
-            <span class="version-label" style="font-size: 11px; color: #60a5fa;">${this.lang === 'th' ? 'เวอร์ชันใหม่ล่าสุด' : 'Latest Release'}</span>
-            <span class="version-val latest" style="font-size: 16px; font-weight: 700; color: #38bdf8; font-family: 'JetBrains Mono', monospace;">v${escapeHtml(formatLauncherVersion(latestVersion))}</span>
-            <span class="version-tag-new" style="font-size: 9px; font-weight: 800; background: #0284c7; color: #fff; padding: 1px 6px; border-radius: 4px;">NEW RELEASE</span>
+          <div class="version-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="version-badge-col">
+            <span class="version-label is-latest">${this.lang === 'th' ? 'เวอร์ชันใหม่ล่าสุด' : 'Latest Release'}</span>
+            <span class="version-val latest">v${escapeHtml(formatLauncherVersion(latestVersion))}</span>
+            <span class="version-tag-new">NEW RELEASE</span>
           </div>
         </div>
 
-        <div class="update-actions-row" style="display: flex; gap: 10px;">
-          <button type="button" class="btn-auth-submit" id="btn-update-later" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); color: #94a3b8; flex: 1;">
+        <div class="update-actions-row">
+          <button type="button" class="btn-auth-submit ws-update-later-btn" id="btn-update-later">
             ${this.lang === 'th' ? 'ไว้ภายหลัง (Later)' : 'Later'}
           </button>
-          <a href="${LAUNCHER_DOWNLOAD_PAGE}" class="btn-auth-submit" id="btn-update-now" style="background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; flex: 2; font-weight: 600;">
-            <span>↓ ${this.lang === 'th' ? 'เปิดหน้าดาวน์โหลดเพื่อติดตั้งเอง' : 'Open Downloads to Install Manually'}</span>
+          <a href="${LAUNCHER_DOWNLOAD_PAGE}" class="btn-auth-submit ws-update-now-btn" id="btn-update-now">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>${this.lang === 'th' ? 'เปิดหน้าดาวน์โหลดเพื่อติดตั้งเอง' : 'Open Downloads to Install Manually'}</span>
           </a>
         </div>
       </div>

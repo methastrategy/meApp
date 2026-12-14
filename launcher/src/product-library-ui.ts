@@ -299,7 +299,8 @@ export function renderCatalogProductCard(
         <img src="${esc(imgSrc)}" alt="${esc(product.name)}" loading="lazy" onerror="this.style.display='none'" class="${shouldBlur ? 'is-blurred' : ''}" />
         ${shouldBlur ? `
           <div class="shared-blur-lock-overlay" aria-hidden="true">
-            <span>🔒 ${th ? (product.status === 'in-dev' ? 'กำลังพัฒนา' : 'เร็วๆ นี้') : (product.status === 'in-dev' ? 'In Development' : 'Coming Soon')}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>${th ? (product.status === 'in-dev' ? 'กำลังพัฒนา' : 'เร็วๆ นี้') : (product.status === 'in-dev' ? 'In Development' : 'Coming Soon')}</span>
           </div>
         ` : ''}
         <span class="shared-status-badge is-${product.status}">${esc(statusLabel(product.status, opts.lang))}</span>
@@ -339,16 +340,20 @@ export function renderCatalogProductCard(
             </button>
             ${product.channels.some(c => c.type === 'ios-ipa' || c.type === 'ios-ota') ? `
               <button type="button" class="shared-btn-primary" data-open-ios-sheet="${esc(product.id)}">
-                📲 ${th ? 'iOS / QR' : 'iOS / QR'}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>${th ? 'iOS / QR' : 'iOS / QR'}</span>
               </button>
             ` : product.channels[0]?.url ? `
               <a href="${esc(product.channels[0].url)}" class="shared-btn-primary" target="_blank" rel="noopener noreferrer">
-                ${th ? 'ดาวน์โหลด' : 'Download'}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>${th ? 'ดาวน์โหลด' : 'Download'}</span>
               </a>
             ` : ''}
           ` : !isCoreApp ? `
             <span class="shared-showcase-pill">
-              ${shouldBlur ? (th ? '🔒 กำลังพัฒนา' : '🔒 In Development') : (th ? '📷 ภาพตัวอย่างโปรแกรม' : '📷 Studio Preview')}
+              ${shouldBlur
+                ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>${th ? 'กำลังพัฒนา' : 'In Development'}</span>`
+                : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>${th ? 'ภาพตัวอย่างโปรแกรม' : 'Studio Preview'}</span>`}
             </span>
           ` : `
             <button type="button" class="shared-btn-secondary" data-open-product-detail="${esc(product.id)}">
