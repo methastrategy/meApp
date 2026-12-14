@@ -809,67 +809,70 @@
     },
     {
       "section": "studio",
-      "id": "medesign",
-      "name": "meDesign Studio",
+      "id": "meinter",
+      "name": "meInter Studio",
       "category": "vector",
       "categoryLabel": {
         "en": "Vector & CAD",
         "th": "เวกเตอร์และ CAD"
       },
       "tagline": {
-        "en": "Desktop Publishing, Editorial Layout & Print Pre-flight",
-        "th": "ออกแบบ UI/UX Prototyping, ระบบ Design System และจัดวางหน้ากระดาษสิ่งพิมพ์"
+        "en": "UI/UX Prototyping, Auto-Layout & Design Systems Studio",
+        "th": "สตูดิโอออกแบบ UI/UX Prototyping, Auto-Layout และระบบ Design Systems"
       },
       "description": {
-        "en": "Grid-based page layout for magazines, multi-page posters, brochures, and CMYK print PDF export.",
-        "th": "จัดวางหน้าบนกริดสำหรับนิตยสาร, โปสเตอร์หลายหน้า, โบรชัวร์ และส่งออก PDF สี CMYK"
+        "en": "High-performance Rust + wgpu infinite canvas for UI/UX prototyping, Taffy Flexbox Auto-Layout, live Design Tokens, native Thai-Latin typography, and SVG/PNG/HTML+CSS/Tailwind export.",
+        "th": "แคนวาสไร้ขีดจำกัดความเร็วสูงด้วย Rust + wgpu สำหรับออกแบบ UI/UX, Auto-Layout, Design Tokens แบบเรียลไทม์, รองรับภาษาไทย-อังกฤษสมบูรณ์ และส่งออก SVG/PNG/HTML+CSS/Tailwind"
       },
-      "status": "preview",
+      "status": "active",
       "version": "1.0.0",
       "icon": "design",
       "image": "/branding/medesign-wide.webp",
-      "accentColor": "#f97316",
-      "glowColor": "rgba(249,115,22,0.3)",
+      "accentColor": "#d6aa62",
+      "glowColor": "rgba(214,170,98,0.3)",
       "keywords": [
-        "layout",
-        "indesign",
-        "publish",
-        "magazine",
-        "print",
-        "cmyk",
-        "brochure",
-        "grid"
+        "meinter",
+        "ui",
+        "ux",
+        "prototype",
+        "figma",
+        "design-system",
+        "tokens",
+        "auto-layout",
+        "tailwind",
+        "svg"
       ],
       "specs": {
         "en": [
-          "12-Column Modular Editorial Grid Engine",
-          "CMYK FOGRA39 & Swatch Color Profiles",
-          "Master Pages & Linked Flow Text Frames",
-          "Print Bleed, Margins & Slug Management",
-          "Standards-Compliant PDF/X-1a Publishing"
+          "Rust + wgpu 2D SDF Infinite Canvas (WebGPU & WebGL2)",
+          "Taffy Flexbox Auto-Layout Engine with Live Tokens",
+          "Hybrid Thai-Latin Typography (IBM Plex Sans Thai + Plus Jakarta Sans)",
+          "Local .meinter Storage via Tauri FS & File System Access API",
+          "One-Click SVG, PNG, HTML+CSS & Tailwind Export"
         ],
         "th": [
-          "จัดเลย์เอาต์สิ่งพิมพ์บน Modular Grid 12 คอลัมน์",
-          "โปรไฟล์สีมาตรฐานงานพิมพ์ CMYK FOGRA39",
-          "ระบบ Master Pages และเฟรมข้อความเชื่อมต่อกัน",
-          "คุมระยะตัดตก Bleed และขอบกระดาษพิมพ์",
-          "ส่งออกไฟล์งานพิมพ์มาตรฐานสากล PDF/X-1a"
+          "แคนวาสไร้ขีดจำกัด Rust + wgpu 2D SDF (รองรับ WebGPU และ WebGL2)",
+          "ระบบจัดวาง Taffy Flexbox Auto-Layout พร้อม Design Tokens แบบเรียลไทม์",
+          "ระบบตัวอักษรไทย-อังกฤษสมบูรณ์ (IBM Plex Sans Thai + Plus Jakarta Sans)",
+          "บันทึกและเปิดไฟล์ .meinter ในเครื่องผ่าน Tauri FS และ Web File System API",
+          "ส่งออกโค้ดและไฟล์ภาพได้ทันที: SVG, PNG, HTML+CSS และ Tailwind"
         ]
       },
       "supportedFormats": [
-        "INDD",
-        "IDML",
-        "PDF/X",
-        "EPS",
-        "SVG"
+        ".meinter",
+        "SVG",
+        "PNG",
+        "HTML",
+        "CSS",
+        "Tailwind"
       ],
       "channels": [
         {
           "platform": "web",
           "type": "web-app",
-          "stability": "preview",
+          "stability": "stable",
           "version": "1.0.0",
-          "url": "https://meapps.vercel.app/medesign/"
+          "url": "https://meapps.vercel.app/meinter/"
         }
       ]
     },
