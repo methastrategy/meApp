@@ -290,6 +290,10 @@ export function renderCatalogProductCard(
   const meIdeWeb = product.id === 'meide' && isReady
     ? product.channels.find(channel => channel.type === 'web-app' && channel.stability === 'stable')
     : undefined;
+  const webAppChannel = isReady
+    ? (product.channels.find(channel => channel.type === 'web-app' && channel.stability === 'stable')
+      ?? product.channels.find(channel => channel.type === 'web-app'))
+    : undefined;
   const shouldBlur = !isReady;
   const imgSrc = product.image || '/branding/mecraft-suite-wide.webp';
 
@@ -322,7 +326,7 @@ export function renderCatalogProductCard(
           ${platforms.length > 0
             ? platforms.map(p => `<span class="shared-platform-chip">${esc(platformLabel(p, opts.lang))}</span>`).join('')
             : `<span class="shared-platform-chip is-muted">${th ? 'ยังไม่มีช่องทางเผยแพร่' : 'No release channels yet'}</span>`}
-          ${product.channels.some(c => c.type === 'web-app') ? `<span class="shared-pwa-chip">${th ? 'เพิ่มไปยังหน้าจอโฮม' : 'Add to Home Screen'}</span>` : ''}
+          ${!opts.isDesktop && product.channels.some(c => c.type === 'web-app') ? `<span class="shared-pwa-chip">${th ? 'เพิ่มไปยังหน้าจอโฮม' : 'Add to Home Screen'}</span>` : ''}
         </div>
         ${opts.isDesktop && opts.localStatus ? `
           <div class="shared-local-status ${installed ? 'is-installed' : ''}">
@@ -333,7 +337,7 @@ export function renderCatalogProductCard(
         ` : ''}
       </div>
       ${opts.isDesktop ? `
-        <div class="shared-card-actions ${!isCoreApp && product.section !== 'library' ? 'is-showcase-only' : ''}">
+        <div class="shared-card-actions ${!(isCoreApp || isReady) && product.section !== 'library' ? 'is-showcase-only' : ''}">
           ${product.section === 'library' ? `
             <button type="button" class="shared-btn-secondary" data-open-product-detail="${esc(product.id)}">
               ${th ? 'รายละเอียด' : 'Details'}
@@ -349,7 +353,7 @@ export function renderCatalogProductCard(
                 <span>${th ? 'ดาวน์โหลด' : 'Download'}</span>
               </a>
             ` : ''}
-          ` : !isCoreApp ? `
+          ` : !(isCoreApp || isReady) ? `
             <span class="shared-showcase-pill">
               ${shouldBlur
                 ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>${th ? 'กำลังพัฒนา' : 'In Development'}</span>`
@@ -370,6 +374,10 @@ export function renderCatalogProductCard(
             ` : meIdeWeb ? `
               <button type="button" class="shared-btn-primary" data-open-web-url="${esc(meIdeWeb.url)}">
                 ${th ? 'เปิด meIDE บนเว็บ' : 'Open meIDE on Web'}
+              </button>
+            ` : webAppChannel ? `
+              <button type="button" class="shared-btn-primary" data-open-web-url="${esc(webAppChannel.url)}">
+                ${th ? 'เปิดเว็บแอป' : 'Open Web App'}
               </button>
             ` : ''}
           `}

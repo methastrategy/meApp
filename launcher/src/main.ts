@@ -3501,7 +3501,6 @@ console.log(initializeStudio(pdfStudio));`,
       </header>
 
       <div class="ws-command-row">
-        ${this.renderMeDocLibraryCard()}
         <div class="ws-action-strip">
           <div class="ws-universal-drop-hub ws-drop-compact" id="ws-universal-dropzone">
             <div class="ws-drop-info">
@@ -3612,8 +3611,7 @@ console.log(initializeStudio(pdfStudio));`,
       case 'available':
         return studios.filter(product =>
           (product.section ?? 'studio') !== 'library' &&
-          product.status === 'active' &&
-          ['medocs', 'medoc', 'meide'].includes(product.id),
+          product.status === 'active',
         );
       case 'upcoming':
         return studios.filter(product => (product.section ?? 'studio') !== 'library' && product.status !== 'active');
@@ -4365,7 +4363,7 @@ console.log(initializeStudio(pdfStudio));`,
               <span>●</span>
               <span>meApps Steam-Class Engine</span>
             </div>
-            <h2 class="steam-splash-title">${isTh ? 'กำลังอัปเดตระบบ meCraft...' : 'Updating meApps Suite...'}</h2>
+            <h2 class="steam-splash-title">${isTh ? 'กำลังอัปเดตระบบ meApps...' : 'Updating meApps Suite...'}</h2>
           </div>
         </div>
 
@@ -4416,7 +4414,7 @@ console.log(initializeStudio(pdfStudio));`,
         </div>
       </div>
       <div class="steam-dialog-body">
-        <div class="steam-dialog-title">${isTh ? 'กำลังอัปเดต meCraft...' : 'Updating meCraft...'}</div>
+        <div class="steam-dialog-title">${isTh ? 'กำลังอัปเดต meApps...' : 'Updating meApps...'}</div>
         <div class="steam-dialog-progress-track">
           <div class="steam-dialog-progress-bar" id="steam-progress-bar" style="width: ${this.steamUpdateProgress}%;"></div>
         </div>
@@ -6306,8 +6304,8 @@ console.log(initializeStudio(pdfStudio));`,
               </h2>
               <p class="downloads-modal-subtitle">
                 ${this.lang === 'th'
-                  ? 'ใช้ตัวโปรแกรม mecraft.exe ไฟล์เดียว แล้วจัดการแอปที่พร้อมใช้งานใน Library'
-                  : 'One mecraft.exe executable for Windows 10/11. Manage available apps from the Library.'}
+                  ? 'ใช้ตัวติดตั้ง meApps ไฟล์เดียว แล้วจัดการแอปที่พร้อมใช้งานใน Library'
+                  : 'One meApps installer for Windows 10/11. Manage available apps from the Library.'}
               </p>
             </div>
           </div>
@@ -6315,7 +6313,7 @@ console.log(initializeStudio(pdfStudio));`,
         </div>
 
         <div class="downloads-toolbar">
-          <span>${this.lang === 'th' ? 'โปรแกรม Windows: mecraft.exe' : 'Windows executable: mecraft.exe'}</span>
+          <span>${this.lang === 'th' ? 'โปรแกรม Windows: meApps' : 'Windows installer: meApps'}</span>
           <div class="downloads-meta-badge">
             <span class="dl-pulse-dot" aria-hidden="true"></span>
             <span>${this.lang === 'th' ? 'ตรวจสอบรุ่นล่าสุดบนหน้าดาวน์โหลด' : 'Check the download page for availability'}</span>
@@ -6370,7 +6368,7 @@ console.log(initializeStudio(pdfStudio));`,
                     <span class="dl-btn-size">${item.fileSize}</span>
                   </a>
                 ` : `
-                  <a href="https://github.com/methastrategy/meCraft#roadmap" target="_blank" rel="noopener noreferrer" class="dl-action-btn dl-btn-roadmap">
+                  <a href="https://github.com/methastrategy/meApps#roadmap" target="_blank" rel="noopener noreferrer" class="dl-action-btn dl-btn-roadmap">
                     <span>${this.lang === 'th' ? 'ติดตามบน GitHub Roadmap' : 'Roadmap & GitHub'} →</span>
                   </a>
                 `}
@@ -6384,7 +6382,7 @@ console.log(initializeStudio(pdfStudio));`,
             <span>🛡️ ${this.lang === 'th' ? 'ดาวน์โหลดเมื่อรุ่นเผยแพร่พร้อมบนหน้า Downloads' : 'Download when a published release is available on the Downloads page.'}</span>
           </div>
           <div class="dl-footer-right">
-            <a href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer" class="dl-gh-link">
+            <a href="https://github.com/methastrategy/meApps/releases" target="_blank" rel="noopener noreferrer" class="dl-gh-link">
               <span>GitHub Releases & Release History</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
@@ -6502,7 +6500,7 @@ console.log(initializeStudio(pdfStudio));`,
             <a href="${SUITE_DOWNLOAD_URL}" class="hero-cta-primary">
               ${this.lang === 'en' ? 'Download meApps for Windows' : 'ดาวน์โหลด meApps สำหรับ Windows'}
             </a>
-            <a href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer" class="hero-cta-secondary">
+            <a href="https://github.com/methastrategy/meApps/releases" target="_blank" rel="noopener noreferrer" class="hero-cta-secondary">
               ${this.lang === 'en' ? 'View All Releases & Source on GitHub →' : 'ดูประวัติ Releases และ Source Code บน GitHub →'}
             </a>
           </div>
@@ -6520,10 +6518,10 @@ console.log(initializeStudio(pdfStudio));`,
           <span class="footer-tagline">${this.t.footerTagline}</span>
         </div>
         <nav class="footer-links" aria-label="Footer links">
-          <a href="https://github.com/methastrategy/meCraft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a>
-          <a href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer" class="footer-link">Releases</a>
+          <a href="https://github.com/methastrategy/meApps" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a>
+          <a href="https://github.com/methastrategy/meApps/releases" target="_blank" rel="noopener noreferrer" class="footer-link">Releases</a>
           <a href="./downloads" class="footer-link" id="footer-btn-open-downloads">${this.lang === 'th' ? 'ดาวน์โหลด meApps' : 'Download meApps'}</a>
-          <a href="https://github.com/methastrategy/meCraft/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link">MIT License</a>
+          <a href="https://github.com/methastrategy/meApps/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link">MIT License</a>
           ${!this.currentSession ? `
             <button type="button" class="footer-link btn-trigger-auth" id="footer-btn-open-auth">${this.t.signInBtn}</button>
           ` : ''}

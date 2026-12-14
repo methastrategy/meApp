@@ -437,7 +437,8 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(doc.querySelector('.ws-view-studios')).not.toBeNull();
       const studioCards = doc.querySelectorAll('.ws-library-card');
       expect(studioCards.length).toBe(SHOWCASE_APPS.length - 1);
-      expect(doc.querySelectorAll('.ws-managed-card').length).toBe(1);
+      expect(doc.querySelectorAll('.ws-managed-card').length).toBe(0);
+      expect(doc.getElementById('ws-universal-dropzone')).not.toBeNull();
       expect(doc.querySelector('#ws-other-studios')).toBeNull();
       expect(doc.querySelectorAll('.ws-library-card button, .ws-library-card a').length).toBe(0);
 
@@ -927,7 +928,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(overlay?.classList.contains('steam-dialog-window')).toBe(true);
       const titleEl = doc.querySelector('.steam-dialog-title');
       expect(titleEl).not.toBeNull();
-      expect(titleEl?.textContent).toContain('Updating meCraft...');
+      expect(titleEl?.textContent).toContain('Updating meApps...');
       expect(doc.getElementById('steam-status-text')?.textContent).toBe('Extracting package...');
       expect(doc.getElementById('btn-steam-skip')?.textContent).toBe('Cancel');
 

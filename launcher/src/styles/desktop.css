@@ -112,7 +112,7 @@
   padding: 8px 12px;
   margin: 0;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
   color: var(--desktop-muted);
   box-shadow: none;
@@ -287,10 +287,10 @@
   font-size: 0.8125rem;
 }
 
-/* ── Top Bento Command Row: meDocs + Quick Local File Drop ── */
+/* ── Top Command Strip: Quick Local File Drop ── */
 .ws-desktop-frame .ws-command-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-bottom: 24px;
   align-items: stretch;

@@ -328,9 +328,13 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     expect(cardIds()).toEqual(['medocs']);
     expect(cards()[0].textContent).toContain('v1.0.5');
     tab('available').click();
-    expect(cardIds().sort()).toEqual(['medocs', 'meide']);
-    expect(tab('available').textContent).toContain('(2)');
+    expect(cardIds().sort()).toEqual(['medocs', 'medrop', 'meide', 'mepdf', 'mephoto']);
+    expect(tab('available').textContent).toContain('(5)');
     expect(cards().find(card => card.getAttribute('data-product-id') === 'meide')?.querySelector('[data-open-web-url]')?.getAttribute('data-open-web-url')).toBe('https://meapps.vercel.app/meide/');
+    const mePdfDesktopCard = cards().find(card => card.getAttribute('data-product-id') === 'mepdf');
+    expect(mePdfDesktopCard?.querySelector('[data-open-product-detail="mepdf"]')).not.toBeNull();
+    expect(mePdfDesktopCard?.querySelector('[data-open-web-url]')).not.toBeNull();
+    expect(mePdfDesktopCard?.querySelector('.shared-pwa-chip')).toBeNull();
     (desktopPortal as any).meDocMessage = 'Opened meDocs.';
     (desktopDom.doc.querySelector('[data-open-product-detail="meide"]') as HTMLElement).click();
     expect(desktopDom.doc.getElementById('detail-product-title')?.textContent).toBe('meIDE AI');
