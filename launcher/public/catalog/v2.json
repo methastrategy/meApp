@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T14:38:55.704Z",
+  "generatedAt": "2026-12-14T16:06:04.988Z",
   "products": [
     {
       "section": "studio",
@@ -319,7 +319,7 @@
         "th": "ตัวแก้ไขโค้ดพร้อมตัวจัดการไฟล์ พรีวิว Markdown เทอร์มินัล และ AI Copilot ในเครื่อง"
       },
       "status": "active",
-      "version": "1.0.4",
+      "version": "1.2.0",
       "icon": "meide",
       "image": "/branding/in-device-engine-wide.webp",
       "accentColor": "#38bdf8",
@@ -359,7 +359,7 @@
           "platform": "web",
           "type": "web-app",
           "stability": "stable",
-          "version": "1.0.4",
+          "version": "1.2.0",
           "url": "https://meapps.vercel.app/meide/"
         },
         {
@@ -367,11 +367,11 @@
           "type": "windows-exe",
           "stability": "stable",
           "arch": "x64",
-          "version": "1.0.4",
-          "releaseTag": "v1.0.4",
-          "url": "https://github.com/methastrategy/meCraft/releases/download/v1.0.4/meide.exe",
-          "sizeBytes": 11183616,
-          "sha256": "ffd784822339a40241a2b7814c70a4d8eedcf716aa06d92daa9644961b399534",
+          "version": "1.2.0",
+          "releaseTag": "meide-v1.2.0",
+          "url": "https://github.com/methastrategy/meCraft/releases/download/meide-v1.2.0/meIDE_1.2.0_x64-setup.exe",
+          "sizeBytes": 4054939,
+          "sha256": "c8e6f1644a40705f054cde4e7e4ac9807835d9fce538f6fc7adbc6af45622903",
           "launcherManaged": false
         }
       ]
