@@ -87,7 +87,7 @@
         "en": "Merge, split, visual page cockpit, lossless & scanned compression, AES-256 encryption, and searchable OCR text injection.",
         "th": "รวม/แยก PDF, ค็อกพิทหน้าเพจแบบ Visual, บีบอัดแบบไม่สูญเสียคุณภาพ, เข้ารหัส AES-256 และฉีด OCR Text เพื่อค้นหา"
       },
-      "status": "active",
+      "status": "preview",
       "version": "1.0.4",
       "icon": "pdf",
       "image": "/branding/mepdf-wide.webp",
@@ -164,7 +164,7 @@
         "en": "4-point homography perspective deskew, adaptive local Otsu binarization shadow eradication, Magic Color document enhancement, and 16-bit RAW darkroom.",
         "th": "ปรับมุมมอง 4 จุด Homography, กำจัดเงาด้วย Otsu Binarization ท้องถิ่น, เพิ่มความสวยงามเอกสารด้วย Magic Color และ Darkroom ปรับ RAW 16-bit"
       },
-      "status": "active",
+      "status": "preview",
       "version": "1.0.4",
       "icon": "photo",
       "image": "/branding/mephoto-wide.webp",
@@ -243,7 +243,7 @@
         "en": "Hold Ctrl and drag any file in Windows Explorer: instant radial donut menu converts images, PDFs, vectors & documents locally in RAM, or transfers to meApps studios.",
         "th": "เพียงลากไฟล์ใน Windows Explorer พร้อมกด Ctrl: เมนูวงแหวนรอบเมาส์จะแปลงไฟล์ภาพ, PDF, เวกเตอร์, เอกสารใน RAM ทันที หรือส่งต่อเข้าสู่สตูดิโอ meApps"
       },
-      "status": "active",
+      "status": "preview",
       "version": "1.0.0",
       "icon": "drop",
       "image": "/branding/medrop-wide.webp",
