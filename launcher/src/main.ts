@@ -2238,6 +2238,9 @@ console.log(initializeStudio(pdfStudio));`,
               }
             } catch {}
           }
+          if (params.get('tab') === 'signup' || params.get('action') === 'signup') {
+            this.authTab = 'signup';
+          }
           if (!this.currentSession) {
             this.isAuthModalOpen = true;
             this.render();
@@ -2638,12 +2641,14 @@ console.log(initializeStudio(pdfStudio));`,
           }
         } else {
           // Direct real Supabase Sign Up
+          const resolvedUsername = (fullName || '').trim() || email.split('@')[0];
           const { data, error } = await supabase.auth.signUp({
             email,
             password: pwd,
             options: {
               data: {
-                full_name: fullName || email.split('@')[0],
+                username: resolvedUsername,
+                full_name: resolvedUsername,
               },
             },
           });
@@ -4271,9 +4276,9 @@ console.log(initializeStudio(pdfStudio));`,
 
           ${!isSignIn ? `
             <div class="form-group">
-              <label for="auth-fullname">${this.lang === 'en' ? 'Full Name / Studio' : 'ชื่อ-นามสกุล หรือชื่อสตูดิโอ'}</label>
+              <label for="auth-fullname">${this.lang === 'en' ? 'Username' : 'ชื่อผู้ใช้ (Username)'}</label>
               <div class="input-wrapper">
-                <input type="text" id="auth-fullname" placeholder="John Doe" autocomplete="name" />
+                <input type="text" id="auth-fullname" placeholder="e.g. meapps_user" autocomplete="username" />
               </div>
             </div>
           ` : ''}
@@ -4281,14 +4286,7 @@ console.log(initializeStudio(pdfStudio));`,
           <button type="submit" class="btn-auth-submit" id="btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
             ${this.authLoading 
               ? (this.lang === 'en' ? 'Authenticating...' : 'กำลังประมวลผล...') 
-              : (isSignIn ? (this.lang === 'en' ? 'Sign In to meApps' : 'เข้าสู่ระบบ meApps') : (this.lang === 'en' ? 'Create Free Member Account' : 'สร้างบัญชีสมาชิกฟรี'))}
-          </button>
-
-          <div class="auth-divider"><span>${this.lang === 'en' ? 'OR CONTINUE WITH' : 'หรือเข้าใช้งานด้วย'}</span></div>
-
-          <button type="button" class="btn-auth-google" id="btn-auth-google">
-            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-            <span>Continue with Google</span>
+              : (isSignIn ? (this.lang === 'en' ? 'Sign In to meApps' : 'เข้าสู่ระบบ meApps') : (this.lang === 'en' ? 'Create Free meApps Account' : 'สมัครสมาชิก meApps ฟรี'))}
           </button>
 
           <!-- Desktop Sync Import Box -->
@@ -4425,12 +4423,7 @@ console.log(initializeStudio(pdfStudio));`,
       <div class="steam-auth-body">
         <div class="auth-brand">
           <h2 class="auth-title" id="ws-auth-title">${isTh ? 'เข้าสู่ระบบ meApps' : 'Sign in to meApps'}</h2>
-          <p class="auth-subtitle">${isTh ? 'คุณใช้คลังโปรแกรมต่อในฐานะผู้เยี่ยมชมได้' : 'You can keep using the Library as a guest.'}</p>
-        </div>
-
-        <div class="auth-tabs" role="group" aria-label="${isTh ? 'รูปแบบบัญชี' : 'Account action'}">
-          <button type="button" class="auth-tab ${this.authTab === 'signin' ? 'active' : ''}" id="modal-tab-signin" aria-pressed="${this.authTab === 'signin'}">${isTh ? 'เข้าสู่ระบบ' : 'Sign In'}</button>
-          <button type="button" class="auth-tab ${this.authTab === 'signup' ? 'active' : ''}" id="modal-tab-signup" aria-pressed="${this.authTab === 'signup'}">${isTh ? 'สร้างบัญชี' : 'Create Account'}</button>
+          <p class="auth-subtitle">${isTh ? 'ไม่บังคับเข้าสู่ระบบ — คุณใช้โปรแกรมทั้งหมดได้ทันทีในฐานะผู้เยี่ยมชม' : 'Sign-in is optional — use all studios and tools freely as a guest.'}</p>
         </div>
 
         ${this.authError ? `
@@ -4441,44 +4434,31 @@ console.log(initializeStudio(pdfStudio));`,
         ` : ''}
 
         <form class="auth-form" id="modal-auth-form">
-          ${this.authTab === 'signup' ? `
           <div class="form-group">
-            <label for="modal-auth-fullname">${isTh ? 'ชื่อ-นามสกุล' : 'Full Name'}</label>
+            <label for="modal-auth-email">${isTh ? 'อีเมล (Gmail / Email)' : 'Gmail / Email Address'}</label>
             <div class="input-wrapper">
-              <input type="text" id="modal-auth-fullname" class="auth-input" placeholder="${isTh ? 'เช่น สมชาย ใจดี' : 'e.g. Somchai Jaidee'}" required autocomplete="name" />
-            </div>
-          </div>` : ''}
-
-          <div class="form-group">
-            <label for="modal-auth-email">${isTh ? 'อีเมล' : 'Email Address'}</label>
-            <div class="input-wrapper">
-              <input type="email" id="modal-auth-email" class="auth-input" placeholder="creator@example.com" required autocomplete="email" />
+              <input type="email" id="modal-auth-email" class="auth-input" placeholder="you@gmail.com" required autocomplete="email" />
             </div>
           </div>
 
           <div class="form-group">
             <label for="modal-auth-password">${isTh ? 'รหัสผ่าน' : 'Password'}</label>
             <div class="input-wrapper">
-              <input type="password" id="modal-auth-password" class="auth-input" placeholder="••••••••" minlength="6" required autocomplete="${this.authTab === 'signin' ? 'current-password' : 'new-password'}" />
+              <input type="password" id="modal-auth-password" class="auth-input" placeholder="••••••••" minlength="6" required autocomplete="current-password" />
               <button type="button" class="btn-toggle-pwd" id="modal-btn-toggle-pwd" aria-label="Toggle password visibility">👁️</button>
             </div>
           </div>
 
           <button type="submit" class="btn-auth-submit" id="modal-btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
-            ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Authenticating...') : (this.authTab === 'signin' ? (isTh ? 'เข้าสู่ระบบ meApps' : this.t.signInBtn) : (isTh ? 'สร้างบัญชีใหม่' : 'Create Account'))}
+            ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Authenticating...') : (isTh ? 'เข้าสู่ระบบ meApps' : this.t.signInBtn)}
           </button>
 
-          <div class="auth-divider"><span>${isTh ? 'หรือ' : 'OR'}</span></div>
-
-          <button type="button" class="btn-auth-google" id="modal-btn-auth-google" ${this.authLoading ? 'disabled' : ''}>
-            ${this.authLoading && this.desktopOAuthState ? `
-              <span class="auth-spinner" style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:8px;"></span>
-              <span>${isTh ? 'กำลังรอการยืนยันจาก Google ในเบราว์เซอร์...' : 'Waiting for Google in browser...'}</span>
-            ` : `
-              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-              <span>${isTh ? 'ดำเนินการต่อด้วย Google' : 'Continue with Google'}</span>
-            `}
-          </button>
+          <div class="desktop-auth-signup-box" style="margin-top: 12px;">
+            <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : "Don't have a meApps account yet?"}</span>
+            <a href="https://meapps.vercel.app/auth?tab=signup&source=desktop" target="_blank" rel="noopener noreferrer" class="btn-desktop-web-link" id="modal-link-web-signup">
+              <span>${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create Account on meApps Web →'}</span>
+            </a>
+          </div>
 
           <!-- Desktop Sync Code Import Drawer -->
           <div class="auth-sync-desktop-box" style="margin-top: 12px;">
@@ -4496,7 +4476,7 @@ console.log(initializeStudio(pdfStudio));`,
           </div>
         </form>
         ${this.renderAuthPrivacyNotice()}
-        <button type="button" class="ws-btn-subtle" id="ws-auth-back">${isTh ? 'กลับไปที่คลังโปรแกรม' : 'Back to Library'}</button>
+        <button type="button" class="ws-btn-subtle" id="ws-auth-back">${isTh ? 'ใช้งานต่อโดยไม่ต้องเข้าสู่ระบบ (กลับไปที่คลัง)' : 'Continue as Guest (Back to Library)'}</button>
       </div>
     </dialog>`;
   }
@@ -4506,75 +4486,7 @@ console.log(initializeStudio(pdfStudio));`,
   }
 
   public renderDesktopGoogleAuthModal(): string {
-    const isTh = this.lang === 'th';
-    return `
-    <div class="auth-modal-overlay ${this.isAuthModalOpen ? 'active' : ''}" id="auth-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-auth-title">
-      <div class="auth-modal-backdrop" id="modal-auth-backdrop"></div>
-      <div class="auth-gate-card auth-modal-card desktop-google-auth-card">
-        <button type="button" class="auth-modal-close" id="btn-close-auth-modal" aria-label="Close dialog">✕</button>
-        <div class="auth-brand">
-          <div class="auth-brand-emblem" aria-hidden="true">
-            <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApps" />
-          </div>
-          <h2 class="auth-title" id="modal-auth-title">${this.t.authModalTitle}</h2>
-          <p class="auth-subtitle">${isTh ? 'เข้าสู่ระบบด้วยบัญชี Google เพื่อซิงค์สิทธิ์และใบอนุญาตโปรแกรม' : 'Sign in with Google to synchronize your licenses and cloud entitlements.'}</p>
-        </div>
-
-        ${this.authError ? `
-          <div class="auth-alert error" role="alert">
-            <span class="alert-icon">⚠️</span>
-            <span>${escapeHtml(this.authError)}</span>
-          </div>
-        ` : ''}
-
-        <!-- Single Desktop Sign In with Google Button -->
-        <button type="button" class="btn-auth-google btn-desktop-google-login" id="modal-btn-auth-google" ${this.authLoading ? 'disabled' : ''}>
-          <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-          <span>${this.authLoading ? (isTh ? 'กำลังเชื่อมต่อ Google...' : 'Connecting to Google...') : (isTh ? 'เข้าสู่ระบบด้วย Google' : 'Sign in with Google')}</span>
-        </button>
-
-        <!-- Redirect to Web Portal for Registration -->
-        <div class="desktop-auth-signup-box">
-          <span>${isTh ? 'ยังไม่มีบัญชี meApps หรือต้องการสมัครสมาชิกใหม่?' : "Don't have an account or need to register?"}</span>
-          <a href="https://meapps.vercel.app/?action=signup&source=desktop" target="_blank" class="btn-desktop-web-link" id="modal-link-web-signup">
-            <span>${isTh ? 'ไปยังหน้าเว็บเพื่อสมัครสมาชิก →' : 'Register on Web Portal →'}</span>
-          </a>
-        </div>
-
-        <!-- Desktop Sync Code Import Option (Fallback) -->
-        <div class="auth-sync-desktop-box">
-          <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">
-            ${this.showSyncImport 
-              ? (isTh ? '▲ ซ่อนช่องกรอกรหัสจากเว็บ' : '▲ Hide Web Sync Input') 
-              : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApps Web' : '📥 Or Paste Sync Code from meApps Web')}
-          </button>
-          <div class="sync-import-form" id="sync-import-drawer" style="${this.showSyncImport ? '' : 'display: none;'}">
-            <input type="text" id="input-sync-code" placeholder="MC3.eyJhbGciOi..." class="input-sync-code" spellcheck="false" />
-            <button type="button" id="btn-submit-sync-code" class="btn-submit-sync">
-              ${isTh ? 'นำเข้ารหัสและเข้าสู่ระบบ' : 'Import & Sign In'}
-            </button>
-          </div>
-        </div>
-
-        <!-- Trust Badges -->
-        <div class="auth-trust-badges">
-          <div class="trust-badge-pill">
-            <span class="trust-badge-icon">🔒</span>
-            <span>${isTh ? 'ประมวลผลใน RAM เครื่อง 100% (ไม่มีการอัปโหลดโค้ดหรือไฟล์)' : '100% In-Device RAM (Zero Cloud Storage)'}</span>
-          </div>
-          <div class="trust-badge-pill">
-            <span class="trust-badge-icon">🛡️</span>
-            <span>${isTh ? 'Google Verified OAuth ความปลอดภัยระดับองค์กร' : 'Google Verified OAuth Enterprise Security'}</span>
-          </div>
-          <div class="trust-badge-pill">
-            <span class="trust-badge-icon">⚡</span>
-            <span>${isTh ? 'รองรับ Offline Grace 30 วัน ใช้งานได้แม้ไม่มีเน็ต' : '30-Day Offline Grace Mode Supported'}</span>
-          </div>
-        </div>
-
-        ${this.renderAuthPrivacyNotice()}
-      </div>
-    </div>`;
+    return this.renderWebAuthModal();
   }
 
   public renderWebAuthModal(): string {
@@ -4651,9 +4563,9 @@ console.log(initializeStudio(pdfStudio));`,
 
         ${!isSignIn ? `
           <div class="form-group">
-            <label for="modal-auth-fullname">${isTh ? 'ชื่อ-นามสกุล หรือชื่อสตูดิโอ' : 'Full Name / Studio'}</label>
+            <label for="modal-auth-fullname">${isTh ? 'ชื่อผู้ใช้ (Username)' : 'Username'}</label>
             <div class="input-wrapper">
-              <input type="text" id="modal-auth-fullname" placeholder="John Doe" autocomplete="name" />
+              <input type="text" id="modal-auth-fullname" placeholder="e.g. meapps_user" autocomplete="username" />
             </div>
           </div>
         ` : ''}
@@ -4661,17 +4573,16 @@ console.log(initializeStudio(pdfStudio));`,
         <button type="submit" class="btn-auth-submit" id="modal-btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
           ${this.authLoading 
             ? (isTh ? 'กำลังประมวลผล...' : 'Authenticating...') 
-            : (isSignIn ? (isTh ? 'เข้าสู่ระบบ meApps' : 'Sign In to meApps') : (isTh ? 'ต่อไป: ยืนยันรหัส Gmail OTP →' : 'Proceed to Gmail OTP Verification →'))}
-        </button>
-
-        <div class="auth-divider"><span>${isTh ? 'หรือเข้าใช้งานด้วย' : 'OR CONTINUE WITH'}</span></div>
-
-        <button type="button" class="btn-auth-google" id="modal-btn-auth-google">
-          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-          <span>Continue with Google</span>
+            : (isSignIn ? (isTh ? 'เข้าสู่ระบบ meApps' : 'Sign In to meApps') : (isTh ? 'สมัครสมาชิก meApps' : 'Create meApps Account'))}
         </button>
 
         ${this.isDesktopMode() ? `
+        <div class="desktop-auth-signup-box" style="margin-top: 12px;">
+          <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : "Don't have a meApps account yet?"}</span>
+          <a href="https://meapps.vercel.app/auth?tab=signup&source=desktop" target="_blank" rel="noopener noreferrer" class="btn-desktop-web-link" id="modal-link-web-signup">
+            <span>${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create Account on meApps Web →'}</span>
+          </a>
+        </div>
         <!-- Desktop Sync Code Import Option -->
         <div class="auth-sync-desktop-box" style="margin-top: 14px;">
           <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">

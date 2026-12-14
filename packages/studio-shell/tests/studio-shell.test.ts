@@ -345,7 +345,7 @@ describe('@mecraft/studio-shell Architecture & Components Suite', () => {
       splash.destroy();
     });
 
-    it('mounts DesktopGoogleAuthModal with Google-only button and web registration link', () => {
+    it('mounts DesktopGoogleAuthModal with Email/Password Sign-In, Guest option, and Web registration link', () => {
       const modal = new DesktopGoogleAuthModal({
         appName: 'meVector Studio',
       });
@@ -353,8 +353,11 @@ describe('@mecraft/studio-shell Architecture & Components Suite', () => {
       const el = modal.open();
       expect(el).not.toBeNull();
       expect(document.body.innerHTML).toContain('meVector Studio');
-      expect(document.body.innerHTML).toContain('studio-btn-auth-google');
+      expect(document.body.innerHTML).not.toContain('studio-btn-auth-google');
+      expect(document.body.innerHTML).toContain('studio-auth-form');
       expect(document.body.innerHTML).toContain('studio-link-web-signup');
+      expect(document.body.innerHTML).toContain('meapps.vercel.app/auth?tab=signup');
+      expect(document.body.innerHTML).toContain('btn-studio-auth-guest');
       modal.close();
     });
 

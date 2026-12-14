@@ -965,16 +965,12 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(htmlSignIn).not.toContain('Continue in Offline Mode');
       expect(htmlSignIn).not.toContain('เข้าใช้งานแบบ Offline');
 
-      // 2. Test Create Account mode
-      portal.authTab = 'signup';
-      const htmlSignUp = portal.renderSteamAuthGate();
-      doc.body.innerHTML = htmlSignUp;
-
-      const fullNameInput = doc.getElementById('modal-auth-fullname') as HTMLInputElement;
-      expect(fullNameInput).not.toBeNull();
-      expect(fullNameInput.classList.contains('auth-input')).toBe(true);
-      expect(doc.querySelectorAll('.input-wrapper').length).toBe(3);
-      expect(doc.getElementById('btn-steam-offline-continue')).toBeNull();
+      // 2. Steam Auth Gate is Sign-In-Only and redirects new sign-ups to meApps Web
+      const signupRedirect = doc.getElementById('modal-link-web-signup');
+      expect(signupRedirect).not.toBeNull();
+      expect(signupRedirect?.getAttribute('href')).toContain('meapps.vercel.app/auth?tab=signup');
+      expect(doc.getElementById('modal-btn-auth-google')).toBeNull();
+      expect(doc.getElementById('ws-auth-back')).not.toBeNull();
 
       // 3. Test Sync Code Import Drawer exists in Steam Auth Gate
       expect(doc.getElementById('btn-toggle-sync-import')).not.toBeNull();
@@ -983,7 +979,7 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(doc.getElementById('btn-submit-sync-code')).not.toBeNull();
     });
 
-    it('Step 2: renders unified authentic sign-in with Email, Password, Google, and Web Sync in Desktop Mode', () => {
+    it('Step 2: renders Email & Password Sign-In, Web Sign-Up redirect, and Web Sync in Desktop Mode (no Google OAuth)', () => {
       const { doc } = setupMockDom();
       doc.body.innerHTML = '<div id="app"></div>';
       const portal = new MeCraftsPortal();
@@ -991,23 +987,26 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       portal.isAuthModalOpen = true;
       (portal as any).render();
 
-      // 1. Google Login Button exists
-      const googleBtn = doc.getElementById('modal-btn-auth-google');
-      expect(googleBtn).not.toBeNull();
-      expect(googleBtn?.textContent).toContain('Google');
+      // 1. No Google Login Button exists
+      expect(doc.getElementById('modal-btn-auth-google')).toBeNull();
 
       // 2. Email and Password input forms exist for authentic login on Desktop
       expect(doc.getElementById('modal-auth-email')).not.toBeNull();
       expect(doc.getElementById('modal-auth-password')).not.toBeNull();
       expect(doc.getElementById('modal-btn-auth-submit')).not.toBeNull();
 
-      // 3. Desktop Sync Code drawer toggle exists
+      // 3. Redirect link to meApps Web registration exists
+      const webSignupLink = doc.getElementById('modal-link-web-signup');
+      expect(webSignupLink).not.toBeNull();
+      expect(webSignupLink?.getAttribute('href')).toContain('meapps.vercel.app/auth?tab=signup');
+
+      // 4. Desktop Sync Code drawer toggle exists
       expect(doc.getElementById('btn-toggle-sync-import')).not.toBeNull();
 
-      // 4. Verify no Demo Bypass button exists
+      // 5. Verify no Demo Bypass button exists
       expect(doc.getElementById('modal-btn-auth-demo')).toBeNull();
 
-      // 5. Trust Badges exist
+      // 6. Trust Badges exist
       const trustPills = doc.querySelectorAll('.trust-badge-pill');
       expect(trustPills.length).toBeGreaterThanOrEqual(2);
     });

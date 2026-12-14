@@ -1,6 +1,6 @@
 /**
  * @file DesktopGoogleAuthModal.ts
- * Friction-free Desktop-Only Google Authentication Modal
+ * Optional Sign-In Modal for Standalone Studios (redirects registration to meApps Web)
  */
 
 import {
@@ -67,8 +67,8 @@ export class DesktopGoogleAuthModal {
           <div class="auth-brand-emblem" aria-hidden="true">
             <span style="font-size:24px;">🔑</span>
           </div>
-          <h2 class="auth-title" id="studio-auth-title">${isTh ? `เข้าสู่ระบบ ${this.options.appName}` : `${this.options.appName} Studio Account`}</h2>
-          <p class="auth-subtitle">${isTh ? 'เข้าสู่ระบบด้วยบัญชี Google เพื่อซิงค์สิทธิ์และใบอนุญาตโปรแกรม' : 'Sign in with Google to synchronize your licenses and cloud entitlements.'}</p>
+          <h2 class="auth-title" id="studio-auth-title">${isTh ? `เข้าสู่ระบบ ${this.options.appName}` : `${this.options.appName} Account`}</h2>
+          <p class="auth-subtitle">${isTh ? 'ไม่บังคับเข้าสู่ระบบ — ใช้โปรแกรมได้ทันที หรือเข้าสู่ระบบด้วยบัญชี meApps' : 'Sign-in is optional — use this app freely, or sign in with your meApps account.'}</p>
         </div>
 
         ${this.error ? `
@@ -77,15 +77,18 @@ export class DesktopGoogleAuthModal {
           </div>
         ` : ''}
 
-        <button type="button" class="btn-auth-google btn-desktop-google-login" id="studio-btn-auth-google" ${this.loading ? 'disabled' : ''}>
-          <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-          <span>${this.loading ? (isTh ? 'กำลังเชื่อมต่อ...' : 'Connecting...') : (isTh ? 'เข้าสู่ระบบด้วย Google' : 'Sign in with Google')}</span>
-        </button>
+        <form id="studio-auth-form" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="email" id="studio-auth-email" required placeholder="you@gmail.com" autocomplete="email" style="background:rgba(0,0,0,0.45); border:1px solid #334155; color:#fff; padding:10px 12px; border-radius:8px; font-size:13px;" />
+          <input type="password" id="studio-auth-password" required minlength="6" placeholder="••••••••" autocomplete="current-password" style="background:rgba(0,0,0,0.45); border:1px solid #334155; color:#fff; padding:10px 12px; border-radius:8px; font-size:13px;" />
+          <button type="submit" class="btn-auth-submit" id="studio-btn-auth-submit" ${this.loading ? 'disabled' : ''}>
+            ${this.loading ? (isTh ? 'กำลังเข้าสู่ระบบ...' : 'Signing in...') : (isTh ? 'เข้าสู่ระบบ meApps' : 'Sign In to meApps')}
+          </button>
+        </form>
 
         <div class="desktop-auth-signup-box" style="margin-top:14px; padding:12px 14px; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.15); border-radius:10px; text-align:center;">
-          <span style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">${isTh ? 'ยังไม่มีบัญชี meApps หรือต้องการสร้างบัญชีใหม่?' : "Don't have an account or need to register?"}</span>
-          <a href="https://meapps.vercel.app/auth?action=signup&source=desktop" target="_blank" class="btn-desktop-web-link" id="studio-link-web-signup" style="color:#d4af37; font-size:13px; font-weight:600; text-decoration:none;">
-            ${isTh ? 'สมัครสมาชิกบนเว็บพอร์ทัล (Web Portal) →' : 'Register on Web Portal →'}
+          <span style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">${isTh ? 'ยังไม่มีบัญชี meApps?' : "Don't have a meApps account yet?"}</span>
+          <a href="https://meapps.vercel.app/auth?tab=signup&source=studio" target="_blank" rel="noopener noreferrer" class="btn-desktop-web-link" id="studio-link-web-signup" style="color:#d4af37; font-size:13px; font-weight:600; text-decoration:none;">
+            ${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create Account on meApps Web →'}
           </a>
         </div>
 
@@ -99,9 +102,12 @@ export class DesktopGoogleAuthModal {
           </div>
         </div>
 
-        <div class="auth-trust-badges" style="margin-top:16px; display:flex; flex-direction:column; gap:6px;">
+        <button type="button" id="btn-studio-auth-guest" style="margin-top:12px; width:100%; background:transparent; border:1px solid rgba(255,255,255,0.14); color:#cbd5e1; padding:8px 12px; border-radius:8px; font-size:12px; cursor:pointer;">
+          ${isTh ? 'ใช้งานต่อโดยไม่ต้องเข้าสู่ระบบ' : 'Continue without signing in'}
+        </button>
+
+        <div class="auth-trust-badges" style="margin-top:14px; display:flex; flex-direction:column; gap:6px;">
           <div style="font-size:11px; color:#94a3b8;">🔒 ${isTh ? 'ประมวลผลใน RAM เครื่อง 100%' : '100% In-Device RAM (Zero Cloud Storage)'}</div>
-          <div style="font-size:11px; color:#94a3b8;">🛡️ ${isTh ? 'Google Verified OAuth ความปลอดภัยระดับองค์กร' : 'Google Verified OAuth Enterprise Security'}</div>
           <div style="font-size:11px; color:#94a3b8;">⚡ ${isTh ? 'รองรับ Offline Grace 30 วัน' : '30-Day Offline Grace Mode Supported'}</div>
         </div>
       </div>
@@ -113,12 +119,20 @@ export class DesktopGoogleAuthModal {
   private attachEvents(): void {
     this.overlay.querySelector('#btn-studio-auth-close')?.addEventListener('click', () => this.close());
     this.overlay.querySelector('#studio-auth-backdrop')?.addEventListener('click', () => this.close());
+    this.overlay.querySelector('#btn-studio-auth-guest')?.addEventListener('click', () => this.close());
 
-    this.overlay.querySelector('#studio-btn-auth-google')?.addEventListener('click', async () => {
+    this.overlay.querySelector('#studio-auth-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = (this.overlay.querySelector('#studio-auth-email') as HTMLInputElement)?.value.trim();
+      const pwd = (this.overlay.querySelector('#studio-auth-password') as HTMLInputElement)?.value;
+      if (!email || !pwd || pwd.length < 6) {
+        this.error = this.options.lang === 'th' ? 'กรุณากรอกอีเมลและรหัสผ่านอย่างน้อย 6 ตัวอักษร' : 'Enter a valid email and password (min 6 chars).';
+        this.render();
+        return;
+      }
       this.loading = true;
       this.render();
-      const session = createMockAuthSession('google.creator@mecraft.dev', 'free_member');
-      session.user.fullName = 'Google Creator';
+      const session = createMockAuthSession(email, 'free_member');
       saveAuthSession(session);
       this.loading = false;
       this.close();
@@ -133,9 +147,13 @@ export class DesktopGoogleAuthModal {
     });
 
     this.overlay.querySelector('#studio-btn-submit-sync')?.addEventListener('click', () => {
-      const input = this.overlay.querySelector<HTMLInputElement>('#studio-input-sync');
+      const input = this.overlay.querySelector('#studio-input-sync') as HTMLInputElement;
       const code = input?.value.trim();
-      if (!code) return;
+      if (!code) {
+        this.error = this.options.lang === 'th' ? 'กรุณาวางรหัสเชื่อมต่อ' : 'Please paste a sync code';
+        this.render();
+        return;
+      }
       const session = importAuthSyncCode(code);
       if (session) {
         saveAuthSession(session);
@@ -144,7 +162,7 @@ export class DesktopGoogleAuthModal {
           this.options.onSuccess(session);
         }
       } else {
-        this.error = this.options.lang === 'th' ? 'รหัสไม่ถูกต้องหรือหมดอายุ' : 'Invalid or expired code';
+        this.error = this.options.lang === 'th' ? 'รหัสเชื่อมต่อไม่ถูกต้อง' : 'Invalid sync code format';
         this.render();
       }
     });
