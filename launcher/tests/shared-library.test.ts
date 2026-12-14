@@ -424,6 +424,20 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     expect(sheetHtml).toContain('altstore://source?url=');
     expect(sheetHtml).toContain('sidestore://source?url=');
     expect(sheetHtml).toContain('Sideloadly');
+    expect(sheetHtml).toContain('data-qr-ios-sheet="true"');
+    expect(sheetHtml).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+
+    const detailHtml = renderProductDetailView(iosProduct, { lang: 'th', isDesktop: false });
+    expect(detailHtml).toContain('data-qr-handoff="true"');
+    expect(detailHtml).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+    expect(detailHtml).toContain('https://meapps.vercel.app/apps/retro-arcade/');
+
+    // Oversized product ID degrades gracefully without crashing detail view or iOS sheet
+    const oversizedProduct: CatalogProduct = { ...iosProduct, id: 'x'.repeat(220) };
+    expect(() => renderProductDetailView(oversizedProduct, { lang: 'en', isDesktop: false })).not.toThrow();
+    expect(renderProductDetailView(oversizedProduct, { lang: 'en', isDesktop: false })).not.toContain('data-qr-handoff="true"');
+    expect(() => renderIosInstallSheetModal(oversizedProduct, 'en')).not.toThrow();
+    expect(renderIosInstallSheetModal(oversizedProduct, 'en')).not.toContain('data-qr-ios-sheet="true"');
 
     const navHtml = renderMobileBottomNav({
       lang: 'th',

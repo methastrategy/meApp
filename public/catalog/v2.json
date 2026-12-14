@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T04:25:17.228Z",
+  "generatedAt": "2026-12-14T04:43:34.073Z",
   "products": [
     {
       "section": "studio",
@@ -1392,6 +1392,7 @@
         "th": "ลิงก์ตรงจาก https://ipogo.app/ สามารถติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore ได้ทันที"
       },
       "icon": "mobile",
+      "image": "/branding/library/ipogo.svg",
       "accentColor": "#3b82f6",
       "glowColor": "rgba(59,130,246,0.3)",
       "keywords": [
@@ -1446,6 +1447,7 @@
         "th": "เปิดหน้าดาวน์โหลดเพื่อบันทึกไฟล์ Terraria-v1-4-52.ipa ลงเครื่อง แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
       },
       "icon": "mobile",
+      "image": "/branding/library/terraria.svg",
       "accentColor": "#22c55e",
       "glowColor": "rgba(34,197,94,0.3)",
       "keywords": [
@@ -1499,6 +1501,7 @@
         "th": "ดาวน์โหลดไฟล์ GTAV-TH by chiwwie mods.ipa จากหน้า Gofile แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore (อัปโหลดขึ้น R2 ภายหลังเพื่อให้ AltStore โหลดตรง 1-Tap ได้)"
       },
       "icon": "mobile",
+      "image": "/branding/library/gta-v.svg",
       "accentColor": "#f59e0b",
       "glowColor": "rgba(245,158,11,0.3)",
       "keywords": [

@@ -39,8 +39,26 @@
     .step { padding: 22px; border: 1px solid #303b49; border-radius: 12px; background: #161d27; }
     .step strong { display: block; font-size: 16px; }
     .step p { margin: 7px 0 0; color: #abb9ca; font-size: 14px; }
+    .platforms-section { margin-top: 56px; }
+    .platforms-header { margin-bottom: 20px; }
+    .platforms-header h2 { margin: 8px 0 6px; font-size: 26px; }
+    .platforms-header p { margin: 0; color: #abb9ca; font-size: 15px; }
+    .platforms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .platform-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid #303b49; border-radius: 16px; background: #161d27; }
+    .platform-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .platform-card h3 { margin: 0; font-size: 19px; color: #f2f5fb; }
+    .platform-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; border: 1px solid #445166; background: #1e2736; color: #e2c788; font-size: 12px; font-weight: 600; }
+    .platform-card p { margin: 0; color: #bac5d6; font-size: 14px; }
+    .platform-note { padding: 10px 12px; border-radius: 9px; background: #0f1520; border: 1px solid #283244; color: #aebcd0; font-size: 13px; }
+    .platform-note code { display: block; margin-top: 5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: #f1e1b9; overflow-wrap: anywhere; }
+    .platform-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .btn-outline { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 8px; border: 1px solid #4a576d; background: #1e2736; color: #e6eefb; font-size: 13px; font-weight: 650; text-decoration: none; cursor: pointer; }
+    .btn-outline:hover { border-color: #c9ad70; color: #f1e1b9; }
+    .source-copy-box { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; background: #0f1520; border: 1px solid #283244; }
+    .source-copy-box code { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: #f1e1b9; overflow-wrap: anywhere; }
     footer { padding: 24px 0 40px; color: #9facbf; border-top: 1px solid #303847; font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    @media (max-width: 860px) { .platforms-grid { grid-template-columns: 1fr; } }
     @media (max-width: 720px) { main { padding-top: 42px; } .product { grid-template-columns: 1fr; } .product-art { min-height: 180px; grid-row: 1; } .steps { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -73,6 +91,64 @@
       <div class="step"><strong>1. ดาวน์โหลด</strong><p>ใช้ปุ่มดาวน์โหลดเพื่อรับไฟล์ตัวติดตั้ง meCraft_1.14.2_x64-setup.exe รุ่นทางการที่ผ่านการตรวจ SHA-256</p></div>
       <div class="step"><strong>2. ติดตั้ง</strong><p>เปิดไฟล์เพื่อเริ่มการติดตั้งลงเครื่อง (เลือกติดตั้งสำหรับผู้ใช้ปัจจุบันได้โดยไม่ต้องใช้สิทธิ์แอดมิน)</p></div>
       <div class="step"><strong>3. เปิดใช้งาน</strong><p>เปิด meApps จาก Start Menu หรือ Desktop Shortcut เพื่อเริ่มสร้างสรรค์งานแบบออฟไลน์ 100%</p></div>
+    </section>
+
+    <section class="platforms-section" id="multi-platform-downloads" aria-labelledby="multi-platform-title">
+      <div class="platforms-header">
+        <span class="eyebrow">Multi-Platform Distribution</span>
+        <h2 id="multi-platform-title">ดาวน์โหลดสำหรับแพลตฟอร์มอื่น</h2>
+        <p>ใช้งาน meApps ได้ทุกอุปกรณ์ ทั้ง macOS, Linux, iOS และ Android ผ่านตัวติดตั้งเนทีฟ เว็บแอป PWA และคลัง AltStore / SideStore</p>
+      </div>
+      <div class="platforms-grid">
+        <article class="platform-card" data-platform-card="macos">
+          <div class="platform-card-head">
+            <h3>🍎 macOS</h3>
+            <span class="platform-badge" id="macos-badge">Apple Silicon / Universal</span>
+          </div>
+          <p>แพ็กเกจติดตั้งแบบ <strong>.dmg</strong> สำหรับ Apple Silicon (M1–M4) และ Universal macOS</p>
+          <div class="platform-note">
+            <strong>วิธีเปิดหาก macOS Gatekeeper แจ้งเตือน:</strong>
+            ไปที่ <em>System Settings → Privacy &amp; Security → Open Anyway</em> หรือรันคำสั่งใน Terminal:
+            <code>xattr -cr /Applications/meApps.app</code>
+          </div>
+          <div class="platform-actions">
+            <a id="download-macos" class="btn-outline" href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer">ดูรุ่น macOS บน GitHub Releases</a>
+          </div>
+        </article>
+
+        <article class="platform-card" data-platform-card="linux">
+          <div class="platform-card-head">
+            <h3>🐧 Linux</h3>
+            <span class="platform-badge" id="linux-badge">x64 (.AppImage / .deb)</span>
+          </div>
+          <p>รองรับแพ็กเกจ <strong>.AppImage</strong> (พกพาไม่ต้องติดตั้ง) และ <strong>.deb</strong> สำหรับ Ubuntu / Debian</p>
+          <div class="platform-note">
+            <strong>หมายเหตุการเปิดใช้งาน AppImage:</strong>
+            กำหนดสิทธิ์รันไฟล์ก่อนเปิดใช้งานครั้งแรก:
+            <code>chmod +x meApps*.AppImage &amp;&amp; ./meApps*.AppImage</code>
+          </div>
+          <div class="platform-actions">
+            <a id="download-linux" class="btn-outline" href="https://github.com/methastrategy/meCraft/releases" target="_blank" rel="noopener noreferrer">ดูรุ่น Linux บน GitHub Releases</a>
+          </div>
+        </article>
+
+        <article class="platform-card" data-platform-card="mobile">
+          <div class="platform-card-head">
+            <h3>📱 iOS &amp; Android</h3>
+            <span class="platform-badge">PWA + AltStore / SideStore</span>
+          </div>
+          <p>เพิ่มเว็บแอป meApps ลงหน้าจอโฮมได้ทันที หรือเพิ่มคลัง iOS Source สำหรับติดตั้ง .ipa แบบ 1-Tap</p>
+          <div class="source-copy-box">
+            <code id="ios-source-url">https://meapps.vercel.app/ios/source.json</code>
+            <button type="button" id="btn-copy-ios-source" class="btn-outline" style="min-height: 32px; padding: 4px 10px;">คัดลอก</button>
+          </div>
+          <div class="platform-actions">
+            <a id="open-pwa-home" class="btn-outline" href="/">📲 เปิด Web App (Add to Home Screen)</a>
+            <a id="open-altstore-source" class="btn-outline" href="altstore://source?url=https%3A%2F%2Fmeapps.vercel.app%2Fios%2Fsource.json">➕ AltStore</a>
+            <a id="open-sidestore-source" class="btn-outline" href="sidestore://source?url=https%3A%2F%2Fmeapps.vercel.app%2Fios%2Fsource.json">➕ SideStore</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Modal คำแนะนำ Windows SmartScreen -->
@@ -108,10 +184,47 @@
     if (btnCloseSm && smModal) btnCloseSm.onclick = () => { smModal.style.display = 'none'; };
     if (smModal) smModal.onclick = (e) => { if (e.target === smModal) smModal.style.display = 'none'; };
 
+    const btnCopyIos = document.getElementById('btn-copy-ios-source');
+    const iosSourceEl = document.getElementById('ios-source-url');
+    if (btnCopyIos && iosSourceEl) {
+      const markCopied = () => {
+        btnCopyIos.textContent = '✓ คัดลอกแล้ว';
+        setTimeout(() => { btnCopyIos.textContent = 'คัดลอก'; }, 2000);
+      };
+      const fallbackCopy = (text) => {
+        if (typeof document === 'undefined' || !document.body || typeof document.createElement !== 'function') return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (typeof document.execCommand === 'function' && document.execCommand('copy')) {
+            markCopied();
+          }
+        } catch {}
+        document.body.removeChild(ta);
+      };
+      btnCopyIos.onclick = () => {
+        const text = iosSourceEl.textContent || 'https://meapps.vercel.app/ios/source.json';
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      };
+    }
+
     // Verified catalog fallback and runtime synchronization
     const catalogUrl = '/catalog/v2.json';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
+    const macBtn = document.getElementById('download-macos');
+    const macBadgeEl = document.getElementById('macos-badge');
+    const linuxBtn = document.getElementById('download-linux');
+    const linuxBadgeEl = document.getElementById('linux-badge');
 
     fetch(catalogUrl, { signal: controller.signal })
       .then(res => {
@@ -120,7 +233,8 @@
       })
       .then(catalog => {
         const prod = (catalog.products || []).find(p => p.id === 'mecraft');
-        const win = (prod?.channels || []).find(c => c.platform === 'windows');
+        const channels = prod?.channels || [];
+        const win = channels.find(c => c.platform === 'windows');
         if (win && win.url) {
           const url = new URL(win.url);
           if (url.hostname === 'github.com' && /^\/methastrategy\/(?:meCraft|meApps)\/releases\/download\/[^/]+\/[^/]+\.(exe|msi)$/i.test(url.pathname)) {
@@ -132,6 +246,28 @@
             const sMb = typeof win.sizeBytes === 'number' ? (win.sizeBytes / 1048576).toFixed(1) + ' MB' : '92.9 MB';
             const dG = win.sha256 ? ' · SHA-256 ' + win.sha256 : '';
             meta.textContent = sMb + dG;
+          }
+        }
+        const mac = channels.find(c => c.platform === 'macos');
+        if (mac && mac.url && macBtn) {
+          const macUrl = new URL(mac.url);
+          if (macUrl.hostname === 'github.com' && /^\/methastrategy\/(?:meCraft|meApps)\/releases\/download\/[^/]+\/[^/]+\.dmg$/i.test(macUrl.pathname)) {
+            macBtn.href = macUrl.href;
+            macBtn.textContent = 'ดาวน์โหลด macOS (.dmg)';
+            if (macBadgeEl && mac.version) {
+              macBadgeEl.textContent = 'v' + mac.version + ' · ' + (mac.arch || 'universal');
+            }
+          }
+        }
+        const linux = channels.find(c => c.platform === 'linux');
+        if (linux && linux.url && linuxBtn) {
+          const linuxUrl = new URL(linux.url);
+          if (linuxUrl.hostname === 'github.com' && /^\/methastrategy\/(?:meCraft|meApps)\/releases\/download\/[^/]+\/[^/]+\.(AppImage|deb)$/i.test(linuxUrl.pathname)) {
+            linuxBtn.href = linuxUrl.href;
+            linuxBtn.textContent = 'ดาวน์โหลด Linux (.AppImage)';
+            if (linuxBadgeEl && linux.version) {
+              linuxBadgeEl.textContent = 'v' + linux.version + ' · ' + (linux.arch || 'x64');
+            }
           }
         }
       })

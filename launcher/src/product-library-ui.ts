@@ -10,6 +10,15 @@ import {
   type CatalogSection,
   type CatalogStatus,
 } from './catalog';
+import { renderQrSvg, type QrSvgOptions } from './qr-svg';
+
+function safeRenderQrSvg(text: string, opts: QrSvgOptions): string {
+  try {
+    return renderQrSvg(text, opts);
+  } catch {
+    return '';
+  }
+}
 
 export interface LibraryViewOptions {
   lang: 'en' | 'th';
@@ -390,6 +399,16 @@ export function renderProductDetailView(
   const specs = product.specs?.[opts.lang] ?? [];
   const formats = product.supportedFormats ?? [];
   const shortcuts = opts.showcaseMeta?.shortcuts ?? [];
+  const mobileHandoffUrl = product.id === 'mecraft'
+    ? 'https://meapps.vercel.app/'
+    : `https://meapps.vercel.app/apps/${product.id}/`;
+  const hasIosChannel = product.channels.some(ch => ch.platform === 'ios');
+  const detailQrSvg = product.status !== 'in-dev'
+    ? safeRenderQrSvg(mobileHandoffUrl, {
+      size: 136,
+      ariaLabel: th ? `QR Code เปิด ${product.name} บนมือถือ` : `QR Code to open ${product.name} on mobile`,
+    })
+    : '';
 
   const renderChannelCard = (ch: CatalogChannel, isRecommended: boolean) => {
     const isDirect = DIRECT_CHANNEL_TYPES.has(ch.type);
@@ -556,6 +575,20 @@ export function renderProductDetailView(
         `}
       </div>
 
+      ${detailQrSvg ? `
+        <div class="shared-detail-section">
+          <div class="qr-handoff-card" data-qr-handoff="true">
+            <div class="qr-handoff-code" aria-hidden="false">${detailQrSvg}</div>
+            <div class="qr-handoff-copy">
+              <span class="qr-handoff-badge">PC → Mobile</span>
+              <h3>${th ? (hasIosChannel ? 'สแกนเพื่อเปิดติดตั้งบน iPhone / iPad' : 'สแกนเพื่อเปิดหน้านี้บนมือถือ') : (hasIosChannel ? 'Scan to Install on iPhone / iPad' : 'Scan to Open on Your Phone')}</h3>
+              <p>${th ? 'ใช้กล้องมือถือสแกน QR Code นี้เพื่อเปิดหน้าดาวน์โหลดบน Safari หรือ Chrome ทันทีโดยไม่ต้องพิมพ์ลิงก์' : 'Point your phone camera at this QR code to open this page directly in Safari or Chrome.'}</p>
+              <code class="qr-handoff-url">${esc(mobileHandoffUrl)}</code>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+
       ${specs.length > 0 ? `
         <div class="shared-detail-section">
           <h2>${th ? 'ความสามารถหลัก' : 'Key Capabilities'}</h2>
@@ -640,6 +673,11 @@ export function renderIosInstallSheetModal(
 
   const links = getIosInstallLinks(product, iosChannel);
   const bundleId = iosChannel.bundleId || product.bundleId || `app.meapps.library.${product.id}`;
+  const iosPageUrl = `https://meapps.vercel.app/apps/${product.id}/`;
+  const iosQrSvg = safeRenderQrSvg(iosPageUrl, {
+    size: 116,
+    ariaLabel: th ? `QR Code เปิดหน้าติดตั้ง ${product.name} บน iPhone` : `QR Code to open ${product.name} install page on iPhone`,
+  });
 
   return `
     <div class="homescreen-modal-overlay ios-sheet-overlay" id="ios-install-sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="ios-sheet-title">
@@ -655,6 +693,17 @@ export function renderIosInstallSheetModal(
             <span><strong>${th ? 'รุ่น:' : 'Version:'}</strong> v${esc(iosChannel.version)}</span>
             ${iosChannel.sizeBytes ? `<span><strong>${th ? 'ขนาด:' : 'Size:'}</strong> ${esc(formatBytes(iosChannel.sizeBytes))}</span>` : ''}
           </div>
+
+          ${iosQrSvg ? `
+            <div class="qr-handoff-card is-compact" data-qr-ios-sheet="true">
+              <div class="qr-handoff-code">${iosQrSvg}</div>
+              <div class="qr-handoff-copy">
+                <span class="qr-handoff-badge">PC → iPhone</span>
+                <h3>${th ? 'กำลังเปิดบนคอมอยู่ใช่ไหม? สแกนด้วยกล้อง iPhone' : 'Viewing on PC? Scan with iPhone Camera'}</h3>
+                <p>${th ? 'สแกนเพื่อเปิดหน้านี้บน Safari ใน iPhone แล้วกดติดตั้งผ่าน AltStore / SideStore หรือ OTA ได้ทันที' : 'Scan to open this page in iPhone Safari for 1-tap AltStore, SideStore, or OTA install.'}</p>
+              </div>
+            </div>
+          ` : ''}
 
           ${links.otaUrl ? `
             <div class="homescreen-step-box ios-tier-box is-ota">
