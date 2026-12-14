@@ -4460,9 +4460,12 @@ console.log(initializeStudio(pdfStudio));`,
     return `
     <dialog class="steam-auth-win ws-auth-dialog" id="steam-auth-gate" aria-labelledby="ws-auth-title">
       <div class="steam-auth-body">
+        <button type="button" class="ws-auth-close" id="ws-auth-close" aria-label="${isTh ? 'ปิดหน้าต่าง' : 'Close dialog'}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
         <div class="auth-brand">
           <h2 class="auth-title" id="ws-auth-title">${isTh ? 'เข้าสู่ระบบ meApps' : 'Sign in to meApps'}</h2>
-          <p class="auth-subtitle">${isTh ? 'ไม่บังคับเข้าสู่ระบบ — คุณใช้โปรแกรมทั้งหมดได้ทันทีในฐานะผู้เยี่ยมชม' : 'Sign-in is optional — use all studios and tools freely as a guest.'}</p>
+          <p class="auth-subtitle">${isTh ? 'ไม่บังคับเข้าสู่ระบบ — ใช้งานทุกสตูดิโอและแอปได้ทันทีโดยไม่ต้องล็อกอิน' : 'Optional — use all studios and apps without signing in.'}</p>
         </div>
 
         ${this.authError ? `
@@ -4474,7 +4477,7 @@ console.log(initializeStudio(pdfStudio));`,
 
         <form class="auth-form" id="modal-auth-form">
           <div class="form-group">
-            <label for="modal-auth-email">${isTh ? 'อีเมล (Gmail / Email)' : 'Gmail / Email Address'}</label>
+            <label for="modal-auth-email">${isTh ? 'อีเมล' : 'Email Address'}</label>
             <div class="input-wrapper">
               <input type="email" id="modal-auth-email" class="auth-input" placeholder="you@gmail.com" required autocomplete="email" />
             </div>
@@ -4484,38 +4487,25 @@ console.log(initializeStudio(pdfStudio));`,
             <label for="modal-auth-password">${isTh ? 'รหัสผ่าน' : 'Password'}</label>
             <div class="input-wrapper">
               <input type="password" id="modal-auth-password" class="auth-input" placeholder="••••••••" minlength="6" required autocomplete="current-password" />
-              <button type="button" class="btn-toggle-pwd" id="modal-btn-toggle-pwd" aria-label="Toggle password visibility">👁️</button>
+              <button type="button" class="btn-toggle-pwd" id="modal-btn-toggle-pwd" aria-label="${isTh ? 'แสดงหรือซ่อนรหัสผ่าน' : 'Toggle password visibility'}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
 
           <button type="submit" class="btn-auth-submit" id="modal-btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
-            ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Authenticating...') : (isTh ? 'เข้าสู่ระบบ meApps' : this.t.signInBtn)}
+            ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Signing in...') : (isTh ? 'เข้าสู่ระบบ' : 'Sign In')}
           </button>
 
-          <div class="desktop-auth-signup-box" style="margin-top: 12px;">
-            <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : "Don't have a meApps account yet?"}</span>
+          <div class="desktop-auth-signup-box">
+            <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : 'New to meApps?'}</span>
             <a href="https://meapps.vercel.app/auth?tab=signup&source=desktop" target="_blank" rel="noopener noreferrer" class="btn-desktop-web-link" id="modal-link-web-signup">
-              <span>${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create Account on meApps Web →'}</span>
+              <span>${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create account on meApps Web →'}</span>
             </a>
-          </div>
-
-          <!-- Desktop Sync Code Import Drawer -->
-          <div class="auth-sync-desktop-box" style="margin-top: 12px;">
-            <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">
-              ${this.showSyncImport 
-                ? (isTh ? 'ซ่อนช่องกรอกรหัสเชื่อมต่อ' : 'Hide sync code')
-                : (isTh ? 'ใช้รหัสเชื่อมต่อจากเว็บ' : 'Use a web sync code')}
-            </button>
-            <div class="sync-import-form" id="sync-import-drawer" style="${this.showSyncImport ? '' : 'display: none;'}">
-              <input type="text" id="input-sync-code" placeholder="MC3.eyJhbGciOi..." class="input-sync-code" spellcheck="false" />
-              <button type="button" id="btn-submit-sync-code" class="btn-submit-sync">
-                ${isTh ? 'นำเข้ารหัสและเข้าสู่ระบบ' : 'Import & Sign In'}
-              </button>
-            </div>
           </div>
         </form>
         ${this.renderAuthPrivacyNotice()}
-        <button type="button" class="ws-btn-subtle" id="ws-auth-back">${isTh ? 'ใช้งานต่อโดยไม่ต้องเข้าสู่ระบบ (กลับไปที่คลัง)' : 'Continue as Guest (Back to Library)'}</button>
+        <button type="button" class="ws-btn-subtle" id="ws-auth-back">${isTh ? 'ใช้งานต่อโดยไม่ต้องเข้าสู่ระบบ' : 'Continue as Guest'}</button>
       </div>
     </dialog>`;
   }
@@ -4616,25 +4606,11 @@ console.log(initializeStudio(pdfStudio));`,
         </button>
 
         ${this.isDesktopMode() ? `
-        <div class="desktop-auth-signup-box" style="margin-top: 12px;">
-          <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : "Don't have a meApps account yet?"}</span>
+        <div class="desktop-auth-signup-box">
+          <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : 'New to meApps?'}</span>
           <a href="https://meapps.vercel.app/auth?tab=signup&source=desktop" target="_blank" rel="noopener noreferrer" class="btn-desktop-web-link" id="modal-link-web-signup">
-            <span>${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create Account on meApps Web →'}</span>
+            <span>${isTh ? 'สมัครสมาชิกที่เว็บ meApps →' : 'Create account on meApps Web →'}</span>
           </a>
-        </div>
-        <!-- Desktop Sync Code Import Option -->
-        <div class="auth-sync-desktop-box" style="margin-top: 14px;">
-          <button type="button" class="btn-toggle-sync-import" id="btn-toggle-sync-import">
-            ${this.showSyncImport 
-              ? (isTh ? '▲ ซ่อนช่องกรอกรหัสจากเว็บ' : '▲ Hide Web Sync Input') 
-              : (isTh ? '📥 หรือวางรหัสเชื่อมต่อจาก meApps Web' : '📥 Or Paste Sync Code from meApps Web')}
-          </button>
-          <div class="sync-import-form" id="sync-import-drawer" style="${this.showSyncImport ? '' : 'display: none;'}">
-            <input type="text" id="input-sync-code" placeholder="MC3.eyJhbGciOi..." class="input-sync-code" spellcheck="false" />
-            <button type="button" id="btn-submit-sync-code" class="btn-submit-sync">
-              ${isTh ? 'นำเข้ารหัสและเข้าสู่ระบบ' : 'Import & Sign In'}
-            </button>
-          </div>
         </div>
         ` : ''}
 
@@ -6672,7 +6648,11 @@ console.log(initializeStudio(pdfStudio));`,
       event.preventDefault();
       void closeDesktopAuth();
     });
+    authDialog?.addEventListener('click', event => {
+      if (event.target === authDialog) void closeDesktopAuth();
+    });
     if (authDialog && !authDialog.open && typeof authDialog.showModal === 'function') authDialog.showModal();
+    document.getElementById('ws-auth-close')?.addEventListener('click', () => void closeDesktopAuth());
     document.getElementById('ws-auth-back')?.addEventListener('click', () => void closeDesktopAuth());
 
     // ── Shared Product Library Controls (Web & Desktop) ──

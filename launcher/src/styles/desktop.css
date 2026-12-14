@@ -799,7 +799,7 @@
 
 /* ── Desktop Controls & Buttons ── */
 .ws-desktop-frame :is(.ws-btn-subtle, .ws-btn-outline, .ws-lang-btn, .ws-signin-btn, .ws-table-btn),
-.ws-auth-dialog :is(.ws-btn-subtle, .btn-auth-google, .btn-toggle-sync-import) {
+.ws-auth-dialog :is(.ws-btn-subtle, .btn-auth-google) {
   min-height: 40px;
   padding: 8px 14px;
   border: 1px solid var(--desktop-line-strong);
@@ -837,7 +837,7 @@
 }
 
 .ws-desktop-frame :is(.ws-btn-subtle, .ws-btn-outline, .ws-lang-btn, .ws-signin-btn, .ws-table-btn):hover,
-.ws-auth-dialog :is(.ws-btn-subtle, .btn-auth-google, .btn-toggle-sync-import):hover {
+.ws-auth-dialog :is(.ws-btn-subtle, .btn-auth-google):hover {
   background: var(--desktop-hover);
   border-color: var(--desktop-line-accent);
 }
@@ -850,17 +850,50 @@
 
 /* ── Auth Dialog ── */
 .ws-auth-dialog {
-  width: min(440px, calc(100% - 32px));
-  max-height: calc(100% - 24px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
   padding: 0;
   overflow-y: auto;
   background: var(--desktop-side);
   border: 1px solid var(--desktop-line-strong);
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
 }
-.ws-auth-dialog::backdrop { background: rgba(7, 8, 12, 0.72); }
-.ws-auth-dialog .steam-auth-body { display: block; padding: 24px; }
-.ws-auth-dialog .auth-brand { margin: 0 0 18px; text-align: start; }
+.ws-auth-dialog::backdrop {
+  background: rgba(7, 8, 12, 0.76);
+  backdrop-filter: blur(4px);
+}
+.ws-auth-dialog .steam-auth-body {
+  position: relative;
+  display: block;
+  padding: 26px 24px 22px;
+}
+.ws-auth-dialog .ws-auth-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desktop-muted);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out-expo), color 150ms var(--ease-out-expo), border-color 150ms var(--ease-out-expo);
+}
+.ws-auth-dialog .ws-auth-close:hover {
+  background: var(--desktop-hover);
+  border-color: var(--desktop-line-strong);
+  color: var(--desktop-text);
+}
+.ws-auth-dialog .auth-brand { margin: 0 0 18px; padding-right: 40px; text-align: start; }
 .ws-auth-dialog .auth-title {
   font-family: var(--font-display);
   color: var(--desktop-text);
@@ -868,7 +901,11 @@
   -webkit-text-fill-color: currentColor;
   font-size: 1.375rem;
 }
-.ws-auth-dialog .auth-subtitle { color: var(--desktop-muted); }
+.ws-auth-dialog .auth-subtitle {
+  color: var(--desktop-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
 .ws-auth-dialog .auth-tabs { padding: 4px; border-radius: 8px; background: var(--desktop-panel); }
 .ws-auth-dialog .auth-tab { border-radius: 6px; color: var(--desktop-muted); }
 .ws-auth-dialog :is(.auth-tab, .auth-input, .btn-toggle-pwd) { min-height: 44px; }
@@ -886,7 +923,53 @@
   color: var(--desktop-text);
 }
 .ws-auth-dialog .auth-input::placeholder { color: var(--desktop-subtle); }
-.ws-auth-dialog #ws-auth-back { width: 100%; margin-top: 14px; }
+.ws-auth-dialog .btn-toggle-pwd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--desktop-muted);
+  transition: color 150ms var(--ease-out-expo);
+}
+.ws-auth-dialog .btn-toggle-pwd:hover { color: var(--desktop-text); }
+.ws-auth-dialog .desktop-auth-signup-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--desktop-panel);
+  border: 1px solid var(--desktop-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.ws-auth-dialog .desktop-auth-signup-box > span {
+  font-size: 0.78125rem;
+  color: var(--desktop-muted);
+}
+.ws-auth-dialog .btn-desktop-web-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: color 150ms var(--ease-out-expo);
+}
+.ws-auth-dialog .btn-desktop-web-link:hover {
+  color: var(--desktop-text);
+  text-decoration: underline;
+}
+.ws-auth-dialog .auth-privacy-note {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--desktop-muted);
+  text-align: center;
+}
+.ws-auth-dialog .auth-privacy-note a {
+  color: var(--desktop-text);
+  text-decoration: underline;
+}
+.ws-auth-dialog #ws-auth-back { width: 100%; margin-top: 12px; }
 
 /* ── Desktop Sibling Modals (iOS Sheet & Software Update) ── */
 .ws-desktop-frame ~ .ios-sheet-overlay .ios-sheet-card {

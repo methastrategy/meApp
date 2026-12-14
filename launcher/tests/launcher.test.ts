@@ -974,11 +974,12 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(doc.getElementById('modal-btn-auth-google')).toBeNull();
       expect(doc.getElementById('ws-auth-back')).not.toBeNull();
 
-      // 3. Test Sync Code Import Drawer exists in Steam Auth Gate
-      expect(doc.getElementById('btn-toggle-sync-import')).not.toBeNull();
-      expect(doc.getElementById('sync-import-drawer')).not.toBeNull();
-      expect(doc.getElementById('input-sync-code')).not.toBeNull();
-      expect(doc.getElementById('btn-submit-sync-code')).not.toBeNull();
+      // 3. Sync Code Import Drawer is removed from Desktop Sign-In; close button is present
+      expect(doc.getElementById('ws-auth-close')).not.toBeNull();
+      expect(doc.getElementById('btn-toggle-sync-import')).toBeNull();
+      expect(doc.getElementById('sync-import-drawer')).toBeNull();
+      expect(doc.getElementById('input-sync-code')).toBeNull();
+      expect(doc.getElementById('btn-submit-sync-code')).toBeNull();
     });
 
     it('Step 2: renders Email & Password Sign-In, Web Sign-Up redirect, and Web Sync in Desktop Mode (no Google OAuth)', () => {
@@ -1002,8 +1003,8 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
       expect(webSignupLink).not.toBeNull();
       expect(webSignupLink?.getAttribute('href')).toContain('meapps.vercel.app/auth?tab=signup');
 
-      // 4. Desktop Sync Code drawer toggle exists
-      expect(doc.getElementById('btn-toggle-sync-import')).not.toBeNull();
+      // 4. Desktop Sync Code drawer is removed
+      expect(doc.getElementById('btn-toggle-sync-import')).toBeNull();
 
       // 5. Verify no Demo Bypass button exists
       expect(doc.getElementById('modal-btn-auth-demo')).toBeNull();
