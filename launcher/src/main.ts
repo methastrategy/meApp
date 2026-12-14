@@ -3678,7 +3678,7 @@ console.log(initializeStudio(pdfStudio));`,
         return override;
       }
     }
-    return this.isDesktopMode() ? DEFAULT_DESKTOP_CATALOG_V2_URL : DEFAULT_WEB_CATALOG_V2_URL;
+    return this.bridge.isTauri() ? DEFAULT_DESKTOP_CATALOG_V2_URL : DEFAULT_WEB_CATALOG_V2_URL;
   }
 
   private async loadSharedCatalog(): Promise<void> {

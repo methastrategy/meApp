@@ -350,8 +350,8 @@ describe('Shared Product Catalog v2 & Build Validation', () => {
     wsSearchReset.value = '';
     wsSearchReset.dispatchEvent({ type: 'input' } as unknown as Event);
     tab('library').click();
-    expect(cardIds()).toContain('sample-ios-game');
-    const iosSheetBtn = desktopDom.doc.getElementById('ws-shared-catalog-grid')!.querySelector('[data-open-ios-sheet="sample-ios-game"]') as HTMLButtonElement;
+    expect(cardIds()).toEqual(expect.arrayContaining(['ipogo', 'terraria', 'gta-v']));
+    const iosSheetBtn = desktopDom.doc.getElementById('ws-shared-catalog-grid')!.querySelector('[data-open-ios-sheet="ipogo"]') as HTMLButtonElement;
     expect(iosSheetBtn).not.toBeNull();
     iosSheetBtn.click();
     expect(desktopDom.doc.getElementById('ios-install-sheet-overlay')).not.toBeNull();

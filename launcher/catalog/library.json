@@ -1,1 +1,171 @@
-{"products":[{"id":"sample-ios-game","section":"library","name":"Sample & Test Game","category":"game","categoryLabel":{"en":"Game","th":"เกม"},"tagline":{"en":"Sample game","th":"เกมตัวอย่าง"},"description":{"en":"Sample iOS & Desktop game","th":"เกมตัวอย่างสำหรับ iOS และเดสก์ท็อป"},"status":"active","version":"2.1.0","publisher":"Community Dev","bundleId":"com.example.samplegame","minOsVersion":"15.0","icon":"mobile","accentColor":"#c5a45e","glowColor":"rgba(197,164,94,0.3)","keywords":["game","ios"],"channels":[{"platform":"ios","type":"ios-ota","stability":"stable","version":"2.1.0","arch":"arm64","url":"https://cdn.example.com/ios/sample-2.1.0.ipa","sizeBytes":2500000000,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","signed":true,"bundleId":"com.example.samplegame"},{"platform":"macos","type":"macos-dmg","stability":"stable","version":"2.1.0","arch":"universal","url":"https://cdn.example.com/mac/sample-2.1.0.dmg","sizeBytes":150000000,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"platform":"linux","type":"linux-appimage","stability":"stable","version":"2.1.0","arch":"x64","url":"https://cdn.example.com/linux/sample-2.1.0.AppImage","sizeBytes":120000000,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}]}
+{
+  "products": [
+    {
+      "id": "ipogo",
+      "section": "library",
+      "name": "iPoGo (Pokémon GO)",
+      "category": "game",
+      "categoryLabel": {
+        "en": "Game",
+        "th": "เกม"
+      },
+      "tagline": {
+        "en": "Pokémon GO Enhanced Client for iOS (v4.8.1 IPA)",
+        "th": "Pokémon GO เวอร์ชันเสริมฟีเจอร์สำหรับ iOS (v4.8.1 IPA)"
+      },
+      "description": {
+        "en": "iPoGo v4.8.1 iOS IPA from ipogo.app. Install via AltStore, SideStore, TrollStore, or Sideloadly.",
+        "th": "ไฟล์ติดตั้ง iPoGo v4.8.1 (.ipa) จาก ipogo.app รองรับการติดตั้งผ่าน AltStore, SideStore, TrollStore หรือ Sideloadly"
+      },
+      "status": "active",
+      "version": "4.8.1",
+      "publisher": "iPoGo (ipogo.app)",
+      "bundleId": "com.nianticlabs.pokemongo",
+      "minOsVersion": "15.0",
+      "sideloadNotes": {
+        "en": "Official mirror from https://ipogo.app/. Install via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "ลิงก์ตรงจาก https://ipogo.app/ สามารถติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore ได้ทันที"
+      },
+      "icon": "mobile",
+      "image": "/branding/library/ipogo.svg",
+      "accentColor": "#3b82f6",
+      "glowColor": "rgba(59,130,246,0.3)",
+      "keywords": [
+        "ipogo",
+        "pokemon",
+        "pokemongo",
+        "game",
+        "ipa",
+        "ios",
+        "sideload"
+      ],
+      "supportedFormats": [
+        "IPA"
+      ],
+      "channels": [
+        {
+          "platform": "ios",
+          "type": "ios-ipa",
+          "stability": "stable",
+          "version": "4.8.1",
+          "arch": "arm64",
+          "url": "https://download2.ipogo.app/ipogo-4.8.1.ipa",
+          "externalMirror": true,
+          "bundleId": "com.nianticlabs.pokemongo"
+        }
+      ]
+    },
+    {
+      "id": "terraria",
+      "section": "library",
+      "name": "Terraria",
+      "category": "game",
+      "categoryLabel": {
+        "en": "Game",
+        "th": "เกม"
+      },
+      "tagline": {
+        "en": "2D Sandbox Adventure & Crafting RPG (v1.4.5.2 IPA)",
+        "th": "เกมผจญภัย Sandbox 2D คราฟต์ของและสู้บอส (v1.4.5.2 IPA)"
+      },
+      "description": {
+        "en": "Dig, fight, explore, and build in Terraria for iOS (Terraria-v1-4-52.ipa). Download the .ipa from the mirror link and install via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "เกม Terraria สำหรับ iOS (Terraria-v1-4-52.ipa) กดเปิดลิงก์ดาวน์โหลดเพื่อบันทึกไฟล์ .ipa แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
+      },
+      "status": "active",
+      "version": "1.4.5.2",
+      "publisher": "Re-Logic / 505 Games",
+      "bundleId": "com.505games.terraria",
+      "minOsVersion": "12.0",
+      "sideloadNotes": {
+        "en": "Open the download page to save Terraria-v1-4-52.ipa, then sideload via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "เปิดหน้าดาวน์โหลดเพื่อบันทึกไฟล์ Terraria-v1-4-52.ipa ลงเครื่อง แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
+      },
+      "icon": "mobile",
+      "image": "/branding/library/terraria.svg",
+      "accentColor": "#22c55e",
+      "glowColor": "rgba(34,197,94,0.3)",
+      "keywords": [
+        "terraria",
+        "game",
+        "ipa",
+        "ios",
+        "sandbox",
+        "sideload"
+      ],
+      "supportedFormats": [
+        "IPA"
+      ],
+      "channels": [
+        {
+          "platform": "ios",
+          "type": "ios-ipa",
+          "stability": "stable",
+          "version": "1.4.5.2",
+          "arch": "arm64",
+          "url": "https://fuckingfast.net/qv9tgmhraody",
+          "externalMirror": true,
+          "bundleId": "com.505games.terraria"
+        }
+      ]
+    },
+    {
+      "id": "gta-v",
+      "section": "library",
+      "name": "GTA V (TH Mod)",
+      "category": "game",
+      "categoryLabel": {
+        "en": "Game",
+        "th": "เกม"
+      },
+      "tagline": {
+        "en": "GTA V Mobile Port — Thai Mod Edition (v1.0 IPA)",
+        "th": "GTA V พอร์ตมือถือ เวอร์ชันม็อดภาษาไทย (v1.0 IPA)"
+      },
+      "description": {
+        "en": "GTA V (TH Mod by Chiwwie Mods) v1.0 verified iOS IPA (97.2 MB). Download from Gofile or re-host on Cloudflare R2 for 1-tap AltStore install, then sideload via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "GTA V (TH Mod by Chiwwie Mods) v1.0 ไฟล์ .ipa ตรวจสอบ SHA-256 แล้ว (97.2 MB) ดาวน์โหลดจาก Gofile แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
+      },
+      "status": "active",
+      "version": "1.0",
+      "publisher": "Chiwwie Mods",
+      "bundleId": "com.macport.gtav",
+      "minOsVersion": "15.0",
+      "sideloadNotes": {
+        "en": "Download GTAV-TH by chiwwie mods.ipa from Gofile and install via Sideloadly, AltStore, SideStore, or TrollStore. (Upload to Cloudflare R2 later for 1-tap AltStore direct download.)",
+        "th": "ดาวน์โหลดไฟล์ GTAV-TH by chiwwie mods.ipa จากหน้า Gofile แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore (อัปโหลดขึ้น R2 ภายหลังเพื่อให้ AltStore โหลดตรง 1-Tap ได้)"
+      },
+      "icon": "mobile",
+      "image": "/branding/library/gta-v.svg",
+      "accentColor": "#f59e0b",
+      "glowColor": "rgba(245,158,11,0.3)",
+      "keywords": [
+        "gta",
+        "gtav",
+        "gta-v",
+        "chiwwie",
+        "game",
+        "ipa",
+        "ios",
+        "sideload"
+      ],
+      "supportedFormats": [
+        "IPA"
+      ],
+      "channels": [
+        {
+          "platform": "ios",
+          "type": "ios-ipa",
+          "stability": "stable",
+          "version": "1.0",
+          "arch": "arm64",
+          "url": "https://gofile.io/d/0756621c-f1d3-4d7c-84c4-9f061398faf3",
+          "sizeBytes": 101953431,
+          "sha256": "9400f8972b40c8fc47cfdc5778c45daf0eda51bc555488093af373f40e12e973",
+          "externalMirror": true,
+          "bundleId": "com.macport.gtav"
+        }
+      ]
+    }
+  ]
+}

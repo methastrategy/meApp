@@ -248,12 +248,29 @@ export function buildCatalogFiles({
   fs.writeFileSync(path.join(outDir, 'v2.json'), JSON.stringify(v2, null, 2) + '\n', 'utf8');
   fs.writeFileSync(path.join(outDir, 'v1.json'), JSON.stringify(v1, null, 2) + '\n', 'utf8');
 
-  const launcherLibraryPath = path.join(rootDir, 'launcher', 'catalog', 'library.json');
-  if (libraryPath && fs.existsSync(libraryPath) && fs.existsSync(path.dirname(launcherLibraryPath))) {
-    fs.copyFileSync(libraryPath, launcherLibraryPath);
-  }
-
   const iosFeeds = iosOutDir ? buildIosFeeds(v2, { outDir: iosOutDir }) : null;
+
+  const isDefaultBuild =
+    Boolean(libraryPath) &&
+    path.resolve(libraryPath) === path.join(rootDir, 'catalog', 'library.json') &&
+    path.resolve(outDir) === path.join(rootDir, 'public', 'catalog');
+
+  if (isDefaultBuild) {
+    const launcherDir = path.join(rootDir, 'launcher');
+    const launcherLibraryPath = path.join(launcherDir, 'catalog', 'library.json');
+    if (fs.existsSync(libraryPath) && fs.existsSync(path.dirname(launcherLibraryPath))) {
+      fs.copyFileSync(libraryPath, launcherLibraryPath);
+    }
+    const launcherCatalogDir = path.join(launcherDir, 'public', 'catalog');
+    fs.mkdirSync(launcherCatalogDir, { recursive: true });
+    fs.copyFileSync(path.join(outDir, 'v2.json'), path.join(launcherCatalogDir, 'v2.json'));
+    fs.copyFileSync(path.join(outDir, 'v1.json'), path.join(launcherCatalogDir, 'v1.json'));
+    if (iosOutDir && fs.existsSync(path.join(iosOutDir, 'source.json'))) {
+      const launcherIosDir = path.join(launcherDir, 'public', 'ios');
+      fs.mkdirSync(launcherIosDir, { recursive: true });
+      fs.copyFileSync(path.join(iosOutDir, 'source.json'), path.join(launcherIosDir, 'source.json'));
+    }
+  }
 
   return { v2, v1, iosFeeds };
 }

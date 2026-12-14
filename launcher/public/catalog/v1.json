@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "appId": "medocs",
+      "platform": "windows-x64",
+      "version": "1.0.5",
+      "releaseTag": "medocs-v1.0.5",
+      "url": "https://github.com/methastrategy/meCraft/releases/download/medocs-v1.0.5/medoc.exe",
+      "sizeBytes": 13255680,
+      "sha256": "4f881c3fa2a0b8669c574246b46e0d96a7947e8aca4e2ed076f36b33b8b948ca"
+    },
+    {
+      "appId": "medoc",
+      "platform": "windows-x64",
+      "version": "1.0.5",
+      "releaseTag": "medocs-v1.0.5",
+      "url": "https://github.com/methastrategy/meCraft/releases/download/medocs-v1.0.5/medoc.exe",
+      "sizeBytes": 13255680,
+      "sha256": "4f881c3fa2a0b8669c574246b46e0d96a7947e8aca4e2ed076f36b33b8b948ca"
+    }
+  ]
+}
