@@ -67,9 +67,23 @@ function copyDir(src, dest) {
 }
 
 // 3. Assemble distribution:
-// Root (/) -> meApps Launcher Web Portal
-console.log('[build-web] Assembling root portal from the Launcher web artifact...');
-copyDir(sourceDist('launcher'), distDir);
+// Root (/) -> meApps Launcher Web Portal (build launcher/ directly when present, fallback to staged artifact)
+const launcherDir = path.join(rootDir, 'launcher');
+const launcherDistDir = path.join(launcherDir, 'dist');
+let rootPortalSource = sourceDist('launcher');
+if (fs.existsSync(path.join(launcherDir, 'package.json'))) {
+  console.log('[build-web] Building launcher/ directly for root web portal...');
+  execSync('npm run build', { cwd: launcherDir, stdio: 'inherit' });
+  if (fs.existsSync(path.join(launcherDistDir, 'index.html'))) {
+    rootPortalSource = launcherDistDir;
+  } else {
+    console.warn('[build-web] launcher/dist/index.html missing after build; falling back to staged launcher artifact.');
+  }
+} else {
+  console.log('[build-web] launcher/ directory absent; using staged launcher web artifact.');
+}
+console.log(`[build-web] Assembling root portal from ${rootPortalSource === launcherDistDir ? 'local launcher/dist' : 'staged launcher web artifact'}...`);
+copyDir(rootPortalSource, distDir);
 
 // Subpath (/mepdf) -> mePDF Studio
 console.log('[build-web] Assembling mePDF Studio into dist/mepdf...');
@@ -185,12 +199,21 @@ if (fs.existsSync(catalogV2Path)) {
 console.log('[build-web] Generating downloads portal HTML...');
 execSync('node scripts/generate-downloads-portal.js', { cwd: rootDir, stdio: 'inherit' });
 
-// Public assets if available
+// Public assets if available (includes public/ios/source.json, public/ios/manifests/*, public/sw.js, public/branding/library/*)
 const publicDir = path.join(rootDir, 'public');
 if (fs.existsSync(publicDir)) {
   console.log('[build-web] Copying root public assets to dist...');
   copyDir(publicDir, distDir);
 }
+
+const iosManifestsDir = path.join(distDir, 'ios', 'manifests');
+const iosManifestCount = fs.existsSync(iosManifestsDir)
+  ? fs.readdirSync(iosManifestsDir).filter(f => f.endsWith('.plist')).length
+  : 0;
+const libraryArtDir = path.join(distDir, 'branding', 'library');
+const libraryArtCount = fs.existsSync(libraryArtDir)
+  ? fs.readdirSync(libraryArtDir).filter(f => !f.startsWith('.')).length
+  : 0;
 
 console.log('[build-web] Multi-app dist assembled:');
 console.log(`  - /           -> Launcher Web Hub (${fs.existsSync(path.join(distDir, 'index.html')) ? 'OK' : 'MISSING'})`);
@@ -198,6 +221,10 @@ console.log(`  - /auth/      -> Auth Relay (${fs.existsSync(path.join(distDir, '
 console.log(`  - /desktop-auth/ -> Desktop PKCE Relay (${fs.existsSync(path.join(distDir, 'desktop-auth/index.html')) ? 'OK' : 'MISSING'})`);
 console.log(`  - /downloads/ -> Downloads Hub (${fs.existsSync(path.join(distDir, 'downloads/index.html')) ? 'OK' : 'MISSING'})`);
 console.log(`  - /updates/launcher/stable.json -> Launcher Auto-Updater Feed (${fs.existsSync(path.join(distDir, 'updates/launcher/stable.json')) ? 'OK' : 'MISSING'})`);
+console.log(`  - /ios/source.json -> iOS AltStore/SideStore Source (${fs.existsSync(path.join(distDir, 'ios/source.json')) ? 'OK' : 'MISSING'})`);
+console.log(`  - /ios/manifests/  -> iOS OTA Manifests (${fs.existsSync(iosManifestsDir) ? `OK (${iosManifestCount} plists)` : 'MISSING'})`);
+console.log(`  - /sw.js      -> Service Worker (${fs.existsSync(path.join(distDir, 'sw.js')) ? 'OK' : 'MISSING'})`);
+console.log(`  - /branding/library/ -> Library Cover Artworks (${fs.existsSync(libraryArtDir) ? `OK (${libraryArtCount} files)` : 'MISSING'})`);
 console.log(`  - /mepdf/     -> mePDF Studio (${fs.existsSync(path.join(distDir, 'mepdf/index.html')) ? 'OK' : 'MISSING'})`);
 console.log(`  - /mephoto/ -> mePhoto Studio (${fs.existsSync(path.join(distDir, 'mephoto/index.html')) ? 'OK' : 'MISSING'})`);
 console.log(`  - /medrop/  -> meDrop Radial Converter (${fs.existsSync(path.join(distDir, 'medrop/index.html')) ? 'OK' : 'MISSING'})`);

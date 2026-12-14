@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm ci --workspaces=false --ignore-scripts",
+  "installCommand": "npm ci --workspaces=false --ignore-scripts && npm --prefix launcher ci --ignore-scripts",
   "buildCommand": "node scripts/build-web.js",
   "outputDirectory": "dist",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- packages/ public/ catalog/ scripts/build-web.js scripts/web-artifacts.js scripts/app-repo-map.mjs scripts/build-catalog.js scripts/build-ios-feeds.js scripts/generate-downloads-portal.js package.json package-lock.json vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- launcher/ packages/ public/ catalog/ scripts/build-web.js scripts/web-artifacts.js scripts/app-repo-map.mjs scripts/build-catalog.js scripts/build-ios-feeds.js scripts/generate-downloads-portal.js package.json package-lock.json vercel.json",
   "cleanUrls": true,
   "redirects": [
     { "source": "/mepdf", "destination": "/mepdf/", "permanent": true },

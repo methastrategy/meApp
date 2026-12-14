@@ -64,21 +64,21 @@
         "th": "เกม"
       },
       "tagline": {
-        "en": "2D Sandbox Adventure & Crafting RPG (iOS IPA)",
-        "th": "เกมผจญภัย Sandbox 2D คราฟต์ของและสู้บอส (iOS IPA)"
+        "en": "2D Sandbox Adventure & Crafting RPG (v1.4.5.2 IPA)",
+        "th": "เกมผจญภัย Sandbox 2D คราฟต์ของและสู้บอส (v1.4.5.2 IPA)"
       },
       "description": {
-        "en": "Dig, fight, explore, and build in Terraria for iOS. Ready for AltStore, SideStore, TrollStore, or Sideloadly installation once the download mirror URL is attached.",
-        "th": "เกม Terraria สำหรับ iOS พร้อมโครงสำหรับติดตั้งผ่าน AltStore, SideStore, TrollStore หรือ Sideloadly (แทนที่ลิงก์ Dropbox/R2 จริงและเปลี่ยนสถานะเป็น active เมื่อพร้อมแจก)"
+        "en": "Dig, fight, explore, and build in Terraria for iOS (Terraria-v1-4-52.ipa). Download the .ipa from the mirror link and install via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "เกม Terraria สำหรับ iOS (Terraria-v1-4-52.ipa) กดเปิดลิงก์ดาวน์โหลดเพื่อบันทึกไฟล์ .ipa แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
       },
-      "status": "preview",
-      "version": "1.4.4.9",
+      "status": "active",
+      "version": "1.4.5.2",
       "publisher": "Re-Logic / 505 Games",
       "bundleId": "com.505games.terraria",
       "minOsVersion": "12.0",
       "sideloadNotes": {
-        "en": "Install via AltStore / SideStore (1-Tap Source) or Sideloadly on PC/Mac. Replace the placeholder Dropbox URL when your .ipa link is ready.",
-        "th": "ติดตั้งผ่าน AltStore / SideStore หรือ Sideloadly บนคอม (นำลิงก์ Dropbox ?dl=1 หรือ Cloudflare R2 มาแทนที่ URL ตัวอย่างเมื่อพร้อม)"
+        "en": "Open the download page to save Terraria-v1-4-52.ipa, then sideload via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "เปิดหน้าดาวน์โหลดเพื่อบันทึกไฟล์ Terraria-v1-4-52.ipa ลงเครื่อง แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
       },
       "icon": "mobile",
       "accentColor": "#22c55e",
@@ -98,12 +98,69 @@
         {
           "platform": "ios",
           "type": "ios-ipa",
-          "stability": "preview",
-          "version": "1.4.4.9",
+          "stability": "stable",
+          "version": "1.4.5.2",
           "arch": "arm64",
-          "url": "https://www.dropbox.com/scl/fi/REPLACE_WITH_TERRARIA_IPA_LINK/terraria.ipa?dl=1",
+          "url": "https://fuckingfast.net/qv9tgmhraody",
           "externalMirror": true,
           "bundleId": "com.505games.terraria"
+        }
+      ]
+    },
+    {
+      "id": "gta-v",
+      "section": "library",
+      "name": "GTA V (TH Mod)",
+      "category": "game",
+      "categoryLabel": {
+        "en": "Game",
+        "th": "เกม"
+      },
+      "tagline": {
+        "en": "GTA V Mobile Port — Thai Mod Edition (v1.0 IPA)",
+        "th": "GTA V พอร์ตมือถือ เวอร์ชันม็อดภาษาไทย (v1.0 IPA)"
+      },
+      "description": {
+        "en": "GTA V (TH Mod by Chiwwie Mods) v1.0 verified iOS IPA (97.2 MB). Download from Gofile or re-host on Cloudflare R2 for 1-tap AltStore install, then sideload via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "GTA V (TH Mod by Chiwwie Mods) v1.0 ไฟล์ .ipa ตรวจสอบ SHA-256 แล้ว (97.2 MB) ดาวน์โหลดจาก Gofile แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore"
+      },
+      "status": "active",
+      "version": "1.0",
+      "publisher": "Chiwwie Mods",
+      "bundleId": "com.macport.gtav",
+      "minOsVersion": "15.0",
+      "sideloadNotes": {
+        "en": "Download GTAV-TH by chiwwie mods.ipa from Gofile and install via Sideloadly, AltStore, SideStore, or TrollStore. (Upload to Cloudflare R2 later for 1-tap AltStore direct download.)",
+        "th": "ดาวน์โหลดไฟล์ GTAV-TH by chiwwie mods.ipa จากหน้า Gofile แล้วติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore (อัปโหลดขึ้น R2 ภายหลังเพื่อให้ AltStore โหลดตรง 1-Tap ได้)"
+      },
+      "icon": "mobile",
+      "accentColor": "#f59e0b",
+      "glowColor": "rgba(245,158,11,0.3)",
+      "keywords": [
+        "gta",
+        "gtav",
+        "gta-v",
+        "chiwwie",
+        "game",
+        "ipa",
+        "ios",
+        "sideload"
+      ],
+      "supportedFormats": [
+        "IPA"
+      ],
+      "channels": [
+        {
+          "platform": "ios",
+          "type": "ios-ipa",
+          "stability": "stable",
+          "version": "1.0",
+          "arch": "arm64",
+          "url": "https://gofile.io/d/0756621c-f1d3-4d7c-84c4-9f061398faf3",
+          "sizeBytes": 101953431,
+          "sha256": "9400f8972b40c8fc47cfdc5778c45daf0eda51bc555488093af373f40e12e973",
+          "externalMirror": true,
+          "bundleId": "com.macport.gtav"
         }
       ]
     }
