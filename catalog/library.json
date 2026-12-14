@@ -1,6 +1,60 @@
 {
   "products": [
     {
+      "id": "ipogo",
+      "section": "library",
+      "name": "iPoGo (Pokémon GO)",
+      "category": "game",
+      "categoryLabel": {
+        "en": "Game",
+        "th": "เกม"
+      },
+      "tagline": {
+        "en": "Pokémon GO Enhanced Client for iOS (v4.8.1 IPA)",
+        "th": "Pokémon GO เวอร์ชันเสริมฟีเจอร์สำหรับ iOS (v4.8.1 IPA)"
+      },
+      "description": {
+        "en": "iPoGo v4.8.1 iOS IPA from ipogo.app. Install via AltStore, SideStore, TrollStore, or Sideloadly.",
+        "th": "ไฟล์ติดตั้ง iPoGo v4.8.1 (.ipa) จาก ipogo.app รองรับการติดตั้งผ่าน AltStore, SideStore, TrollStore หรือ Sideloadly"
+      },
+      "status": "active",
+      "version": "4.8.1",
+      "publisher": "iPoGo (ipogo.app)",
+      "bundleId": "com.nianticlabs.pokemongo",
+      "minOsVersion": "15.0",
+      "sideloadNotes": {
+        "en": "Official mirror from https://ipogo.app/. Install via Sideloadly, AltStore, SideStore, or TrollStore.",
+        "th": "ลิงก์ตรงจาก https://ipogo.app/ สามารถติดตั้งผ่าน Sideloadly, AltStore, SideStore หรือ TrollStore ได้ทันที"
+      },
+      "icon": "mobile",
+      "accentColor": "#3b82f6",
+      "glowColor": "rgba(59,130,246,0.3)",
+      "keywords": [
+        "ipogo",
+        "pokemon",
+        "pokemongo",
+        "game",
+        "ipa",
+        "ios",
+        "sideload"
+      ],
+      "supportedFormats": [
+        "IPA"
+      ],
+      "channels": [
+        {
+          "platform": "ios",
+          "type": "ios-ipa",
+          "stability": "stable",
+          "version": "4.8.1",
+          "arch": "arm64",
+          "url": "https://download2.ipogo.app/ipogo-4.8.1.ipa",
+          "externalMirror": true,
+          "bundleId": "com.nianticlabs.pokemongo"
+        }
+      ]
+    },
+    {
       "id": "terraria",
       "section": "library",
       "name": "Terraria",

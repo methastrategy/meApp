@@ -10,6 +10,29 @@
   "tintColor": "#c5a45e",
   "apps": [
     {
+      "name": "iPoGo (Pokémon GO)",
+      "bundleIdentifier": "com.nianticlabs.pokemongo",
+      "developerName": "iPoGo (ipogo.app)",
+      "subtitle": "Pokémon GO Enhanced Client for iOS (v4.8.1 IPA)",
+      "localizedDescription": "iPoGo v4.8.1 iOS IPA from ipogo.app. Install via AltStore, SideStore, TrollStore, or Sideloadly.",
+      "iconURL": "https://meapps.vercel.app/icons/icon-512.png",
+      "tintColor": "#3b82f6",
+      "versions": [
+        {
+          "version": "4.8.1",
+          "date": "2026-12-14T04:17:42.069Z",
+          "size": 0,
+          "downloadURL": "https://download2.ipogo.app/ipogo-4.8.1.ipa",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Pokémon GO Enhanced Client for iOS (v4.8.1 IPA)"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
       "name": "Terraria",
       "bundleIdentifier": "com.505games.terraria",
       "developerName": "Re-Logic / 505 Games",
@@ -20,7 +43,7 @@
       "versions": [
         {
           "version": "1.4.4.9",
-          "date": "2026-12-13T16:55:09.485Z",
+          "date": "2026-12-14T04:17:42.069Z",
           "size": 0,
           "downloadURL": "https://www.dropbox.com/scl/fi/REPLACE_WITH_TERRARIA_IPA_LINK/terraria.ipa?dl=1",
           "minOSVersion": "12.0",
