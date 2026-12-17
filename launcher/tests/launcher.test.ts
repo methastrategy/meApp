@@ -41,6 +41,126 @@ import {
   type IdeFile,
 } from '../src/main';
 import { ALL_STUDIOS } from '../src/studio-runner';
+import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
+import { supabase } from '../src/supabase';
+
+describe('Email authentication modal', () => {
+  const email = 'account@example.test';
+  const password = () => crypto.randomUUID();
+  const user: User = {
+    id: 'test-user', email, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '',
+  };
+  const session: Session = {
+    user, access_token: 'fixture-access', refresh_token: 'fixture-refresh', expires_in: 3600, token_type: 'bearer',
+  };
+
+  function openAuth(url = 'https://launcher.example.test/auth?auth=true&mode=web') {
+    const { doc, win } = setupMockDom();
+    win.location = new URL(url);
+    doc.body.innerHTML = '<div id="app"></div>';
+    const auth = supabase!.auth;
+    let onAuthEvent!: (event: AuthChangeEvent, session: Session | null) => void;
+    vi.spyOn(auth, 'onAuthStateChange').mockImplementation(callback => {
+      onAuthEvent = callback;
+      return { data: { subscription: { id: 'test-listener', callback, unsubscribe: vi.fn() } } };
+    });
+    const getSession = vi.spyOn(auth, 'getSession').mockResolvedValue({ data: { session: null }, error: null });
+    const portal = new MeCraftsPortal();
+    (portal as any).lang = 'en';
+    (portal as any).render();
+    (portal as any).attachListeners();
+    const element = (id: string) => doc.getElementById(id);
+    const submit = () => element('modal-auth-form').dispatchEvent({ type: 'submit', preventDefault() {} });
+    return { auth, portal, element, submit, getSession, emit: (event: AuthChangeEvent, current: Session) => onAuthEvent(event, current) };
+  }
+
+  it('opens forgot-password mode and submits the email with the /auth redirect', async () => {
+    const { auth, element, submit, portal } = openAuth();
+    try {
+      const reset = vi.spyOn(auth, 'resetPasswordForEmail').mockResolvedValue({ data: {}, error: null });
+      element('modal-auth-email').value = email;
+      element('modal-link-forgot-pwd').click();
+      expect(element('modal-auth-password')).toBeNull();
+      expect(element('modal-auth-email').getAttribute('value')).toBe(email);
+      element('modal-auth-email').value = email;
+      submit();
+      await vi.waitFor(() => expect(portal.renderAuthModal()).toContain('you’ll receive a password reset link'));
+      expect(reset).toHaveBeenCalledExactlyOnceWith(email, { redirectTo: 'https://launcher.example.test/auth' });
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it.each(['?tab=recovery', '#type=recovery'])('requires a recovery session before updating a password from %s', async marker => {
+    const { auth, element, submit, portal, emit, getSession } = openAuth(`https://launcher.example.test/auth${marker}`);
+    try {
+      const update = vi.spyOn(auth, 'updateUser').mockResolvedValue({ data: { user }, error: null });
+      // Account synchronization is a separate seam from the recovery form.
+      vi.spyOn(portal as any, 'syncSupabaseSession').mockResolvedValue(undefined);
+      getSession.mockResolvedValue({ data: { session }, error: null });
+      expect(portal.renderAuthModal()).toContain('Set New Password');
+      expect(element('modal-auth-password')).toBeNull();
+      emit('SIGNED_IN', session);
+      expect(element('modal-auth-password')).toBeNull();
+      expect(update).not.toHaveBeenCalled();
+      emit('PASSWORD_RECOVERY', session);
+      const input = element('modal-auth-password');
+      expect(input.getAttribute('autocomplete')).toBe('new-password');
+      input.value = password();
+      submit();
+      await vi.waitFor(() => expect(portal.renderAuthModal()).toContain('Your password has been updated.'));
+      expect(update).toHaveBeenCalledExactlyOnceWith({ password: input.value });
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it.each(['signup', 'signin'] as const)('resends confirmation email after %s', async mode => {
+    const { auth, portal, element, submit } = openAuth();
+    try {
+      const resend = vi.spyOn(auth, 'resend').mockResolvedValue({ data: { user: null, session: null }, error: null });
+      if (mode === 'signup') {
+        vi.spyOn(auth, 'signUp').mockResolvedValue({ data: { user, session: null }, error: null });
+        element('modal-tab-signup').click();
+        expect(element('modal-auth-fullname')).not.toBeNull();
+      } else {
+        vi.spyOn(auth, 'signInWithPassword').mockRejectedValue({ code: 'email_not_confirmed' });
+      }
+      element('modal-auth-email').value = email;
+      element('modal-auth-password').value = password();
+      submit();
+      await vi.waitFor(() => expect(element('modal-resend-confirmation')).not.toBeNull());
+      element('modal-resend-confirmation').click();
+      await vi.waitFor(() => expect(portal.renderAuthModal()).toContain('Check your inbox for a new confirmation email.'));
+      expect(resend).toHaveBeenCalledExactlyOnceWith({ type: 'signup', email });
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it.each([
+    [{ code: 'invalid_credentials' }, 'Incorrect email or password.', 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'],
+    [{ message: 'Invalid login credentials' }, 'Incorrect email or password.', 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'],
+    [{ message: 'Email not confirmed' }, 'Confirm your email before signing in.', 'กรุณายืนยันอีเมลก่อนเข้าสู่ระบบ'],
+    [{ status: 429 }, 'Too many attempts.', 'ส่งคำขอบ่อยเกินไป'],
+    [{ code: 'over_email_send_rate_limit' }, 'Too many attempts.', 'ส่งคำขอบ่อยเกินไป'],
+    [new TypeError('Failed to fetch'), 'Cannot reach the authentication service.', 'เชื่อมต่อระบบเข้าสู่ระบบไม่ได้'],
+  ])('localizes authentication errors for %j', async (error, en, th) => {
+    const { auth, portal, element, submit } = openAuth();
+    try {
+      vi.spyOn(auth, 'signInWithPassword').mockRejectedValue(error);
+      for (const [lang, expected] of [['en', en], ['th', th]] as const) {
+        (portal as any).lang = lang;
+        element('modal-auth-email').value = email;
+        element('modal-auth-password').value = password();
+        submit();
+        await vi.waitFor(() => expect(portal.renderAuthModal()).toContain(expected));
+      }
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+});
 
 describe('meCraft Launcher Core & Catalog Engine', () => {
   beforeEach(() => {
@@ -1044,34 +1164,6 @@ describe('meCraft Launcher Core & Catalog Engine', () => {
 
       expect(portal.desktopStage).toBe('main');
       expect(portal.currentSession?.user.email).toBe('auto.google@mecraft.dev');
-    });
-
-    it('Step 3: Web Portal mode renders full email form and transitions to 6-digit OTP on signup', () => {
-      const { doc } = setupMockDom();
-      doc.body.innerHTML = '<div id="app"></div>';
-      const portal = new MeCraftsPortal();
-      portal.forceDesktopMode = false; // Web mode
-      portal.isAuthModalOpen = true;
-      portal.authTab = 'signup';
-      (portal as any).render();
-
-      expect(doc.getElementById('modal-auth-email')).not.toBeNull();
-      expect(doc.getElementById('modal-auth-password')).not.toBeNull();
-      expect(doc.getElementById('modal-auth-fullname')).not.toBeNull();
-
-      // Submit signup
-      (portal as any).handleAuthSubmit('creator.elite@gmail.com', 'SuperSecretPass123', 'Elite Creator');
-      expect(portal.authTab).toBe('otp');
-      expect(portal.otpEmail).toBe('creator.elite@gmail.com');
-      expect(portal.otpTimerSeconds).toBe(300);
-      expect(portal.otpAttemptsRemaining).toBe(3);
-
-      (portal as any).render();
-      const otpRow = doc.getElementById('otp-inputs-row');
-      expect(otpRow).not.toBeNull();
-      for (let i = 0; i < 6; i++) {
-        expect(doc.getElementById(`otp-box-${i}`)).not.toBeNull();
-      }
     });
 
     it('Step 3: handles OTP digit auto-advancement and 6-digit paste event', () => {

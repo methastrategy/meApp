@@ -10,6 +10,17 @@
       var handshakePort = params.get('handshake_port');
       var source = params.get('source');
 
+      var fragment = new URLSearchParams(hash.slice(1));
+      if (fragment.get('type') === 'recovery' || params.get('tab') === 'recovery' ||
+          fragment.get('error_code') === 'otp_expired' || params.get('error_code') === 'otp_expired') {
+        params.set('tab', 'recovery');
+        params.set('mode', 'web');
+        params.delete('source');
+        params.delete('handshake_port');
+        window.location.replace('/?' + params.toString() + hash);
+        return;
+      }
+
       // Always persist handshake_port into sessionStorage so the main page can read it
       // even if Supabase strips query params during its own redirect cycle.
       try {

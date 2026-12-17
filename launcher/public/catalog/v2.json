@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T16:06:04.988Z",
+  "generatedAt": "2026-12-17T08:45:39.888Z",
   "products": [
     {
       "section": "studio",
@@ -370,8 +370,8 @@
           "version": "1.2.0",
           "releaseTag": "meide-v1.2.0",
           "url": "https://github.com/methastrategy/meCraft/releases/download/meide-v1.2.0/meIDE_1.2.0_x64-setup.exe",
-          "sizeBytes": 4054939,
-          "sha256": "c8e6f1644a40705f054cde4e7e4ac9807835d9fce538f6fc7adbc6af45622903",
+          "sizeBytes": 4056897,
+          "sha256": "27f5e3a8f2e5027e7234b14fb335619e615e820daff30ab7059f98f2d94e3332",
           "launcherManaged": false
         }
       ]

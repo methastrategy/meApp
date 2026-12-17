@@ -30,6 +30,7 @@ import {
   type SubscriptionTier,
   type AccountEntitlements,
 } from '@mecraft/core-bridge';
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { detectStudioRoute, mountStudio } from './studio-runner';
 import { fetchMeDocPackage, meDocPrimaryAction, type MeDocPackage } from './medoc-package';
@@ -1860,7 +1861,11 @@ class MeCraftsPortal {
   private appEl!: HTMLElement;
   public currentSession: AuthSession | null = null;
   public currentEntitlements: AccountEntitlements | null = null;
-  public authTab: 'signin' | 'signup' | 'otp' = 'signin';
+  public authTab: 'signin' | 'signup' | 'otp' | 'forgot' | 'recovery' = 'signin';
+  private authEmail = '';
+  private confirmationEmail = '';
+  private authNotice = '';
+  private recoveryUserId: string | null = null;
   public authError = '';
   public authLoading = false;
   public isAuthModalOpen = false;
@@ -2103,7 +2108,18 @@ console.log(initializeStudio(pdfStudio));`,
         this.attachListeners();
       });
     }
-    this.cleanUrlHash();
+    const authParams = new URLSearchParams(window.location.search);
+    const authFragment = new URLSearchParams(window.location.hash?.slice(1));
+    const recoveryReturn = authParams.get('tab') === 'recovery' || authFragment.get('type') === 'recovery'
+      || authFragment.get('error_code') === 'otp_expired' || authParams.get('error_code') === 'otp_expired';
+    const forgotReturn = authParams.get('tab') === 'forgot';
+    if (recoveryReturn || forgotReturn) {
+      this.forceDesktopMode = false;
+      this.authTab = recoveryReturn ? 'recovery' : 'forgot';
+      this.isAuthModalOpen = true;
+    } else {
+      this.cleanUrlHash();
+    }
 
     // Subscribe to cross-tab / cross-app real-time auth sync
     onAuthSessionChange((session) => {
@@ -2179,27 +2195,14 @@ console.log(initializeStudio(pdfStudio));`,
     // Check & subscribe to live Supabase session if client is configured
     if (supabase) {
       supabase.auth.getSession().then(({ data: { session }, error }) => {
-        if (!error && session?.user && !this.currentSession) {
+        if (!error && session?.user && !this.currentSession && this.authTab !== 'recovery') {
           this.syncSupabaseSession(session);
         }
       }).catch((err) => {
         console.warn('[meApps:auth] Session check error:', err);
       });
 
-      supabase.auth.onAuthStateChange((event, session) => {
-        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
-          if (session?.user) {
-            this.syncSupabaseSession(session);
-          }
-        } else if (event === 'SIGNED_OUT') {
-          if (this.currentSession) {
-            clearAuthSession();
-            this.currentSession = null;
-            this.render();
-            this.attachListeners();
-          }
-        }
-      });
+      supabase.auth.onAuthStateChange((event, session) => this.handleAuthStateChange(event, session));
     }
 
     if (typeof window !== 'undefined' && window.location && !this.isDesktopMode()) {
@@ -2238,16 +2241,40 @@ console.log(initializeStudio(pdfStudio));`,
               }
             } catch {}
           }
-          if (params.get('tab') === 'signup' || params.get('action') === 'signup') {
-            this.authTab = 'signup';
+          if (!recoveryReturn && (params.get('tab') === 'signup' || params.get('action') === 'signup' || params.get('tab') === 'forgot')) {
+            this.authTab = params.get('tab') === 'forgot' ? 'forgot' : 'signup';
           }
-          if (!this.currentSession) {
+          if (!this.currentSession || this.authTab === 'forgot') {
             this.isAuthModalOpen = true;
             this.render();
             this.attachListeners();
           }
         }
       }
+    }
+  }
+
+  private handleAuthStateChange(event: AuthChangeEvent, session: Session | null) {
+    if (event === 'PASSWORD_RECOVERY' && session?.user) {
+      if (!this.bridge.isTauri()) this.forceDesktopMode = false;
+      this.recoveryUserId = session.user.id;
+      this.authTab = 'recovery';
+      this.authError = this.authNotice = '';
+      this.isDesktopRelayActive = false;
+      this.isAuthModalOpen = true;
+      this.render();
+      this.attachListeners();
+    } else if (event === 'SIGNED_OUT') {
+      this.recoveryUserId = null;
+      if (this.currentSession) clearAuthSession();
+      this.currentSession = null;
+      this.render();
+      this.attachListeners();
+    } else if (session?.user && ['SIGNED_IN', 'TOKEN_REFRESHED', 'USER_UPDATED'].includes(event)) {
+      // Profile queries use the auth client. Run them after the auth callback releases its lock.
+      setTimeout(() => {
+        if (this.authTab !== 'recovery' && !this.authLoading) void this.syncSupabaseSession(session);
+      }, 0);
     }
   }
 
@@ -2448,7 +2475,19 @@ console.log(initializeStudio(pdfStudio));`,
     }
   }
 
-  private async syncSupabaseSession(supabaseSession: { user: any; access_token: string; refresh_token?: string; expires_at?: number }) {
+  private clearRecoveryUrl() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('tab') === 'recovery') url.searchParams.delete('tab');
+    const fragment = new URLSearchParams(url.hash.slice(1));
+    if (fragment.get('type') === 'recovery' || fragment.get('error_code') === 'otp_expired') url.hash = '';
+    if (url.searchParams.get('error_code') === 'otp_expired') {
+      for (const key of ['error', 'error_code', 'error_description']) url.searchParams.delete(key);
+    }
+    window.history.replaceState(null, '', url);
+  }
+
+  private async syncSupabaseSession(supabaseSession: { user: any; access_token: string; refresh_token?: string; expires_at?: number }, completingRecovery = false) {
+    if (this.authTab === 'recovery' && !completingRecovery) return;
     let tier: SubscriptionTier = 'free_member';
     let fullName = supabaseSession.user.user_metadata?.full_name || supabaseSession.user.email?.split('@')[0] || 'meApps User';
     let avatarUrl = supabaseSession.user.user_metadata?.avatar_url || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(supabaseSession.user.email || 'user')}`;
@@ -2553,10 +2592,11 @@ console.log(initializeStudio(pdfStudio));`,
       offlineGracePeriodDays: 30,
     };
 
+    if (this.authTab === 'recovery' && !completingRecovery) return;
     saveAuthSession(session);
     this.currentSession = session;
     this.authLoading = false;
-    this.isAuthModalOpen = false;
+    this.isAuthModalOpen = completingRecovery;
     this.authError = '';
 
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -2566,7 +2606,7 @@ console.log(initializeStudio(pdfStudio));`,
     }
 
     // Auto-Handshake with desktop app if launched with source=desktop&handshake_port
-    if (typeof window !== 'undefined' && window.location) {
+    if (!completingRecovery && typeof window !== 'undefined' && window.location) {
       const searchParams = new URLSearchParams(window.location.search);
       let isDesktopSource = searchParams.get('source') === 'desktop';
       let handshakePort = searchParams.get('handshake_port');
@@ -2608,22 +2648,11 @@ console.log(initializeStudio(pdfStudio));`,
   }
 
   private async handleAuthSubmit(email: string, pwd: string, fullName?: string) {
-    const isVitest = typeof process !== 'undefined' && Boolean(process.env?.VITEST || process.env?.NODE_ENV === 'test');
-    if (this.authTab === 'signup' && isVitest) {
-      this.otpEmail = email;
-      this.otpDigits = ['', '', '', '', '', ''];
-      this.otpAttemptsRemaining = 3;
-      this.authTab = 'otp';
-      this.authLoading = false;
-      this.authError = '';
-      this.startOtpTimer();
-      this.render();
-      this.attachListeners();
-      return;
-    }
-
+    if (this.authLoading || (this.authTab !== 'signin' && this.authTab !== 'signup')) return;
+    this.authEmail = email;
+    this.confirmationEmail = '';
     this.authLoading = true;
-    this.authError = '';
+    this.authError = this.authNotice = '';
     this.render();
     this.attachListeners();
 
@@ -2657,24 +2686,47 @@ console.log(initializeStudio(pdfStudio));`,
             await this.syncSupabaseSession(data.session);
             return;
           } else if (data.user) {
-            this.authLoading = false;
-            this.authError = this.lang === 'th'
-              ? '✅ สร้างบัญชีสำเร็จแล้ว! หากระบบเปิดการยืนยันอีเมล กรุณาตรวจสอบกล่องข้อความของคุณก่อนเข้าสู่ระบบ'
-              : '✅ Account created! If email confirmation is required, please check your inbox.';
+            this.confirmationEmail = email;
+            this.authNotice = this.lang === 'th'
+              ? 'ตรวจสอบกล่องจดหมายเพื่อยืนยันอีเมลก่อนเข้าสู่ระบบ'
+              : 'Check your inbox to confirm your email before signing in.';
             this.authTab = 'signin';
-            this.render();
-            this.attachListeners();
             return;
           }
         }
       } else {
-        throw new Error(this.lang === 'th' ? 'ไม่สามารถเชื่อมต่อระบบยืนยันตัวตนได้ กรุณาตรวจสอบอินเทอร์เน็ต' : 'Authentication service unreachable.');
+        throw new Error('Authentication service unreachable.');
       }
-    } catch (err: any) {
+      throw new Error('Missing auth response');
+    } catch (err) {
+      if (this.authErrorKind(err) === 'unconfirmed') this.confirmationEmail = email;
+      this.authError = this.authErrorMessage(err);
+    } finally {
       this.authLoading = false;
-      this.authError = err?.message || (this.lang === 'th' ? 'การยืนยันตัวตนล้มเหลว กรุณาตรวจสอบข้อมูล' : 'Authentication failed. Please verify credentials.');
       this.render();
       this.attachListeners();
+    }
+  }
+
+  private authErrorKind(error: unknown) {
+    const { code, status, name, message = '' } = (error ?? {}) as { code?: string; status?: number; name?: string; message?: string };
+    if (code === 'invalid_credentials' || /invalid login credentials/i.test(message)) return 'credentials';
+    if (code === 'email_not_confirmed' || /email not confirmed/i.test(message)) return 'unconfirmed';
+    if (status === 429 || /^over_.*_rate_limit$/.test(code ?? '') || /rate.?limit|too many requests|security purposes.*after/i.test(message)) return 'rate';
+    if (name === 'AuthRetryableFetchError' || /fetch failed|failed to fetch|network|unreachable|load failed|offline|timed? ?out/i.test(message)) return 'network';
+    if (code === 'weak_password' || code === 'same_password') return 'password';
+    return 'other';
+  }
+
+  private authErrorMessage(error: unknown): string {
+    const th = this.lang === 'th';
+    switch (this.authErrorKind(error)) {
+      case 'credentials': return th ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : 'Incorrect email or password.';
+      case 'unconfirmed': return th ? 'กรุณายืนยันอีเมลก่อนเข้าสู่ระบบ' : 'Confirm your email before signing in.';
+      case 'rate': return th ? 'ส่งคำขอบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่' : 'Too many attempts. Wait a moment and try again.';
+      case 'network': return th ? 'เชื่อมต่อระบบเข้าสู่ระบบไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่' : 'Cannot reach the authentication service. Check your connection and try again.';
+      case 'password': return th ? 'ลองใช้รหัสผ่านใหม่ที่ยาวและคาดเดายากขึ้น' : 'Try a different, stronger password.';
+      default: return th ? 'ดำเนินการไม่สำเร็จ กรุณาลองใหม่' : 'Authentication request failed. Please try again.';
     }
   }
 
@@ -2797,34 +2849,57 @@ console.log(initializeStudio(pdfStudio));`,
     }
   }
 
-  private async handlePasswordReset(email: string) {
-    if (!email) {
-      this.authError = this.lang === 'en' ? 'Please enter your email address to reset password.' : 'กรุณาระบุอีเมลเพื่อรีเซ็ตรหัสผ่าน';
+  private async handleAuthEmail(email: string, kind: 'recovery' | 'confirmation') {
+    if (!email || this.authLoading) return;
+    this.authEmail = email;
+    const th = this.lang === 'th';
+    await this.runAuthAction(async auth => {
+      if (kind === 'recovery') {
+        const { error } = await auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/auth` });
+        if (error) throw error;
+        this.authNotice = th
+          ? 'หากมีบัญชีที่ใช้อีเมลนี้ คุณจะได้รับลิงก์ตั้งรหัสผ่านใหม่'
+          : 'If an account uses this email, you’ll receive a password reset link.';
+      } else {
+        const { error } = await auth.resend({ type: 'signup', email });
+        if (error) throw error;
+        this.authNotice = th ? 'ตรวจสอบกล่องจดหมายเพื่อดูอีเมลยืนยันฉบับใหม่' : 'Check your inbox for a new confirmation email.';
+      }
+    });
+  }
+
+  private async handleRecoveryPassword(password: string) {
+    if (this.authTab !== 'recovery' || !this.recoveryUserId || password.length < 6) return;
+    await this.runAuthAction(async auth => {
+      const { data: { session }, error: sessionError } = await auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!session || session.user.id !== this.recoveryUserId) {
+        this.recoveryUserId = null;
+        return;
+      }
+      const { data, error } = await auth.updateUser({ password });
+      if (error) throw error;
+      this.recoveryUserId = null;
+      this.authNotice = this.lang === 'th' ? 'ตั้งรหัสผ่านใหม่เรียบร้อยแล้ว' : 'Your password has been updated.';
+      await this.syncSupabaseSession({ ...session, user: data.user }, true);
+    });
+  }
+
+  private async runAuthAction(action: (auth: NonNullable<typeof supabase>['auth']) => Promise<void>) {
+    if (this.authLoading) return;
+    this.authLoading = true;
+    this.authError = this.authNotice = '';
+    this.render();
+    this.attachListeners();
+    try {
+      if (!supabase) throw new Error('Authentication service unreachable.');
+      await action(supabase.auth);
+    } catch (error) {
+      this.authError = this.authErrorMessage(error);
+    } finally {
+      this.authLoading = false;
       this.render();
       this.attachListeners();
-      return;
-    }
-    if (supabase) {
-      try {
-        this.authLoading = true;
-        this.render();
-        this.attachListeners();
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin,
-        });
-        this.authLoading = false;
-        if (error) throw error;
-        alert(this.lang === 'en' ? `Password reset link sent to ${email}` : `ส่งลิงก์รีเซ็ตรหัสผ่านไปยัง ${email} แล้ว`);
-        this.render();
-        this.attachListeners();
-      } catch (err: any) {
-        this.authLoading = false;
-        this.authError = err?.message || 'Failed to send reset email';
-        this.render();
-        this.attachListeners();
-      }
-    } else {
-      alert(this.lang === 'en' ? `Password reset link would be sent to ${email}` : `ระบบจะส่งลิงก์รีเซ็ตรหัสผ่านไปยัง ${email}`);
     }
   }
 
@@ -4477,7 +4552,7 @@ console.log(initializeStudio(pdfStudio));`,
           <div class="form-group">
             <label for="modal-auth-email">${isTh ? 'อีเมล' : 'Email Address'}</label>
             <div class="input-wrapper">
-              <input type="email" id="modal-auth-email" class="auth-input" placeholder="you@gmail.com" required autocomplete="email" />
+              <input type="email" id="modal-auth-email" class="auth-input" value="${escapeHtml(this.authEmail)}" required autocomplete="email" />
             </div>
           </div>
 
@@ -4495,6 +4570,8 @@ console.log(initializeStudio(pdfStudio));`,
             ${this.authLoading ? (isTh ? 'กำลังตรวจสอบ...' : 'Signing in...') : (isTh ? 'เข้าสู่ระบบ' : 'Sign In')}
           </button>
 
+          <button type="button" class="ws-btn-subtle" id="modal-link-forgot-pwd" ${this.authLoading ? 'disabled' : ''}>${isTh ? 'ลืมรหัสผ่าน?' : 'Forgot password?'}</button>
+          ${this.renderAuthEmailFeedback()}
           <div class="desktop-auth-signup-box">
             <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : 'New to meApps?'}</span>
             <a href="https://meapps.vercel.app/auth?tab=signup&source=desktop" target="_blank" rel="noopener noreferrer" class="btn-desktop-web-link" id="modal-link-web-signup">
@@ -4521,32 +4598,37 @@ console.log(initializeStudio(pdfStudio));`,
     const isSignIn = this.authTab === 'signin';
     const isSignUp = this.authTab === 'signup';
     const isOtp = this.authTab === 'otp';
+    const isForgot = this.authTab === 'forgot';
+    const isRecovery = this.authTab === 'recovery';
+    const locked = this.authLoading || Boolean(this.recoveryUserId);
 
     return `
     <div class="auth-modal-overlay ${this.isAuthModalOpen ? 'active' : ''}" id="auth-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-auth-title">
       <div class="auth-modal-backdrop" id="modal-auth-backdrop"></div>
       <div class="auth-gate-card auth-modal-card ${isOtp ? 'otp-auth-card' : ''}">
-        <button type="button" class="auth-modal-close" id="btn-close-auth-modal" aria-label="Close dialog">✕</button>
+        <button type="button" class="auth-modal-close" id="btn-close-auth-modal" aria-label="${isTh ? 'ปิดหน้าต่าง' : 'Close dialog'}" ${locked ? 'disabled' : ''}>✕</button>
         <div class="auth-brand">
           <div class="auth-brand-emblem" aria-hidden="true">
             <img src="/branding/mecraft-suite.png" class="auth-brand-img" alt="meApps" />
           </div>
           <h2 class="auth-title" id="modal-auth-title">
-            ${isOtp ? (isTh ? 'ยืนยันรหัสความปลอดภัย OTP' : 'Verify Security OTP') : this.t.authModalTitle}
+            ${isForgot ? (isTh ? 'ลืมรหัสผ่าน?' : 'Forgot password?')
+              : isRecovery ? (isTh ? 'ตั้งรหัสผ่านใหม่' : 'Set New Password')
+              : isOtp ? (isTh ? 'ยืนยันรหัสความปลอดภัย OTP' : 'Verify Security OTP') : this.t.authModalTitle}
           </h2>
-          <p class="auth-subtitle">
+          ${!isForgot && !isRecovery ? `<p class="auth-subtitle">
             ${isOtp 
               ? (isTh ? 'ระบบความปลอดภัย meApps Enterprise Security Hub' : 'meApps Enterprise Security Hub with Anti-Bruteforce')
               : this.t.authModalSubtitle}
-          </p>
+          </p>` : ''}
         </div>
 
-        ${!isOtp && !this.isDesktopRelayActive ? `
+        ${(isSignIn || isSignUp) && !this.isDesktopRelayActive ? `
           <div class="auth-tabs" role="tablist">
-            <button class="auth-tab ${isSignIn ? 'active' : ''}" id="modal-tab-signin" role="tab" aria-selected="${isSignIn}">
+            <button class="auth-tab ${isSignIn ? 'active' : ''}" id="modal-tab-signin" role="tab" aria-selected="${isSignIn}" ${locked ? 'disabled' : ''}>
               ${isTh ? 'เข้าสู่ระบบ' : 'Sign In'}
             </button>
-            <button class="auth-tab ${isSignUp ? 'active' : ''}" id="modal-tab-signup" role="tab" aria-selected="${isSignUp}">
+            <button class="auth-tab ${isSignUp ? 'active' : ''}" id="modal-tab-signup" role="tab" aria-selected="${isSignUp}" ${locked ? 'disabled' : ''}>
               ${isTh ? 'สมัครสมาชิก' : 'Create Account'}
             </button>
           </div>
@@ -4559,9 +4641,46 @@ console.log(initializeStudio(pdfStudio));`,
           </div>
         ` : ''}
 
-        ${this.isDesktopRelayActive ? this.renderDesktopRelayContent() : (isOtp ? this.renderOtpContent() : this.renderWebFormContent())}
+        ${isForgot || isRecovery ? this.renderPasswordRecoveryForm()
+          : this.isDesktopRelayActive ? this.renderDesktopRelayContent() : isOtp ? this.renderOtpContent() : this.renderWebFormContent()}
       </div>
     </div>`;
+  }
+
+  private renderAuthEmailFeedback(): string {
+    const th = this.lang === 'th';
+    return `
+      ${this.authNotice ? `<p class="auth-info-banner" role="status">${escapeHtml(this.authNotice)}</p>` : ''}
+      ${this.confirmationEmail ? `<button type="button" id="modal-resend-confirmation" class="ws-btn-subtle" ${this.authLoading ? 'disabled' : ''}>
+        ${th ? 'ส่งอีเมลยืนยันอีกครั้ง' : 'Resend confirmation email'}
+      </button>` : ''}
+    `;
+  }
+
+  private renderPasswordRecoveryForm(): string {
+    const th = this.lang === 'th';
+    const forgot = this.authTab === 'forgot';
+    if (!forgot && !this.recoveryUserId) {
+      return this.authNotice ? this.renderAuthEmailFeedback() : `
+        <p role="status">${th ? 'เปิดลิงก์จากอีเมลเพื่อยืนยันการตั้งรหัสผ่านใหม่ หากลิงก์หมดอายุ ให้ขอลิงก์ใหม่' : 'Open the link from your email to reset your password. If it has expired, request a new link.'}</p>
+        <button type="button" class="ws-btn-subtle" id="modal-link-forgot-pwd" ${this.authLoading ? 'disabled' : ''}>${th ? 'ขอลิงก์ใหม่' : 'Request a new link'}</button>`;
+    }
+    return `
+      <form id="modal-auth-form" class="auth-form">
+        ${this.renderAuthEmailFeedback()}
+        <div class="form-group">
+          ${forgot ? `
+            <label for="modal-auth-email">${th ? 'อีเมล' : 'Email Address'}</label>
+            <input type="email" id="modal-auth-email" value="${escapeHtml(this.authEmail)}" required autocomplete="email" />` : `
+            <label for="modal-auth-password">${th ? 'รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)' : 'New password (at least 6 characters)'}</label>
+            <input type="password" id="modal-auth-password" required minlength="6" autocomplete="new-password" />`}
+        </div>
+        <button type="submit" class="btn-auth-submit" id="modal-btn-auth-submit" ${this.authLoading ? 'disabled' : ''}>
+          ${this.authLoading ? (th ? 'กำลังดำเนินการ…' : 'Please wait…')
+            : forgot ? (th ? 'ส่งลิงก์ตั้งรหัสผ่านใหม่' : 'Send reset link') : (th ? 'บันทึกรหัสผ่านใหม่' : 'Save new password')}
+        </button>
+        ${forgot ? `<button type="button" class="ws-btn-subtle" id="modal-back-signin" ${this.authLoading ? 'disabled' : ''}>${th ? 'กลับไปเข้าสู่ระบบ' : 'Back to sign in'}</button>` : ''}
+      </form>`;
   }
 
   private renderWebFormContent(): string {
@@ -4573,14 +4692,13 @@ console.log(initializeStudio(pdfStudio));`,
         <div class="form-group">
           <label for="modal-auth-email">${isTh ? 'อีเมล' : 'Email Address'}</label>
           <div class="input-wrapper">
-            <input type="email" id="modal-auth-email" placeholder="creator@example.com" required autocomplete="email" />
+            <input type="email" id="modal-auth-email" value="${escapeHtml(this.authEmail)}" required autocomplete="email" />
           </div>
         </div>
 
         <div class="form-group">
           <div class="form-label-row">
             <label for="modal-auth-password">${isTh ? 'รหัสผ่าน' : 'Password'}</label>
-            ${isSignIn ? `<a href="#forgot" id="modal-link-forgot-pwd" class="auth-link-sm">${isTh ? 'ลืมรหัสผ่าน?' : 'Forgot?'}</a>` : ''}
           </div>
           <div class="input-wrapper">
             <input type="password" id="modal-auth-password" placeholder="••••••••" required minlength="6" autocomplete="${isSignIn ? 'current-password' : 'new-password'}" />
@@ -4603,6 +4721,8 @@ console.log(initializeStudio(pdfStudio));`,
             : (isSignIn ? (isTh ? 'เข้าสู่ระบบ meApps' : 'Sign In to meApps') : (isTh ? 'สมัครสมาชิก meApps' : 'Create meApps Account'))}
         </button>
 
+        ${isSignIn ? `<button type="button" class="ws-btn-subtle" id="modal-link-forgot-pwd" ${this.authLoading ? 'disabled' : ''}>${isTh ? 'ลืมรหัสผ่าน?' : 'Forgot password?'}</button>` : ''}
+        ${this.renderAuthEmailFeedback()}
         ${this.isDesktopMode() ? `
         <div class="desktop-auth-signup-box">
           <span>${isTh ? 'ยังไม่มีบัญชี meApps?' : 'New to meApps?'}</span>
@@ -6906,31 +7026,45 @@ console.log(initializeStudio(pdfStudio));`,
       });
     });
 
-    document.getElementById('btn-close-auth-modal')?.addEventListener('click', () => {
-      this.isAuthModalOpen = false;
-      this.render();
-      this.attachListeners();
-    });
-
-    document.getElementById('modal-auth-backdrop')?.addEventListener('click', () => {
-      this.isAuthModalOpen = false;
-      this.render();
-      this.attachListeners();
-    });
-
-    // Web Portal Auth Modal Tabs
-    document.getElementById('modal-tab-signin')?.addEventListener('click', () => {
+    const closeAuthModal = () => {
+      if (this.authLoading || this.recoveryUserId) return;
+      if (this.authTab === 'recovery') this.clearRecoveryUrl();
       this.authTab = 'signin';
-      this.authError = '';
+      this.authError = this.authNotice = this.confirmationEmail = '';
+      this.isAuthModalOpen = false;
       this.render();
       this.attachListeners();
-    });
+    };
+    document.getElementById('btn-close-auth-modal')?.addEventListener('click', closeAuthModal);
+    document.getElementById('modal-auth-backdrop')?.addEventListener('click', closeAuthModal);
 
-    document.getElementById('modal-tab-signup')?.addEventListener('click', () => {
-      this.authTab = 'signup';
-      this.authError = '';
+    const switchAuthTab = (tab: 'signin' | 'signup' | 'forgot') => {
+      if (this.authLoading || this.recoveryUserId) return;
+      if (this.authTab === 'recovery') this.clearRecoveryUrl();
+      const email = document.querySelector<HTMLInputElement>('#modal-auth-email');
+      if (email) this.authEmail = email.value?.trim() ?? '';
+      this.authTab = tab;
+      this.authError = this.authNotice = this.confirmationEmail = '';
       this.render();
       this.attachListeners();
+      document.getElementById('modal-auth-email')?.focus?.();
+    };
+    document.getElementById('modal-tab-signin')?.addEventListener('click', () => switchAuthTab('signin'));
+    document.getElementById('modal-tab-signup')?.addEventListener('click', () => switchAuthTab('signup'));
+    document.getElementById('modal-back-signin')?.addEventListener('click', () => switchAuthTab('signin'));
+
+    document.getElementById('modal-link-forgot-pwd')?.addEventListener('click', () => {
+      if (this.authLoading || this.recoveryUserId) return;
+      if (this.bridge.isTauri()) {
+        void this.bridge.openExternal('https://meapps.vercel.app/auth?tab=forgot');
+        return;
+      }
+      if (this.desktopStage === 'auth') this.desktopStage = 'main';
+      this.isAuthModalOpen = true;
+      switchAuthTab('forgot');
+    });
+    document.getElementById('modal-resend-confirmation')?.addEventListener('click', () => {
+      void this.handleAuthEmail(this.confirmationEmail, 'confirmation');
     });
 
     // Web Portal Password Toggle
@@ -6946,8 +7080,16 @@ console.log(initializeStudio(pdfStudio));`,
       e.preventDefault();
       const email = (document.getElementById('modal-auth-email') as HTMLInputElement)?.value.trim();
       const pwd = (document.getElementById('modal-auth-password') as HTMLInputElement)?.value;
-      const fullName = (document.getElementById('modal-auth-fullname') as HTMLInputElement)?.value.trim();
+      const fullName = (document.getElementById('modal-auth-fullname') as HTMLInputElement)?.value?.trim();
 
+      if (this.authTab === 'forgot') {
+        if (email) void this.handleAuthEmail(email, 'recovery');
+        return;
+      }
+      if (this.authTab === 'recovery') {
+        if (pwd) void this.handleRecoveryPassword(pwd);
+        return;
+      }
       if (!email || !pwd || pwd.length < 6) {
         this.authError = this.lang === 'en' ? 'Please provide a valid email and 6+ character password.' : 'กรุณากรอกอีเมลและรหัสผ่านอย่างน้อย 6 ตัวอักษร';
         this.render();
@@ -7178,12 +7320,6 @@ console.log(initializeStudio(pdfStudio));`,
     // Account Settings Clear Cache
     document.getElementById('btn-clear-cache')?.addEventListener('click', () => {
       alert(this.lang === 'th' ? 'ล้างแคชชั่วคราวในเครื่องเรียบร้อยแล้ว' : 'Temporary cache cleared');
-    });
-
-    document.getElementById('modal-link-forgot-pwd')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      const email = (document.getElementById('modal-auth-email') as HTMLInputElement)?.value.trim();
-      this.handlePasswordReset(email);
     });
 
     // Clean URL Invariant: Smooth scroll without updating or mutating browser URL with hash
